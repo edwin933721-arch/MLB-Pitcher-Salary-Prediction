@@ -91,3 +91,10 @@ To prevent look-ahead bias from league-wide payroll inflation, the final modelin
    ```bash
    git clone <your-repo-url>
    cd <your-repo-name>
+---
+
+## 8. Team & Contributors
+
+* **Edwin (Yung Yuan) Lee** — [@<your-github-username>](https://github.com/<your-github-username>)
+* **Aarav Taneja** 
+* **Foluso Adesanya** 
