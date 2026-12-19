@@ -1,5 +1,3 @@
-# MLB-Pitcher-Salary-Prediction
-Predicting MLB pitcher salary
 # MLB Pitcher Salary Forecasting (2001–2026)
 
 A supervised regression pipeline for forecasting Major League Baseball (MLB) pitcher salaries using strictly *ex-ante* ($t-1$) pitching performance, lagged compensation, service time, and career efficiency metrics.
@@ -28,18 +26,20 @@ Following Magel & Hoffman (2015), a practically useful pitcher salary model shou
 * **Target Variable:** $\ln(\text{Salary}_{i,t})$ in nominal U.S. dollars. Raw salaries are heavily right-skewed ($\text{skewness} = 2.66$, median $\$1.03\text{M}$ vs. mean $\$3.32\text{M}$); the log transformation stabilizes residual variance across service-time tiers.
 * **Dual-Space Evaluation:**
   * **Log Space ($\text{Log } R^2$, $\text{Log RMSE}$, $\text{Log MAE}$):** Penalizes multiplicative percentage errors uniformly across pre-arbitration, arbitration, and free-agent tiers.
-  * **Nominal Dollar Space ($\text{Dollar } R^2$, $\text{Dollar RMSE}$, $\text{Dollar MAE}$, $\text{Dollar Bias}$):** Captures asymmetric financial risk at the top of the market, where pitchers earning over $20M represent only 3.2% of validation observations yet drive roughly half of total squared dollar error[cite: 2].
+  * **Nominal Dollar Space ($\text{Dollar } R^2$, $\text{Dollar RMSE}$, $\text{Dollar MAE}$, $\text{Dollar Bias}$):** Captures asymmetric financial risk at the top of the market, where pitchers earning over $20M represent only 3.2% of validation observations yet drive roughly half of total squared dollar error.
 
 ---
 
 ## 3. Data Sources
 
-| File | Description | Coverage |
-| :--- | :--- | :--- |
-| `People.csv` | Lahman / Chadwick biographical metadata (`playerID`, `bbrefID`, `birthYear`, `debut`) | 20,673 players |
-| `Pitching (1).csv` | Historical seasonal pitching records | 1871–2020 (49,430 raw rows; 44,723 player-seasons pre-2021) |
-| `pitcher_data.xlsx` | Baseball-Reference modern seasonal pitching exports | 2021–2026 (6,663 raw rows; 5,239 player-seasons) |
-| `MLB-Salaries 2000-26.xlsx` | Annual MLB compensation, listed position, and MLB Service Time (`MLS`) | 2000–2026 (27,423 raw rows; 23,409 valid; 11,906 pitcher rows)[cite: 2] |
+> **Note:** Raw datasets (`.csv` and `.xlsx` files) are **not included** in this repository due to file size and third-party licensing considerations. Please obtain them from the sources below to reproduce the pipeline.
+
+| Expected Filename | Description | Coverage | Suggested Source |
+| :--- | :--- | :--- | :--- |
+| `People.csv` | Lahman / Chadwick biographical metadata (`playerID`, `bbrefID`, `birthYear`, `debut`) | 20,673 players | [Lahman Baseball Database](https://www.seanlahman.com/baseball-archive/statistics/) / [Chadwick Bureau](https://github.com/chadwickbureau/baseballdatabank) |
+| `Pitching (1).csv` | Historical seasonal pitching records | 1871–2020 (49,430 raw rows; 44,723 player-seasons pre-2021) | Lahman Baseball Database |
+| `pitcher_data.xlsx` | Modern seasonal pitching exports | 2021–2026 (6,663 raw rows; 5,239 player-seasons) | [Baseball-Reference](https://www.baseball-reference.com/) |
+| `MLB-Salaries 2000-26.xlsx` | Annual MLB compensation, listed position, and MLB Service Time (`MLS`) | 2000–2026 (27,423 raw rows; 23,409 valid; 11,906 pitcher rows) | Spotrac / USA Today / Cot's Baseball Contracts |
 
 ---
 
@@ -54,7 +54,7 @@ The notebook produces `cleaned_pitcher_dataset.csv` (`49,060` player-seasons, `1
 5. **Ex-Ante Feature Engineering & Leakage Prevention:**
    * All cumulative career totals, lagged salaries (`last_salary`, `last_log_salary`), `years_since_last_salary`, `prior_seasons`, and `prior_service_time` are shifted strictly to $t-1$.
    * Explicit missingness flags (`has_previous_salary`, `has_prior_season`, `has_previous_year`) preserve structural differences between rookies/returnees and veterans.
-   * Multicollinearity pruning removes 6 redundant cumulative/rate columns (`career_R`, `career_ER`, `career_H`, `career_BB`, `career_HR`, `career_WHIP`), reducing predictors from 39 to **33 features** (and **27 features** for the Yearly $t-1$ model)[cite: 2].
+   * Multicollinearity pruning removes 6 redundant cumulative/rate columns (`career_R`, `career_ER`, `career_H`, `career_BB`, `career_HR`, `career_WHIP`), reducing predictors from 39 to **33 features** (and **27 features** for the Yearly $t-1$ model).
 
 ---
 
@@ -64,7 +64,7 @@ The notebook produces `cleaned_pitcher_dataset.csv` (`49,060` player-seasons, `1
 * **Eliminating Survivorship Bias:** No longevity filter (e.g., active in 2021–2026) is applied, preventing artificial inflation of pre-arbitration salary estimates.
 * **Experience Cliffs:** Compensation stays near league minimum during pre-arbitration (years 0–2), jumps in arbitration (years 3–5), and widens sharply in free agency (years 6+).
 * **Role Gap:** Starting pitchers (`GS / G >= 0.5`, $n = 3,945$) average **$5.39M** (median **$2.40M**), while relievers ($n = 6,011$) average **$1.96M** (median **$0.80M**).
-* **Structured Missingness:** In the training set, `last_log_salary` is missing in **21.39%** of rows (1,500 observations), mostly reflecting rookies or pitchers returning from injury/minor-league gaps[cite: 2].
+* **Structured Missingness:** In the training set, `last_log_salary` is missing in **21.39%** of rows (1,500 observations), mostly reflecting rookies or pitchers returning from injury/minor-league gaps.
 
 ---
 
@@ -76,7 +76,7 @@ To prevent look-ahead bias from league-wide payroll inflation, the final modelin
 | :--- | :--- | :--- | :--- |
 | **Train** | `<= 2019` | 7,014 | Model fitting, feature screening, hyperparameter tuning |
 | **Validation** | `2020–2025` | 2,722 | Out-of-time model selection and ensembling |
-| **Holdout Test** | `2026` | 458 | Strictly isolated final evaluation[cite: 2] |
+| **Holdout Test** | `2026` | 458 | Strictly isolated final evaluation |
 
 ---
 
@@ -86,11 +86,8 @@ To prevent look-ahead bias from league-wide payroll inflation, the final modelin
 * Python 3.9+
 * `pandas`, `numpy`, `matplotlib`, `seaborn`, `openpyxl`
 
-### Running the Pipeline
-1. Place all four raw data files in the project root directory (matching `DATA_DIR = Path(".")` in the notebook):
-   * `MLB-Salaries 2000-26.xlsx`
-   * `People.csv`
-   * `Pitching (1).csv`
-   * `pitcher_data.xlsx`
-2. Open and run the notebook cells sequentially (Google Colab or Jupyter).
-3. The cleaned longitudinal dataset will be exported to `cleaned_pitcher_dataset.csv`[cite: 2].
+### Setup & Running the Pipeline
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd <your-repo-name>
