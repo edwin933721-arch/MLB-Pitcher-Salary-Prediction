@@ -16,14 +16,57 @@ const fmtUSD = (val) =>
 const fmtM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(2)}M`);
 const fmtPredM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(1)}M`);
 const OVERALL_RMSE_USD = 3_070_189;
-const fmtRange = (val) => {
+const POS_RMSE_USD = 3_385_705;
+const fmtRange = (val, rmse = OVERALL_RMSE_USD) => {
   if (val == null) return null;
-  const low = Math.max(780_000, val - OVERALL_RMSE_USD);
-  const high = val + OVERALL_RMSE_USD;
+  const low = Math.max(780_000, val - rmse);
+  const high = val + rmse;
   return { low: fmtPredM(low), high: fmtPredM(high) };
 };
 const isMultiTeam = (team) => /^\d+TM$/i.test(team || "");
 const teamCount = (team) => (team || "").replace(/\D+/g, "") || "2";
+
+const INITIAL_POS_FORM = {
+  pos_group: "OF",
+  age: 28,
+  prior_seasons: 5,
+  year: 2026,
+  last_salary_usd: 8500000,
+  years_since_last_salary: 1,
+  has_previous_year: 1,
+  prev_G: 145,
+  prev_PA: 610,
+  prev_AB: 540,
+  prev_R: 88,
+  prev_H: 150,
+  prev_HR: 28,
+  prev_RBI: 86,
+  prev_SB: 12,
+  prev_BB: 60,
+  prev_SO: 130,
+  prev_TB: 268,
+  prev_AVG: 0.278,
+  prev_OBP: 0.352,
+  prev_SLG: 0.496,
+  prev_OPS: 0.848,
+  ops_3yr_avg: 0.835,
+  hr_3yr_sum: 80,
+  pa_3yr_sum: 1780,
+  career_PA: 2800,
+  career_H: 710,
+  career_HR: 130,
+  career_R: 405,
+  career_RBI: 390,
+  career_SB: 55,
+};
+
+const POS_SECTION_KEYS = [
+  { key: "secProfile", fields: ["age", "prior_seasons", "year", "last_salary_usd", "years_since_last_salary", "has_previous_year"] },
+  { key: "secBatting", fields: ["prev_G", "prev_PA", "prev_AB", "prev_R", "prev_H", "prev_HR", "prev_RBI", "prev_SB", "prev_BB", "prev_SO", "prev_TB", "prev_AVG", "prev_OBP", "prev_SLG", "prev_OPS"] },
+  { key: "secCareer", fields: ["ops_3yr_avg", "hr_3yr_sum", "pa_3yr_sum", "career_PA", "career_H", "career_HR", "career_R", "career_RBI", "career_SB"] },
+];
+
+const POS_GROUPS = ["C", "SS", "CF", "2B", "3B", "OF", "1B", "DH"];
 
 const INITIAL_FORM = {
   age: 28,
@@ -126,21 +169,25 @@ export default function App() {
     }
   }, [lang, t.pageTitle]);
 
+  const [playerMode, setPlayerMode] = useState("pitcher"); // "pitcher" | "position"
   const [tab, setTab] = useState("explorer");
   const [health, setHealth] = useState(null);
   const [players, setPlayers] = useState([]);
   const [metrics, setMetrics] = useState(null);
+  const [posMetrics, setPosMetrics] = useState(null);
   const [loadingPlayers, setLoadingPlayers] = useState(true);
 
   const [search, setSearch] = useState("");
   const [dataset, setDataset] = useState("holdout_2026");
   const [role, setRole] = useState("");
+  const [posFilter, setPosFilter] = useState("");
   const [experience, setExperience] = useState("");
   const [sort, setSort] = useState("actual_desc");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(null);
 
   const [form, setForm] = useState(INITIAL_FORM);
+  const [posForm, setPosForm] = useState(INITIAL_POS_FORM);
   const [formLabel, setFormLabel] = useState("");
   const [prediction, setPrediction] = useState(null);
   const [loadingPred, setLoadingPred] = useState(false);
@@ -166,6 +213,10 @@ export default function App() {
       .then((r) => r.json())
       .then(setMetrics)
       .catch(() => setMetrics(null));
+    fetch(`${API_BASE}/pos-metrics`)
+      .then((r) => r.json())
+      .then(setPosMetrics)
+      .catch(() => setPosMetrics(null));
   }, []);
 
   useEffect(() => {
@@ -173,11 +224,16 @@ export default function App() {
     const params = new URLSearchParams();
     params.set("dataset", dataset);
     if (search) params.set("q", search);
-    if (role) params.set("role", role);
+    if (playerMode === "pitcher") {
+      if (role) params.set("role", role);
+    } else if (posFilter) {
+      params.set("pos_group", posFilter);
+    }
     if (experience) params.set("experience", experience);
     if (sort) params.set("sort", sort);
 
-    fetch(`${API_BASE}/players?${params.toString()}`)
+    const endpoint = playerMode === "pitcher" ? "/players" : "/pos-players";
+    fetch(`${API_BASE}${endpoint}?${params.toString()}`)
       .then((r) => r.json())
       .then((rows) => {
         setPlayers(Array.isArray(rows) ? rows : []);
@@ -185,13 +241,17 @@ export default function App() {
       })
       .catch(() => setPlayers([]))
       .finally(() => setLoadingPlayers(false));
-  }, [dataset, search, role, experience, sort]);
+  }, [playerMode, dataset, search, role, posFilter, experience, sort]);
 
+  const activeMetrics = playerMode === "pitcher" ? metrics : posMetrics;
+  const activeRmseUsd = playerMode === "pitcher" ? OVERALL_RMSE_USD : POS_RMSE_USD;
   const ensembleMetrics = useMemo(
     () =>
-      metrics?.test_results?.find((m) => m.model === "WAR Ensemble (v2, 32 feats)") ||
-      metrics?.test_results?.find((m) => m.model === "Nominal Ensemble"),
-    [metrics]
+      playerMode === "pitcher"
+        ? metrics?.test_results?.find((m) => m.model === "WAR Ensemble (v2, 32 feats)") ||
+          metrics?.test_results?.find((m) => m.model === "Nominal Ensemble")
+        : posMetrics?.test_results?.find((m) => m.model === "Position Ensemble"),
+    [playerMode, metrics, posMetrics]
   );
 
   const totalPages = Math.max(1, Math.ceil(players.length / PAGE_SIZE));
@@ -207,12 +267,22 @@ export default function App() {
     return { avgActual, avgPred };
   }, [players]);
 
-  const counts = health?.catalog_counts || {
-    holdout_2026: 458,
-    projected_2027: 819,
-    archive: 1963,
-    unique_pitchers: 2677,
-  };
+  const counts =
+    playerMode === "pitcher"
+      ? health?.catalog_counts || {
+          holdout_2026: 458,
+          projected_2027: 819,
+          archive: 1963,
+          unique_pitchers: 2677,
+        }
+      : {
+          holdout_2026: health?.pos_catalog_counts?.holdout_2026 || 419,
+          projected_2027: health?.pos_catalog_counts?.projected_2027 || 659,
+          archive: health?.pos_catalog_counts?.archive || 1656,
+          unique_pitchers: health?.pos_catalog_counts?.unique_players || 2237,
+        };
+  const pitcherUnique = health?.catalog_counts?.unique_pitchers || 2677;
+  const posUnique = health?.pos_catalog_counts?.unique_players || 2237;
 
   const roleLabel = (r) => {
     if (r === "Starter") return t.filters.starter;
@@ -239,19 +309,36 @@ export default function App() {
 
   const loadPlayerIntoCalculator = (player) => {
     const f = player.features || {};
-    const next = { ...INITIAL_FORM };
-    Object.keys(next).forEach((k) => {
-      if (k === "last_salary_usd") {
-        next[k] = player.last_salary_usd ?? "";
-      } else if (f[k] !== undefined && f[k] !== null) {
-        next[k] = f[k];
-      } else if (k === "age" && player.age != null) {
-        next[k] = player.age;
-      } else if (k === "prior_seasons" && player.prior_seasons != null) {
-        next[k] = player.prior_seasons;
-      }
-    });
-    setForm(next);
+    if (playerMode === "position") {
+      const next = { ...INITIAL_POS_FORM, pos_group: player.pos_group || "OF" };
+      Object.keys(next).forEach((k) => {
+        if (k === "pos_group") return;
+        if (k === "last_salary_usd") {
+          next[k] = player.last_salary_usd ?? "";
+        } else if (f[k] !== undefined && f[k] !== null) {
+          next[k] = f[k];
+        } else if (k === "age" && player.age != null) {
+          next[k] = player.age;
+        } else if (k === "prior_seasons" && player.prior_seasons != null) {
+          next[k] = player.prior_seasons;
+        }
+      });
+      setPosForm(next);
+    } else {
+      const next = { ...INITIAL_FORM };
+      Object.keys(next).forEach((k) => {
+        if (k === "last_salary_usd") {
+          next[k] = player.last_salary_usd ?? "";
+        } else if (f[k] !== undefined && f[k] !== null) {
+          next[k] = f[k];
+        } else if (k === "age" && player.age != null) {
+          next[k] = player.age;
+        } else if (k === "prior_seasons" && player.prior_seasons != null) {
+          next[k] = player.prior_seasons;
+        }
+      });
+      setForm(next);
+    }
     const refText =
       player.actual_salary_usd != null
         ? `${fmtTemplate(t.kpi.actualYear, { year: player.year })}: ${fmtUSD(player.actual_salary_usd)}`
@@ -272,11 +359,12 @@ export default function App() {
     e.preventDefault();
     setLoadingPred(true);
     try {
-      const payload = { ...form };
+      const isPos = playerMode === "position";
+      const payload = isPos ? { ...posForm } : { ...form };
       if (payload.last_salary_usd === "" || payload.last_salary_usd === 0) {
         payload.last_salary_usd = null;
       }
-      const res = await fetch(`${API_BASE}/predict`, {
+      const res = await fetch(`${API_BASE}${isPos ? "/pos-predict" : "/predict"}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -288,9 +376,9 @@ export default function App() {
   };
 
   const isRealModel = health?.model_mode === "trained_joblib";
-  const topFeatures = metrics?.feature_importances?.slice(0, 12) || [];
+  const topFeatures = activeMetrics?.feature_importances?.slice(0, 12) || [];
   const maxImp = topFeatures[0]?.avg_importance || 1;
-  const robDims = Object.keys(metrics?.robustness || {});
+  const robDims = Object.keys(activeMetrics?.robustness || {});
 
   return (
     <div className="container">
@@ -303,11 +391,13 @@ export default function App() {
             </span>
             <span className="badge">
               {fmtTemplate(t.uniquePitchersBadge, {
-                n: counts.unique_pitchers.toLocaleString(),
+                n: (pitcherUnique + posUnique).toLocaleString(),
               })}
             </span>
           </div>
-          <p className="subtitle">{t.subtitle}</p>
+          <p className="subtitle">
+            {playerMode === "pitcher" ? t.subtitle : t.posUI.subtitle}
+          </p>
         </div>
 
         <div className="header-controls">
@@ -343,6 +433,39 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {(tab === "explorer" || tab === "calculator" || tab === "metrics") && (
+        <div className="mode-switch" role="group" aria-label="Player type switcher">
+          <button
+            type="button"
+            className={`mode-btn ${playerMode === "pitcher" ? "active" : ""}`}
+            onClick={() => {
+              setPlayerMode("pitcher");
+              setSelected(null);
+              setPrediction(null);
+              setFormLabel("");
+              setSort("actual_desc");
+              setRobDim("Salary Bracket");
+            }}
+          >
+            ⚾ {fmtTemplate(t.modePitchers, { n: pitcherUnique.toLocaleString() })}
+          </button>
+          <button
+            type="button"
+            className={`mode-btn ${playerMode === "position" ? "active" : ""}`}
+            onClick={() => {
+              setPlayerMode("position");
+              setSelected(null);
+              setPrediction(null);
+              setFormLabel("");
+              setSort("actual_desc");
+              setRobDim("Salary Bracket");
+            }}
+          >
+            🏏 {fmtTemplate(t.modePosition, { n: posUnique.toLocaleString() })}
+          </button>
+        </div>
+      )}
 
       {tab === "explorer" && (
         <>
@@ -400,7 +523,10 @@ export default function App() {
                     {selected.name} <span className="pill">{selected.team}</span>
                   </h2>
                   <p className="subtitle">
-                    {roleLabel(selected.role)} · {tierLabel(selected.experience)} ·{" "}
+                    {playerMode === "pitcher"
+                      ? roleLabel(selected.role)
+                      : selected.pos_group}{" "}
+                    · {tierLabel(selected.experience)} ·{" "}
                     {fmtTemplate(t.kpi.ageLabel, { age: selected.age ?? "—" })} ·{" "}
                     {fmtTemplate(t.kpi.priorSeasonsLabel, { n: selected.prior_seasons })}
                   </p>
@@ -439,7 +565,7 @@ export default function App() {
                   </div>
                   <div className="kpi-value">{fmtPredM(selected.predicted_salary_usd)}</div>
                   {(() => {
-                    const rng = fmtRange(selected.predicted_salary_usd);
+                    const rng = fmtRange(selected.predicted_salary_usd, activeRmseUsd);
                     const base = selected.actual_salary_usd ?? selected.last_salary_usd;
                     const delta = base != null ? selected.predicted_salary_usd - base : null;
                     return (
@@ -455,7 +581,10 @@ export default function App() {
                         )}
                         {rng && (
                           <div className="kpi-sub">
-                            {fmtTemplate(t.table.rmseRangeNote, rng)}
+                            {fmtTemplate(
+                              playerMode === "pitcher" ? t.table.rmseRangeNote : t.posUI.rmseRangeNote,
+                              rng
+                            )}
                           </div>
                         )}
                       </>
@@ -470,17 +599,40 @@ export default function App() {
                   <div className="kpi-sub">XGB: {fmtPredM(selected.xgb_predicted_usd)}</div>
                 </div>
                 <div className="kpi">
-                  <div className="kpi-label">{t.kpi.prevPitchingLine}</div>
+                  <div className="kpi-label">
+                    {playerMode === "pitcher" ? t.kpi.prevPitchingLine : t.posUI.prevBattingLine}
+                  </div>
                   <div className="kpi-value" style={{ fontSize: "1.05rem" }}>
-                    {selected.era != null ? `${selected.era.toFixed(2)} ERA` : t.kpi.didNotPitch}
-                    {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} bWAR` : ""}
+                    {playerMode === "pitcher" ? (
+                      <>
+                        {selected.era != null ? `${selected.era.toFixed(2)} ERA` : t.kpi.didNotPitch}
+                        {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} bWAR` : ""}
+                      </>
+                    ) : (
+                      <>
+                        {selected.ops != null ? `${selected.ops.toFixed(3)} OPS` : "—"}
+                        {selected.hr != null ? ` · ${selected.hr} HR` : ""}
+                      </>
+                    )}
                   </div>
                   <div className="kpi-sub">
-                    {selected.innings != null
-                      ? `${selected.innings} IP · ${selected.whip ?? "—"} WHIP · ${selected.k9 ?? "—"} K/9`
-                      : t.kpi.missingPrevSeason}
-                    {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} WAR` : ""}
-                    {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
+                    {playerMode === "pitcher" ? (
+                      <>
+                        {selected.innings != null
+                          ? `${selected.innings} IP · ${selected.whip ?? "—"} WHIP · ${selected.k9 ?? "—"} K/9`
+                          : t.kpi.missingPrevSeason}
+                        {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} WAR` : ""}
+                        {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
+                      </>
+                    ) : (
+                      <>
+                        {selected.avg != null ? `${selected.avg.toFixed(3)} AVG` : "—"}
+                        {selected.rbi != null ? ` · ${selected.rbi} RBI` : ""}
+                        {selected.sb != null ? ` · ${selected.sb} SB` : ""}
+                        {selected.pa != null ? ` · ${selected.pa} PA` : ""}
+                        {selected.career_hr != null ? ` · ${fmtTemplate(t.posUI.careerHr, { n: selected.career_hr })}` : ""}
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -529,16 +681,31 @@ export default function App() {
             <div className="controls">
               <input
                 className="search-input"
-                placeholder={t.filters.searchPlaceholder}
+                placeholder={
+                  playerMode === "pitcher"
+                    ? t.filters.searchPlaceholder
+                    : t.posUI.searchPlaceholder
+                }
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              <select value={role} onChange={(e) => setRole(e.target.value)}>
-                <option value="">{t.filters.allRoles}</option>
-                <option value="Starter">{t.filters.starter}</option>
-                <option value="Reliever">{t.filters.reliever}</option>
-                <option value="Unknown">{t.filters.unknownRoleOption}</option>
-              </select>
+              {playerMode === "pitcher" ? (
+                <select value={role} onChange={(e) => setRole(e.target.value)}>
+                  <option value="">{t.filters.allRoles}</option>
+                  <option value="Starter">{t.filters.starter}</option>
+                  <option value="Reliever">{t.filters.reliever}</option>
+                  <option value="Unknown">{t.filters.unknownRoleOption}</option>
+                </select>
+              ) : (
+                <select value={posFilter} onChange={(e) => setPosFilter(e.target.value)}>
+                  <option value="">{t.posUI.allPositions}</option>
+                  {POS_GROUPS.map((pg) => (
+                    <option key={pg} value={pg}>
+                      {pg}
+                    </option>
+                  ))}
+                </select>
+              )}
               <select value={experience} onChange={(e) => setExperience(e.target.value)}>
                 <option value="">{t.filters.allTiers}</option>
                 <option value="Rookie">{t.filters.rookieOption}</option>
@@ -550,12 +717,23 @@ export default function App() {
                 <option value="predicted_desc">{t.filters.sortPredicted}</option>
                 <option value="underpaid">{t.filters.sortUnderpaid}</option>
                 <option value="overpaid">{t.filters.sortOverpaid}</option>
-                <option value="war_desc">{t.filters.sortWar}</option>
-                <option value="era_asc">{t.filters.sortEra}</option>
+                {playerMode === "pitcher" ? (
+                  <>
+                    <option value="war_desc">{t.filters.sortWar}</option>
+                    <option value="era_asc">{t.filters.sortEra}</option>
+                  </>
+                ) : (
+                  <>
+                    <option value="ops_desc">{t.posUI.sortOps}</option>
+                    <option value="hr_desc">{t.posUI.sortHr}</option>
+                  </>
+                )}
               </select>
             </div>
 
-            <div className="table-legend">{t.table.legendText}</div>
+            <div className="table-legend">
+              {playerMode === "pitcher" ? t.table.legendText : t.posUI.legendText}
+            </div>
 
             {loadingPlayers ? (
               <div className="empty-state">{t.table.loading}</div>
@@ -568,15 +746,15 @@ export default function App() {
                     <tr>
                       <th>{t.table.player}</th>
                       <th>{t.table.yearSet}</th>
-                      <th>{t.table.role}</th>
+                      <th>{playerMode === "pitcher" ? t.table.role : t.posUI.colPos}</th>
                       <th>{t.table.tier}</th>
-                      <th className="num">{t.table.era}</th>
-                      <th className="num">{t.table.ip}</th>
-                      <th className="num">{t.table.war}</th>
+                      <th className="num">{playerMode === "pitcher" ? t.table.era : t.posUI.colOps}</th>
+                      <th className="num">{playerMode === "pitcher" ? t.table.ip : t.posUI.colHr}</th>
+                      <th className="num">{playerMode === "pitcher" ? t.table.war : t.posUI.colRbi}</th>
                       <th className="num hint-abbr" title={t.table.tooltipActual}>
                         {dataset === "projected_2027" ? t.table.prevSalary : t.table.actualOrPrev}
                       </th>
-                      <th className="num hint-abbr" title={t.table.rmseBadge}>
+                      <th className="num hint-abbr" title={playerMode === "pitcher" ? t.table.rmseBadge : t.posUI.rmseBadge}>
                         {t.table.predicted}
                       </th>
                       <th className="num hint-abbr" title={t.table.tooltipDiff}>
@@ -615,23 +793,37 @@ export default function App() {
                             </span>
                           </td>
                           <td>
-                            <span
-                              className={`pill ${p.role.toLowerCase()} ${p.role === "Unknown" ? "hint-abbr" : ""}`}
-                              title={p.role === "Unknown" ? t.table.tooltipNoPrev : undefined}
-                            >
-                              {roleLabel(p.role)}
-                            </span>
+                            {playerMode === "pitcher" ? (
+                              <span
+                                className={`pill ${p.role.toLowerCase()} ${p.role === "Unknown" ? "hint-abbr" : ""}`}
+                                title={p.role === "Unknown" ? t.table.tooltipNoPrev : undefined}
+                              >
+                                {roleLabel(p.role)}
+                              </span>
+                            ) : (
+                              <span className="pill">{p.pos_group}</span>
+                            )}
                           </td>
                           <td>{tierLabel(p.experience)}</td>
-                          <td className="num" title={p.era == null ? t.table.tooltipNoPrev : undefined}>
-                            {p.era != null ? p.era.toFixed(2) : "—"}
-                          </td>
-                          <td className="num" title={p.innings == null ? t.table.tooltipNoPrev : undefined}>
-                            {p.innings != null ? p.innings.toFixed(1) : "—"}
-                          </td>
-                          <td className="num" title={p.career_war != null ? `Career bWAR: ${p.career_war.toFixed(1)}` : undefined}>
-                            {p.prev_war != null ? p.prev_war.toFixed(1) : "—"}
-                          </td>
+                          {playerMode === "pitcher" ? (
+                            <>
+                              <td className="num" title={p.era == null ? t.table.tooltipNoPrev : undefined}>
+                                {p.era != null ? p.era.toFixed(2) : "—"}
+                              </td>
+                              <td className="num" title={p.innings == null ? t.table.tooltipNoPrev : undefined}>
+                                {p.innings != null ? p.innings.toFixed(1) : "—"}
+                              </td>
+                              <td className="num" title={p.career_war != null ? `Career bWAR: ${p.career_war.toFixed(1)}` : undefined}>
+                                {p.prev_war != null ? p.prev_war.toFixed(1) : "—"}
+                              </td>
+                            </>
+                          ) : (
+                            <>
+                              <td className="num">{p.ops != null ? p.ops.toFixed(3) : "—"}</td>
+                              <td className="num">{p.hr != null ? p.hr : "—"}</td>
+                              <td className="num">{p.rbi != null ? p.rbi : "—"}</td>
+                            </>
+                          )}
                           <td className="num">
                             {refSal != null ? fmtPredM(refSal) : "—"}
                             {p.actual_salary_usd == null && p.last_salary_usd != null ? (
@@ -679,7 +871,7 @@ export default function App() {
         <div className="card">
           <div className="detail-head">
             <div>
-              <h2>{t.calc.title}</h2>
+              <h2>{playerMode === "pitcher" ? t.calc.title : t.posUI.calcTitle}</h2>
               <p className="subtitle">
                 {fmtTemplate(t.calc.loadedProfile, {
                   label: formLabel || t.calc.customPitcher,
@@ -696,6 +888,7 @@ export default function App() {
                 className="btn-ghost"
                 onClick={() => {
                   setForm(INITIAL_FORM);
+                  setPosForm(INITIAL_POS_FORM);
                   setFormLabel("");
                   setPrediction(null);
                 }}
@@ -711,7 +904,10 @@ export default function App() {
                 <div className="kpi-label">{t.calc.ensemblePred}</div>
                 <div className="kpi-value">{fmtPredM(prediction.ensemble_predicted_usd)}</div>
                 <div className="kpi-sub">
-                  {fmtTemplate(t.table.rmseRangeNote, fmtRange(prediction.ensemble_predicted_usd))}
+                  {fmtTemplate(
+                    playerMode === "pitcher" ? t.table.rmseRangeNote : t.posUI.rmseRangeNote,
+                    fmtRange(prediction.ensemble_predicted_usd, activeRmseUsd)
+                  )}
                 </div>
               </div>
               <div className="kpi">
@@ -737,25 +933,69 @@ export default function App() {
           )}
 
           <form onSubmit={handlePredict}>
-            {SECTION_KEYS.map((section) => (
-              <div className="form-section" key={section.key}>
-                <h3>{t.calc.sections[section.key]}</h3>
-                <div className="grid">
-                  {section.fields.map((key) => (
-                    <label key={key}>
-                      {t.calc.fields[key] || key}
-                      <input
-                        type="number"
-                        step="any"
-                        value={form[key] ?? ""}
-                        placeholder={t.calc.optionalPlaceholder}
-                        onChange={(e) => updateField(key, e.target.value)}
-                      />
-                    </label>
-                  ))}
+            {playerMode === "pitcher" ? (
+              SECTION_KEYS.map((section) => (
+                <div className="form-section" key={section.key}>
+                  <h3>{t.calc.sections[section.key]}</h3>
+                  <div className="grid">
+                    {section.fields.map((key) => (
+                      <label key={key}>
+                        {t.calc.fields[key] || key}
+                        <input
+                          type="number"
+                          step="any"
+                          value={form[key] ?? ""}
+                          placeholder={t.calc.optionalPlaceholder}
+                          onChange={(e) => updateField(key, e.target.value)}
+                        />
+                      </label>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            ) : (
+              POS_SECTION_KEYS.map((section) => (
+                <div className="form-section" key={section.key}>
+                  <h3>{t.posUI[section.key]}</h3>
+                  <div className="grid">
+                    {section.key === "secProfile" && (
+                      <label>
+                        {t.posUI.posField}
+                        <select
+                          value={posForm.pos_group}
+                          onChange={(e) =>
+                            setPosForm((prev) => ({ ...prev, pos_group: e.target.value }))
+                          }
+                        >
+                          {POS_GROUPS.map((pg) => (
+                            <option key={pg} value={pg}>
+                              {pg}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                    {section.fields.map((key) => (
+                      <label key={key}>
+                        {t.posUI.fields[key] || key}
+                        <input
+                          type="number"
+                          step="any"
+                          value={posForm[key] ?? ""}
+                          placeholder={t.calc.optionalPlaceholder}
+                          onChange={(e) =>
+                            setPosForm((prev) => ({
+                              ...prev,
+                              [key]: e.target.value === "" ? null : Number(e.target.value),
+                            }))
+                          }
+                        />
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))
+            )}
             <button className="btn" type="submit" disabled={loadingPred}>
               {loadingPred ? t.calc.predicting : t.calc.predictBtn}
             </button>
@@ -768,18 +1008,18 @@ export default function App() {
           <div className="kpi-grid">
             <div className="kpi">
               <div className="kpi-label">{t.kpi.trainObs}</div>
-              <div className="kpi-value">{metrics?.dataset?.train_observations?.toLocaleString() || "—"}</div>
-              <div className="kpi-sub">{metrics?.dataset?.train_years || "2001–2025"}</div>
+              <div className="kpi-value">{activeMetrics?.dataset?.train_observations?.toLocaleString() || "—"}</div>
+              <div className="kpi-sub">{activeMetrics?.dataset?.train_years || "2001–2025"}</div>
             </div>
             <div className="kpi">
               <div className="kpi-label">{t.kpi.holdout2026Card}</div>
-              <div className="kpi-value">{metrics?.dataset?.test_observations?.toLocaleString() || "—"}</div>
+              <div className="kpi-value">{activeMetrics?.dataset?.test_observations?.toLocaleString() || "—"}</div>
               <div className="kpi-sub">{t.kpi.strictlyIsolated}</div>
             </div>
             <div className="kpi">
               <div className="kpi-label">{t.kpi.predictorsCard}</div>
-              <div className="kpi-value">{metrics?.dataset?.predictors || 27}</div>
-              <div className="kpi-sub">{t.kpi.predictorsSub}</div>
+              <div className="kpi-value">{activeMetrics?.dataset?.predictors || "—"}</div>
+              <div className="kpi-sub">{playerMode === "pitcher" ? t.kpi.predictorsSub : "Hitting + career + position"}</div>
             </div>
             <div className="kpi highlight">
               <div className="kpi-label">{t.kpi.ensembleDollarR2}</div>
@@ -789,9 +1029,9 @@ export default function App() {
           </div>
 
           <div className="card">
-            <h2>{t.metrics.partFTitle}</h2>
+            <h2>{playerMode === "pitcher" ? t.metrics.partFTitle : t.posUI.partFTitle}</h2>
             <p className="subtitle" style={{ marginBottom: "1rem" }}>
-              {t.metrics.partFSub}
+              {playerMode === "pitcher" ? t.metrics.partFSub : t.posUI.partFSub}
             </p>
             <div className="table-wrap">
               <table>
@@ -808,11 +1048,13 @@ export default function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {(metrics?.test_results || []).map((row) => (
+                  {(activeMetrics?.test_results || []).map((row) => (
                     <tr
                       key={row.model}
                       className={
-                        row.model === "WAR Ensemble (v2, 32 feats)" ? "best-row" : ""
+                        row.model === (playerMode === "pitcher" ? "WAR Ensemble (v2, 32 feats)" : "Position Ensemble")
+                          ? "best-row"
+                          : ""
                       }
                     >
                       <td>
@@ -833,13 +1075,13 @@ export default function App() {
           </div>
 
           <div className="card">
-            <h2>{t.metrics.featTitle}</h2>
+            <h2>{playerMode === "pitcher" ? t.metrics.featTitle : t.posUI.featTitle}</h2>
             <p className="subtitle" style={{ marginBottom: "1rem" }}>
-              {t.metrics.featSub}
+              {playerMode === "pitcher" ? t.metrics.featSub : t.posUI.featSub}
             </p>
             {topFeatures.map((item) => (
               <div className="bar-row" key={item.feature}>
-                <span>{t.featureLabels[item.feature] || item.feature}</span>
+                <span>{t.featureLabels[item.feature] || t.posUI.fields[item.feature] || item.feature}</span>
                 <div className="bar-track">
                   <div
                     className="bar-fill"
@@ -860,7 +1102,7 @@ export default function App() {
                   className={`subtab ${robDim === dim ? "active" : ""}`}
                   onClick={() => setRobDim(dim)}
                 >
-                  {t.metrics.robDims[dim] || dim}
+                  {(playerMode === "pitcher" ? t.metrics.robDims[dim] : t.posUI.robDims[dim]) || dim}
                 </button>
               ))}
             </div>
@@ -877,7 +1119,7 @@ export default function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {(metrics?.robustness?.[robDim] || []).map((row) => (
+                  {(activeMetrics?.robustness?.[robDim] || []).map((row) => (
                     <tr key={row.group}>
                       <td>
                         <strong>{row.group}</strong>
