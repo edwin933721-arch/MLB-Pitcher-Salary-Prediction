@@ -14,6 +14,16 @@ const fmtUSD = (val) =>
       }).format(val);
 
 const fmtM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(2)}M`);
+const fmtPredM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(1)}M`);
+const OVERALL_RMSE_USD = 3_158_417;
+const fmtRange = (val) => {
+  if (val == null) return null;
+  const low = Math.max(780_000, val - OVERALL_RMSE_USD);
+  const high = val + OVERALL_RMSE_USD;
+  return { low: fmtPredM(low), high: fmtPredM(high) };
+};
+const isMultiTeam = (team) => /^\d+TM$/i.test(team || "");
+const teamCount = (team) => (team || "").replace(/\D+/g, "") || "2";
 
 const INITIAL_FORM = {
   age: 28,
@@ -410,26 +420,37 @@ export default function App() {
                       ? t.kpi.projected2027
                       : t.kpi.ensemblePredicted}
                   </div>
-                  <div className="kpi-value">{fmtUSD(selected.predicted_salary_usd)}</div>
+                  <div className="kpi-value">{fmtPredM(selected.predicted_salary_usd)}</div>
                   {(() => {
+                    const rng = fmtRange(selected.predicted_salary_usd);
                     const base = selected.actual_salary_usd ?? selected.last_salary_usd;
-                    if (base == null) return <div className="kpi-sub">{t.kpi.noPriorSalary}</div>;
-                    const delta = selected.predicted_salary_usd - base;
+                    const delta = base != null ? selected.predicted_salary_usd - base : null;
                     return (
-                      <div className={`kpi-sub ${delta >= 0 ? "pos" : "neg"}`}>
-                        {delta >= 0 ? "+" : ""}
-                        {fmtUSD(delta)}{" "}
-                        {selected.actual_salary_usd != null ? t.kpi.vsActual : t.kpi.vsPrevSalary}
-                      </div>
+                      <>
+                        {delta != null ? (
+                          <div className={`kpi-sub ${delta >= 0 ? "pos" : "neg"}`}>
+                            {delta >= 0 ? "+" : "−"}
+                            {fmtPredM(Math.abs(delta))}{" "}
+                            {selected.actual_salary_usd != null ? t.kpi.vsActual : t.kpi.vsPrevSalary}
+                          </div>
+                        ) : (
+                          <div className="kpi-sub">{t.kpi.noPriorSalary}</div>
+                        )}
+                        {rng && (
+                          <div className="kpi-sub">
+                            {fmtTemplate(t.table.rmseRangeNote, rng)}
+                          </div>
+                        )}
+                      </>
                     );
                   })()}
                 </div>
                 <div className="kpi">
                   <div className="kpi-label">{t.kpi.modelBreakdown}</div>
                   <div className="kpi-value" style={{ fontSize: "1.05rem" }}>
-                    RF: {fmtM(selected.rf_predicted_usd)}
+                    RF: {fmtPredM(selected.rf_predicted_usd)}
                   </div>
-                  <div className="kpi-sub">XGB: {fmtM(selected.xgb_predicted_usd)}</div>
+                  <div className="kpi-sub">XGB: {fmtPredM(selected.xgb_predicted_usd)}</div>
                 </div>
                 <div className="kpi">
                   <div className="kpi-label">{t.kpi.prevPitchingLine}</div>
@@ -513,6 +534,8 @@ export default function App() {
               </select>
             </div>
 
+            <div className="table-legend">{t.table.legendText}</div>
+
             {loadingPlayers ? (
               <div className="empty-state">{t.table.loading}</div>
             ) : pagedPlayers.length === 0 ? (
@@ -528,17 +551,22 @@ export default function App() {
                       <th>{t.table.tier}</th>
                       <th className="num">{t.table.era}</th>
                       <th className="num">{t.table.ip}</th>
-                      <th className="num">
+                      <th className="num hint-abbr" title={t.table.tooltipActual}>
                         {dataset === "projected_2027" ? t.table.prevSalary : t.table.actualOrPrev}
                       </th>
-                      <th className="num">{t.table.predicted}</th>
-                      <th className="num">{t.table.diff}</th>
+                      <th className="num hint-abbr" title={t.table.rmseBadge}>
+                        {t.table.predicted}
+                      </th>
+                      <th className="num hint-abbr" title={t.table.tooltipDiff}>
+                        {dataset === "projected_2027" ? t.table.diffProj : t.table.diff}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {pagedPlayers.map((p) => {
                       const refSal = p.actual_salary_usd ?? p.last_salary_usd;
                       const diff = refSal != null ? (p.predicted_salary_usd || 0) - refSal : null;
+                      const multi = isMultiTeam(p.team);
                       return (
                         <tr
                           key={p.id || `${p.player_id}-${p.year}`}
@@ -547,7 +575,17 @@ export default function App() {
                         >
                           <td>
                             <strong>{p.name}</strong>{" "}
-                            <span style={{ color: "var(--muted)", fontSize: "0.82rem" }}>{p.team}</span>
+                            <span
+                              className={multi ? "hint-abbr" : ""}
+                              style={{ color: "var(--muted)", fontSize: "0.82rem" }}
+                              title={
+                                multi
+                                  ? fmtTemplate(t.table.tooltipMultiTeam, { n: teamCount(p.team) })
+                                  : undefined
+                              }
+                            >
+                              {p.team}
+                            </span>
                           </td>
                           <td>
                             <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
@@ -555,13 +593,22 @@ export default function App() {
                             </span>
                           </td>
                           <td>
-                            <span className={`pill ${p.role.toLowerCase()}`}>{roleLabel(p.role)}</span>
+                            <span
+                              className={`pill ${p.role.toLowerCase()} ${p.role === "Unknown" ? "hint-abbr" : ""}`}
+                              title={p.role === "Unknown" ? t.table.tooltipNoPrev : undefined}
+                            >
+                              {roleLabel(p.role)}
+                            </span>
                           </td>
                           <td>{tierLabel(p.experience)}</td>
-                          <td className="num">{p.era != null ? p.era.toFixed(2) : "—"}</td>
-                          <td className="num">{p.innings != null ? p.innings.toFixed(1) : "—"}</td>
+                          <td className="num" title={p.era == null ? t.table.tooltipNoPrev : undefined}>
+                            {p.era != null ? p.era.toFixed(2) : "—"}
+                          </td>
+                          <td className="num" title={p.innings == null ? t.table.tooltipNoPrev : undefined}>
+                            {p.innings != null ? p.innings.toFixed(1) : "—"}
+                          </td>
                           <td className="num">
-                            {refSal != null ? fmtUSD(refSal) : "—"}
+                            {refSal != null ? fmtPredM(refSal) : "—"}
                             {p.actual_salary_usd == null && p.last_salary_usd != null ? (
                               <span style={{ color: "var(--muted)", fontSize: "0.72rem" }}>
                                 {" "}
@@ -569,9 +616,9 @@ export default function App() {
                               </span>
                             ) : null}
                           </td>
-                          <td className="num">{fmtUSD(p.predicted_salary_usd)}</td>
+                          <td className="num">{fmtPredM(p.predicted_salary_usd)}</td>
                           <td className={`num ${diff == null ? "" : diff >= 0 ? "pos" : "neg"}`}>
-                            {diff == null ? "—" : `${diff >= 0 ? "+" : ""}${fmtUSD(diff)}`}
+                            {diff == null ? "—" : `${diff >= 0 ? "+" : "−"}${fmtPredM(Math.abs(diff))}`}
                           </td>
                         </tr>
                       );
@@ -637,17 +684,19 @@ export default function App() {
             <div className="kpi-grid">
               <div className="kpi highlight">
                 <div className="kpi-label">{t.calc.ensemblePred}</div>
-                <div className="kpi-value">{fmtUSD(prediction.ensemble_predicted_usd)}</div>
-                <div className="kpi-sub">{t.calc.ensembleSub}</div>
+                <div className="kpi-value">{fmtPredM(prediction.ensemble_predicted_usd)}</div>
+                <div className="kpi-sub">
+                  {fmtTemplate(t.table.rmseRangeNote, fmtRange(prediction.ensemble_predicted_usd))}
+                </div>
               </div>
               <div className="kpi">
                 <div className="kpi-label">{t.calc.rfLabel}</div>
-                <div className="kpi-value">{fmtUSD(prediction.rf_predicted_usd)}</div>
+                <div className="kpi-value">{fmtPredM(prediction.rf_predicted_usd)}</div>
                 <div className="kpi-sub">{t.calc.rfSub}</div>
               </div>
               <div className="kpi">
                 <div className="kpi-label">{t.calc.xgbLabel}</div>
-                <div className="kpi-value">{fmtUSD(prediction.xgb_predicted_usd)}</div>
+                <div className="kpi-value">{fmtPredM(prediction.xgb_predicted_usd)}</div>
                 <div className="kpi-sub">{t.calc.xgbSub}</div>
               </div>
               <div className="kpi">
