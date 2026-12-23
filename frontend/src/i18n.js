@@ -21,7 +21,7 @@ export const TRANSLATIONS = {
     },
     quickStartTitle: "Quick Start:",
     quickStartBody:
-      "Explore {n} MLB pitchers across 2026 Holdout, 2027 Projections, and the 2001–2025 Archive — click any row to inspect or run a what-if forecast.",
+      "Explore {n} MLB players across 2026 Holdout, 2027 Projections, and the 2001–2025 Archive — click any row to inspect or run a what-if forecast.",
     fullGuide: "Full Guide",
     dismiss: "Dismiss",
     kpi: {
@@ -59,7 +59,7 @@ export const TRANSLATIONS = {
       holdout_2026: "2026 Holdout ({n})",
       projected_2027: "2027 Projections ({n})",
       archive: "Historical Archive ({n})",
-      all: "All Pitchers ({n})",
+      all: "All Players ({n})",
       tag_holdout_2026: "2026 Holdout",
       tag_projected_2027: "2027 Projected",
       tag_archive: "Archive (In-Sample)",
@@ -116,7 +116,7 @@ export const TRANSLATIONS = {
       costPerWarLabel: "Cost / WAR",
       loading: "Loading MLB pitchers…",
       empty: "No pitchers match those filters.",
-      showing: "Showing {start}–{end} of {total} pitchers (click any row for details)",
+      showing: "Showing {start}–{end} of {total} players (click any row for details)",
       prevBtn: "← Prev",
       nextBtn: "Next →",
       pageOf: "Page {page} / {total}",
@@ -427,7 +427,7 @@ export const TRANSLATIONS = {
     },
     quickStartTitle: "快速上手：",
     quickStartBody:
-      "自由探索 {n} 位 MLB 投手（含 2026 測試集、2027 薪資預測與 2001–2025 歷史資料庫），點選任一列即可查看明細或帶入 What-If 模擬。",
+      "自由探索 {n} 位 MLB 球員（含 2026 測試集、2027 薪資預測與 2001–2025 歷史資料庫），點選任一列即可查看明細或帶入 What-If 模擬。",
     fullGuide: "完整教學",
     dismiss: "關閉",
     kpi: {
@@ -465,7 +465,7 @@ export const TRANSLATIONS = {
       holdout_2026: "2026 測試集 ({n})",
       projected_2027: "2027 薪資預測 ({n})",
       archive: "歷史資料庫 ({n})",
-      all: "全部投手 ({n})",
+      all: "全部球員 ({n})",
       tag_holdout_2026: "2026 測試集",
       tag_projected_2027: "2027 預測",
       tag_archive: "歷史資料（樣本內）",
@@ -522,7 +522,7 @@ export const TRANSLATIONS = {
       costPerWarLabel: "每 WAR 成本",
       loading: "正在載入 MLB 投手資料…",
       empty: "沒有符合篩選條件的投手。",
-      showing: "顯示第 {start}–{end} 筆，共 {total} 位投手（點選任一列查看明細）",
+      showing: "顯示第 {start}–{end} 筆，共 {total} 位球員（點選任一列查看明細）",
       prevBtn: "← 上一頁",
       nextBtn: "下一頁 →",
       pageOf: "第 {page} / {total} 頁",
@@ -833,7 +833,7 @@ export const TRANSLATIONS = {
     },
     quickStartTitle: "クイックスタート：",
     quickStartBody:
-      "2026 テストデータ・2027 年俸予測・2001–2025 歴代アーカイブから {n} 人の MLB 投手を探索できます。行をクリックすると詳細表示や What-If 予測ができます。",
+      "2026 テストデータ・2027 年俸予測・2001–2025 歴代アーカイブから {n} 人の MLB 選手を探索できます。行をクリックすると詳細表示や What-If 予測ができます。",
     fullGuide: "詳しい使い方",
     dismiss: "閉じる",
     kpi: {
@@ -871,7 +871,7 @@ export const TRANSLATIONS = {
       holdout_2026: "2026 検証セット ({n})",
       projected_2027: "2027 年俸予測 ({n})",
       archive: "歴代アーカイブ ({n})",
-      all: "全投手 ({n})",
+      all: "全選手 ({n})",
       tag_holdout_2026: "2026 検証セット",
       tag_projected_2027: "2027 予測",
       tag_archive: "歴代（学習内データ）",

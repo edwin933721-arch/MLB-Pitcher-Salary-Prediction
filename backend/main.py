@@ -74,6 +74,8 @@ def _get_pos_catalog() -> Dict[str, Any]:
 
 ALLOWED_ORIGINS = [
     "https://mlb-pitcher-salary-prediction.vercel.app",
+    "https://mlb-player-salary-prediction.vercel.app",
+    "https://how-much-is-he-worth.vercel.app",
     "http://localhost:5173",
 ]
 
