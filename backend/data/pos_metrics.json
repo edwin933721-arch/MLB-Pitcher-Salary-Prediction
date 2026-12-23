@@ -1,15 +1,14 @@
 {
   "dataset": {
-    "train_observations": 10000,
-    "val_observations": 2455,
+    "train_observations": 10016,
     "test_observations": 419,
-    "predictors": 52,
+    "predictors": 59,
     "train_years": "2001\u20132025",
     "test_year": 2026
   },
   "model": {
-    "name": "Position Player 50/50 RF + XGBoost Ensemble",
-    "active_model_label": "Position Ensemble"
+    "name": "Position Player v2 (+Traditional Fielding, 59 feats)",
+    "active_model_label": "Position Ensemble (v2 +Fielding)"
   },
   "predictors": [
     "prev_G",
@@ -38,6 +37,13 @@
     "prev_K_rate",
     "prev_HR_rate",
     "prev_SB_net",
+    "prev_fld_inn",
+    "prev_assists",
+    "prev_putouts",
+    "prev_errors",
+    "prev_dp",
+    "prev_fld_pct",
+    "prev_rf9",
     "ops_3yr_avg",
     "hr_3yr_sum",
     "pa_3yr_sum",
@@ -67,6 +73,16 @@
   ],
   "test_results": [
     {
+      "model": "Position Ensemble (v1, 52 feats)",
+      "mae_usd": 1505869.0,
+      "rmse_usd": 3385705.0,
+      "r2": 0.851,
+      "log_mae": 0.2517,
+      "log_rmse": 0.4283,
+      "log_r2": 0.8859,
+      "dollar_bias_usd": 552291.0
+    },
+    {
       "model": "Previous Salary",
       "mae_usd": 1719549.0,
       "rmse_usd": 3518033.0,
@@ -88,43 +104,43 @@
     },
     {
       "model": "Yearly OLS",
-      "mae_usd": 2060098.0,
-      "rmse_usd": 4136559.0,
-      "r2": 0.7775,
-      "log_mae": 0.375,
-      "log_rmse": 0.5334,
+      "mae_usd": 2102135.0,
+      "rmse_usd": 4264274.0,
+      "r2": 0.7636,
+      "log_mae": 0.3759,
+      "log_rmse": 0.5335,
       "log_r2": 0.8231,
-      "dollar_bias_usd": -346908.0
+      "dollar_bias_usd": -397039.0
     },
     {
-      "model": "Nominal RF",
-      "mae_usd": 1515138.0,
-      "rmse_usd": 3468496.0,
-      "r2": 0.8436,
-      "log_mae": 0.2549,
-      "log_rmse": 0.4391,
-      "log_r2": 0.8802,
-      "dollar_bias_usd": 665859.0
+      "model": "Nominal RF (+Fielding)",
+      "mae_usd": 1507421.0,
+      "rmse_usd": 3489376.0,
+      "r2": 0.8417,
+      "log_mae": 0.2529,
+      "log_rmse": 0.4373,
+      "log_r2": 0.8811,
+      "dollar_bias_usd": 671810.0
     },
     {
-      "model": "Nominal XGBoost",
-      "mae_usd": 1536187.0,
-      "rmse_usd": 3401297.0,
-      "r2": 0.8496,
-      "log_mae": 0.2556,
-      "log_rmse": 0.4258,
-      "log_r2": 0.8873,
-      "dollar_bias_usd": 438723.0
+      "model": "Nominal XGBoost (+Fielding)",
+      "mae_usd": 1539399.0,
+      "rmse_usd": 3398235.0,
+      "r2": 0.8499,
+      "log_mae": 0.2515,
+      "log_rmse": 0.4212,
+      "log_r2": 0.8897,
+      "dollar_bias_usd": 451990.0
     },
     {
-      "model": "Position Ensemble",
-      "mae_usd": 1505869.0,
-      "rmse_usd": 3385705.0,
-      "r2": 0.851,
-      "log_mae": 0.2517,
-      "log_rmse": 0.4283,
-      "log_r2": 0.8859,
-      "dollar_bias_usd": 552291.0
+      "model": "Position Ensemble (v2 +Fielding)",
+      "mae_usd": 1490030.0,
+      "rmse_usd": 3387052.0,
+      "r2": 0.8509,
+      "log_mae": 0.2477,
+      "log_rmse": 0.4247,
+      "log_r2": 0.8879,
+      "dollar_bias_usd": 561900.0
     }
   ],
   "robustness": {
@@ -132,475 +148,552 @@
       {
         "group": "<$1M",
         "observations": 173,
-        "mae_m": 0.131,
-        "rmse_m": 0.273,
-        "log_rmse": 0.229,
-        "bias_m": -0.101
+        "mae_m": 0.134,
+        "rmse_m": 0.277,
+        "log_rmse": 0.234,
+        "bias_m": -0.104
       },
       {
         "group": "$1\u20135M",
         "observations": 108,
-        "mae_m": 1.26,
-        "rmse_m": 2.489,
-        "log_rmse": 0.625,
-        "bias_m": -0.492
+        "mae_m": 1.207,
+        "rmse_m": 2.438,
+        "log_rmse": 0.612,
+        "bias_m": -0.476
       },
       {
         "group": "$5\u201310M",
         "observations": 49,
-        "mae_m": 1.405,
-        "rmse_m": 1.871,
-        "log_rmse": 0.395,
-        "bias_m": 1.134
+        "mae_m": 1.372,
+        "rmse_m": 1.848,
+        "log_rmse": 0.393,
+        "bias_m": 1.102
       },
       {
         "group": "$10\u201320M",
         "observations": 47,
-        "mae_m": 3.299,
-        "rmse_m": 4.406,
-        "log_rmse": 0.52,
-        "bias_m": 1.1
+        "mae_m": 3.34,
+        "rmse_m": 4.434,
+        "log_rmse": 0.522,
+        "bias_m": 1.371
       },
       {
         "group": "$20M+",
         "observations": 42,
-        "mae_m": 5.912,
-        "rmse_m": 8.504,
-        "log_rmse": 0.353,
-        "bias_m": 4.637
+        "mae_m": 5.868,
+        "rmse_m": 8.536,
+        "log_rmse": 0.354,
+        "bias_m": 4.438
       }
     ],
     "Experience": [
       {
         "group": "0\u20132 Seasons",
         "observations": 113,
-        "mae_m": 0.434,
-        "rmse_m": 1.972,
-        "log_rmse": 0.383,
-        "bias_m": 0.382
+        "mae_m": 0.439,
+        "rmse_m": 2.012,
+        "log_rmse": 0.386,
+        "bias_m": 0.383
       },
       {
         "group": "3\u20135 Seasons",
         "observations": 144,
-        "mae_m": 0.63,
-        "rmse_m": 1.416,
-        "log_rmse": 0.321,
-        "bias_m": 0.339
+        "mae_m": 0.626,
+        "rmse_m": 1.449,
+        "log_rmse": 0.319,
+        "bias_m": 0.34
       },
       {
         "group": "6+ Seasons",
         "observations": 162,
-        "mae_m": 3.033,
-        "rmse_m": 5.015,
-        "log_rmse": 0.53,
-        "bias_m": 0.861
+        "mae_m": 2.991,
+        "rmse_m": 4.998,
+        "log_rmse": 0.522,
+        "bias_m": 0.883
       }
     ],
     "Position Group": [
       {
         "group": "1B",
         "observations": 41,
-        "mae_m": 2.291,
-        "rmse_m": 4.43,
-        "log_rmse": 0.721,
-        "bias_m": -0.088
+        "mae_m": 2.205,
+        "rmse_m": 4.289,
+        "log_rmse": 0.717,
+        "bias_m": -0.147
       },
       {
         "group": "2B",
         "observations": 53,
-        "mae_m": 1.232,
-        "rmse_m": 2.31,
-        "log_rmse": 0.344,
-        "bias_m": 0.655
+        "mae_m": 1.185,
+        "rmse_m": 2.239,
+        "log_rmse": 0.341,
+        "bias_m": 0.619
       },
       {
         "group": "3B",
         "observations": 47,
-        "mae_m": 1.144,
-        "rmse_m": 2.232,
-        "log_rmse": 0.405,
-        "bias_m": 0.544
+        "mae_m": 1.12,
+        "rmse_m": 2.144,
+        "log_rmse": 0.407,
+        "bias_m": 0.575
       },
       {
         "group": "C",
         "observations": 62,
-        "mae_m": 1.17,
-        "rmse_m": 1.988,
-        "log_rmse": 0.423,
+        "mae_m": 1.136,
+        "rmse_m": 1.995,
+        "log_rmse": 0.413,
         "bias_m": -0.188
       },
       {
         "group": "CF",
         "observations": 52,
-        "mae_m": 1.113,
-        "rmse_m": 2.818,
-        "log_rmse": 0.268,
-        "bias_m": 0.806
+        "mae_m": 1.102,
+        "rmse_m": 2.803,
+        "log_rmse": 0.257,
+        "bias_m": 0.752
       },
       {
         "group": "DH",
         "observations": 31,
-        "mae_m": 2.396,
-        "rmse_m": 4.068,
+        "mae_m": 2.351,
+        "rmse_m": 4.042,
         "log_rmse": 0.571,
-        "bias_m": 0.252
+        "bias_m": 0.431
       },
       {
         "group": "OF",
         "observations": 91,
         "mae_m": 1.418,
-        "rmse_m": 3.976,
+        "rmse_m": 4.012,
         "log_rmse": 0.335,
-        "bias_m": 0.802
+        "bias_m": 0.824
       },
       {
         "group": "SS",
         "observations": 40,
-        "mae_m": 2.063,
-        "rmse_m": 4.662,
-        "log_rmse": 0.37,
-        "bias_m": 1.635
+        "mae_m": 2.186,
+        "rmse_m": 4.854,
+        "log_rmse": 0.369,
+        "bias_m": 1.682
       },
       {
         "group": "UT",
         "observations": 2,
-        "mae_m": 0.872,
-        "rmse_m": 1.221,
-        "log_rmse": 0.71,
-        "bias_m": -0.856
+        "mae_m": 0.723,
+        "rmse_m": 1.004,
+        "log_rmse": 0.625,
+        "bias_m": -0.696
       }
     ],
     "Salary History": [
       {
         "group": "Available",
         "observations": 338,
-        "mae_m": 1.777,
-        "rmse_m": 3.652,
-        "log_rmse": 0.43,
-        "bias_m": 0.603
+        "mae_m": 1.757,
+        "rmse_m": 3.653,
+        "log_rmse": 0.424,
+        "bias_m": 0.615
       },
       {
         "group": "Missing",
         "observations": 81,
-        "mae_m": 0.374,
-        "rmse_m": 1.911,
-        "log_rmse": 0.422,
-        "bias_m": 0.341
+        "mae_m": 0.376,
+        "rmse_m": 1.916,
+        "log_rmse": 0.427,
+        "bias_m": 0.342
       }
     ]
   },
   "feature_importances": [
     {
       "feature": "last_log_salary",
-      "rf_importance": 0.483,
-      "xgb_importance": 0.3889,
-      "avg_importance": 0.4359
+      "rf_importance": 0.4905,
+      "xgb_importance": 0.3058,
+      "avg_importance": 0.3981
     },
     {
       "feature": "career_R",
-      "rf_importance": 0.1569,
-      "xgb_importance": 0.1214,
-      "avg_importance": 0.1392
+      "rf_importance": 0.154,
+      "xgb_importance": 0.1999,
+      "avg_importance": 0.177
     },
     {
       "feature": "career_PA",
-      "rf_importance": 0.0488,
-      "xgb_importance": 0.0737,
-      "avg_importance": 0.0613
+      "rf_importance": 0.0651,
+      "xgb_importance": 0.0616,
+      "avg_importance": 0.0633
     },
     {
       "feature": "career_RBI",
-      "rf_importance": 0.0756,
-      "xgb_importance": 0.047,
-      "avg_importance": 0.0613
+      "rf_importance": 0.0586,
+      "xgb_importance": 0.0555,
+      "avg_importance": 0.057
     },
     {
       "feature": "career_H",
-      "rf_importance": 0.0536,
-      "xgb_importance": 0.041,
-      "avg_importance": 0.0473
+      "rf_importance": 0.0518,
+      "xgb_importance": 0.0495,
+      "avg_importance": 0.0506
     },
     {
       "feature": "year",
       "rf_importance": 0.028,
-      "xgb_importance": 0.0226,
-      "avg_importance": 0.0253
+      "xgb_importance": 0.0216,
+      "avg_importance": 0.0248
     },
     {
       "feature": "career_HR",
-      "rf_importance": 0.0279,
-      "xgb_importance": 0.013,
-      "avg_importance": 0.0205
+      "rf_importance": 0.0206,
+      "xgb_importance": 0.0239,
+      "avg_importance": 0.0223
     },
     {
       "feature": "prev_TB",
-      "rf_importance": 0.0084,
-      "xgb_importance": 0.0257,
-      "avg_importance": 0.017
-    },
-    {
-      "feature": "years_since_last_salary",
-      "rf_importance": 0.0027,
-      "xgb_importance": 0.0229,
-      "avg_importance": 0.0128
-    },
-    {
-      "feature": "prior_seasons",
-      "rf_importance": 0.0069,
-      "xgb_importance": 0.0176,
-      "avg_importance": 0.0123
-    },
-    {
-      "feature": "prev_R",
-      "rf_importance": 0.0085,
-      "xgb_importance": 0.0159,
-      "avg_importance": 0.0122
+      "rf_importance": 0.0086,
+      "xgb_importance": 0.0208,
+      "avg_importance": 0.0147
     },
     {
       "feature": "pa_3yr_sum",
-      "rf_importance": 0.0092,
-      "xgb_importance": 0.0146,
-      "avg_importance": 0.0119
+      "rf_importance": 0.0103,
+      "xgb_importance": 0.0149,
+      "avg_importance": 0.0126
+    },
+    {
+      "feature": "prev_R",
+      "rf_importance": 0.0076,
+      "xgb_importance": 0.0168,
+      "avg_importance": 0.0122
+    },
+    {
+      "feature": "prior_seasons",
+      "rf_importance": 0.0083,
+      "xgb_importance": 0.0153,
+      "avg_importance": 0.0118
+    },
+    {
+      "feature": "years_since_last_salary",
+      "rf_importance": 0.0021,
+      "xgb_importance": 0.0196,
+      "avg_importance": 0.0108
     },
     {
       "feature": "age",
-      "rf_importance": 0.0099,
-      "xgb_importance": 0.0106,
-      "avg_importance": 0.0103
-    },
-    {
-      "feature": "hr_3yr_sum",
-      "rf_importance": 0.0066,
-      "xgb_importance": 0.0126,
-      "avg_importance": 0.0096
+      "rf_importance": 0.0094,
+      "xgb_importance": 0.01,
+      "avg_importance": 0.0097
     },
     {
       "feature": "ops_3yr_avg",
       "rf_importance": 0.0071,
-      "xgb_importance": 0.0098,
-      "avg_importance": 0.0085
+      "xgb_importance": 0.0119,
+      "avg_importance": 0.0095
+    },
+    {
+      "feature": "hr_3yr_sum",
+      "rf_importance": 0.0059,
+      "xgb_importance": 0.0101,
+      "avg_importance": 0.008
     },
     {
       "feature": "has_previous_salary",
-      "rf_importance": 0.0009,
-      "xgb_importance": 0.0127,
-      "avg_importance": 0.0068
-    },
-    {
-      "feature": "prev_HR",
-      "rf_importance": 0.0028,
-      "xgb_importance": 0.0088,
-      "avg_importance": 0.0058
+      "rf_importance": 0.0008,
+      "xgb_importance": 0.0126,
+      "avg_importance": 0.0067
     },
     {
       "feature": "has_prior_season",
       "rf_importance": 0.0003,
-      "xgb_importance": 0.0101,
-      "avg_importance": 0.0052
+      "xgb_importance": 0.0108,
+      "avg_importance": 0.0055
     },
     {
-      "feature": "prev_H",
-      "rf_importance": 0.003,
-      "xgb_importance": 0.0066,
+      "feature": "prev_HR",
+      "rf_importance": 0.0025,
+      "xgb_importance": 0.0071,
       "avg_importance": 0.0048
     },
     {
-      "feature": "prev_RBI",
-      "rf_importance": 0.004,
-      "xgb_importance": 0.0048,
-      "avg_importance": 0.0044
+      "feature": "prev_H",
+      "rf_importance": 0.0026,
+      "xgb_importance": 0.006,
+      "avg_importance": 0.0043
     },
     {
-      "feature": "prev_OPS",
-      "rf_importance": 0.0029,
-      "xgb_importance": 0.0056,
-      "avg_importance": 0.0042
-    },
-    {
-      "feature": "prev_PA",
-      "rf_importance": 0.0037,
-      "xgb_importance": 0.0045,
-      "avg_importance": 0.0041
-    },
-    {
-      "feature": "prev_SLG",
+      "feature": "prev_fld_inn",
       "rf_importance": 0.003,
-      "xgb_importance": 0.0048,
+      "xgb_importance": 0.0056,
+      "avg_importance": 0.0043
+    },
+    {
+      "feature": "prev_RBI",
+      "rf_importance": 0.0036,
+      "xgb_importance": 0.0041,
       "avg_importance": 0.0039
     },
     {
-      "feature": "pos_C",
-      "rf_importance": 0.0005,
-      "xgb_importance": 0.0071,
-      "avg_importance": 0.0038
+      "feature": "prev_OPS",
+      "rf_importance": 0.0028,
+      "xgb_importance": 0.005,
+      "avg_importance": 0.0039
     },
     {
-      "feature": "prev_AB",
-      "rf_importance": 0.0026,
-      "xgb_importance": 0.0046,
+      "feature": "prev_PA",
+      "rf_importance": 0.0029,
+      "xgb_importance": 0.0043,
       "avg_importance": 0.0036
     },
     {
       "feature": "prev_OBP",
-      "rf_importance": 0.0028,
-      "xgb_importance": 0.0044,
-      "avg_importance": 0.0036
+      "rf_importance": 0.0024,
+      "xgb_importance": 0.0042,
+      "avg_importance": 0.0033
     },
     {
-      "feature": "prev_AVG",
-      "rf_importance": 0.0025,
-      "xgb_importance": 0.0046,
-      "avg_importance": 0.0035
+      "feature": "prev_SLG",
+      "rf_importance": 0.0026,
+      "xgb_importance": 0.0039,
+      "avg_importance": 0.0032
     },
     {
-      "feature": "has_previous_year",
-      "rf_importance": 0.0004,
-      "xgb_importance": 0.0066,
-      "avg_importance": 0.0035
-    },
-    {
-      "feature": "prev_BB",
-      "rf_importance": 0.0025,
-      "xgb_importance": 0.0043,
-      "avg_importance": 0.0034
-    },
-    {
-      "feature": "prev_SO",
-      "rf_importance": 0.0029,
+      "feature": "prev_putouts",
+      "rf_importance": 0.0026,
       "xgb_importance": 0.0037,
-      "avg_importance": 0.0033
+      "avg_importance": 0.0032
     },
     {
-      "feature": "career_SB",
-      "rf_importance": 0.0033,
-      "xgb_importance": 0.0034,
-      "avg_importance": 0.0033
+      "feature": "pos_C",
+      "rf_importance": 0.0003,
+      "xgb_importance": 0.0061,
+      "avg_importance": 0.0032
     },
     {
-      "feature": "prev_2B",
-      "rf_importance": 0.0023,
-      "xgb_importance": 0.0038,
+      "feature": "prev_AB",
+      "rf_importance": 0.002,
+      "xgb_importance": 0.0041,
       "avg_importance": 0.0031
     },
     {
-      "feature": "prev_K_rate",
-      "rf_importance": 0.003,
-      "xgb_importance": 0.003,
+      "feature": "prev_BB",
+      "rf_importance": 0.0021,
+      "xgb_importance": 0.0038,
       "avg_importance": 0.003
+    },
+    {
+      "feature": "prev_AVG",
+      "rf_importance": 0.0022,
+      "xgb_importance": 0.0038,
+      "avg_importance": 0.003
+    },
+    {
+      "feature": "prev_rf9",
+      "rf_importance": 0.003,
+      "xgb_importance": 0.0031,
+      "avg_importance": 0.003
+    },
+    {
+      "feature": "prev_2B",
+      "rf_importance": 0.002,
+      "xgb_importance": 0.0039,
+      "avg_importance": 0.0029
+    },
+    {
+      "feature": "prev_SO",
+      "rf_importance": 0.0025,
+      "xgb_importance": 0.0031,
+      "avg_importance": 0.0028
     },
     {
       "feature": "ops_trend",
-      "rf_importance": 0.0027,
-      "xgb_importance": 0.0032,
-      "avg_importance": 0.003
+      "rf_importance": 0.0024,
+      "xgb_importance": 0.0029,
+      "avg_importance": 0.0026
     },
     {
       "feature": "prev_G",
-      "rf_importance": 0.0021,
-      "xgb_importance": 0.0037,
-      "avg_importance": 0.0029
-    },
-    {
-      "feature": "prev_ISO",
-      "rf_importance": 0.0024,
-      "xgb_importance": 0.0034,
-      "avg_importance": 0.0029
-    },
-    {
-      "feature": "prev_BB_rate",
-      "rf_importance": 0.0027,
-      "xgb_importance": 0.0031,
-      "avg_importance": 0.0029
-    },
-    {
-      "feature": "prev_HBP",
-      "rf_importance": 0.0019,
-      "xgb_importance": 0.0034,
-      "avg_importance": 0.0026
-    },
-    {
-      "feature": "pos_1B",
-      "rf_importance": 0.0005,
-      "xgb_importance": 0.0047,
-      "avg_importance": 0.0026
-    },
-    {
-      "feature": "prev_HR_rate",
-      "rf_importance": 0.0022,
-      "xgb_importance": 0.0028,
+      "rf_importance": 0.0018,
+      "xgb_importance": 0.0033,
       "avg_importance": 0.0025
     },
     {
-      "feature": "pos_OF",
-      "rf_importance": 0.0007,
-      "xgb_importance": 0.004,
-      "avg_importance": 0.0023
+      "feature": "prev_BB_rate",
+      "rf_importance": 0.0023,
+      "xgb_importance": 0.0027,
+      "avg_importance": 0.0025
     },
     {
-      "feature": "pos_DH",
-      "rf_importance": 0.0002,
+      "feature": "prev_K_rate",
+      "rf_importance": 0.0025,
+      "xgb_importance": 0.0025,
+      "avg_importance": 0.0025
+    },
+    {
+      "feature": "prev_ISO",
+      "rf_importance": 0.002,
+      "xgb_importance": 0.0029,
+      "avg_importance": 0.0024
+    },
+    {
+      "feature": "pos_1B",
+      "rf_importance": 0.0003,
       "xgb_importance": 0.0044,
+      "avg_importance": 0.0024
+    },
+    {
+      "feature": "prev_fld_pct",
+      "rf_importance": 0.0024,
+      "xgb_importance": 0.0023,
       "avg_importance": 0.0023
     },
     {
-      "feature": "prev_SB",
-      "rf_importance": 0.0013,
-      "xgb_importance": 0.003,
+      "feature": "career_SB",
+      "rf_importance": 0.002,
+      "xgb_importance": 0.0026,
+      "avg_importance": 0.0023
+    },
+    {
+      "feature": "prev_HBP",
+      "rf_importance": 0.0016,
+      "xgb_importance": 0.0028,
       "avg_importance": 0.0022
     },
     {
-      "feature": "prev_SF",
-      "rf_importance": 0.0013,
-      "xgb_importance": 0.0029,
+      "feature": "prev_HR_rate",
+      "rf_importance": 0.002,
+      "xgb_importance": 0.0024,
+      "avg_importance": 0.0022
+    },
+    {
+      "feature": "prev_assists",
+      "rf_importance": 0.0018,
+      "xgb_importance": 0.0025,
+      "avg_importance": 0.0022
+    },
+    {
+      "feature": "prev_dp",
+      "rf_importance": 0.0017,
+      "xgb_importance": 0.0026,
       "avg_importance": 0.0021
     },
     {
       "feature": "prev_SB_net",
-      "rf_importance": 0.0014,
-      "xgb_importance": 0.0029,
-      "avg_importance": 0.0021
-    },
-    {
-      "feature": "prev_IBB",
-      "rf_importance": 0.0011,
-      "xgb_importance": 0.0028,
-      "avg_importance": 0.002
-    },
-    {
-      "feature": "prev_CS",
-      "rf_importance": 0.0012,
+      "rf_importance": 0.0013,
       "xgb_importance": 0.0026,
       "avg_importance": 0.0019
     },
     {
-      "feature": "prev_3B",
+      "feature": "has_previous_year",
+      "rf_importance": 0.0003,
+      "xgb_importance": 0.0035,
+      "avg_importance": 0.0019
+    },
+    {
+      "feature": "prev_SB",
+      "rf_importance": 0.0011,
+      "xgb_importance": 0.0025,
+      "avg_importance": 0.0018
+    },
+    {
+      "feature": "prev_CS",
+      "rf_importance": 0.001,
+      "xgb_importance": 0.0024,
+      "avg_importance": 0.0017
+    },
+    {
+      "feature": "prev_IBB",
       "rf_importance": 0.0009,
-      "xgb_importance": 0.0022,
+      "xgb_importance": 0.0025,
+      "avg_importance": 0.0017
+    },
+    {
+      "feature": "pos_OF",
+      "rf_importance": 0.0006,
+      "xgb_importance": 0.0029,
+      "avg_importance": 0.0017
+    },
+    {
+      "feature": "prev_SF",
+      "rf_importance": 0.0011,
+      "xgb_importance": 0.0021,
       "avg_importance": 0.0016
     },
     {
-      "feature": "pos_3B",
-      "rf_importance": 0.0004,
-      "xgb_importance": 0.0028,
+      "feature": "prev_errors",
+      "rf_importance": 0.0011,
+      "xgb_importance": 0.002,
+      "avg_importance": 0.0016
+    },
+    {
+      "feature": "pos_DH",
+      "rf_importance": 0.0001,
+      "xgb_importance": 0.0031,
       "avg_importance": 0.0016
     },
     {
       "feature": "pos_CF",
-      "rf_importance": 0.0003,
-      "xgb_importance": 0.0028,
-      "avg_importance": 0.0015
+      "rf_importance": 0.0002,
+      "xgb_importance": 0.0026,
+      "avg_importance": 0.0014
+    },
+    {
+      "feature": "prev_3B",
+      "rf_importance": 0.0008,
+      "xgb_importance": 0.0017,
+      "avg_importance": 0.0012
     },
     {
       "feature": "pos_SS",
       "rf_importance": 0.0003,
-      "xgb_importance": 0.0025,
-      "avg_importance": 0.0014
+      "xgb_importance": 0.0022,
+      "avg_importance": 0.0012
     },
     {
       "feature": "pos_2B",
       "rf_importance": 0.0002,
-      "xgb_importance": 0.0022,
-      "avg_importance": 0.0012
+      "xgb_importance": 0.0018,
+      "avg_importance": 0.001
+    },
+    {
+      "feature": "pos_3B",
+      "rf_importance": 0.0003,
+      "xgb_importance": 0.0018,
+      "avg_importance": 0.001
     }
-  ]
+  ],
+  "market_values": {
+    "sample": "MLB Position Players, 6+ yrs (2019\u20132026, n=983, PA\u2265200)",
+    "items": [
+      {
+        "metric": "+1 FRV (\u2248 +1 DRS)",
+        "value_usd": 96177,
+        "note": "Fielding Run Value (runs saved)"
+      },
+      {
+        "metric": "+1 OAA",
+        "value_usd": 79918,
+        "note": "Statcast Outs Above Average"
+      },
+      {
+        "metric": "+1 HR",
+        "value_usd": 252737,
+        "note": "+10 HR \u2248 +$2.5M / yr"
+      },
+      {
+        "metric": "+0.050 OPS",
+        "value_usd": 1176896,
+        "note": "Offensive value premium"
+      },
+      {
+        "metric": "SS Position Premium",
+        "value_usd": 4010168,
+        "note": "vs. corner/non-premium positions"
+      },
+      {
+        "metric": "C Position Premium",
+        "value_usd": 978054,
+        "note": "Catcher scarcity premium"
+      }
+    ]
+  }
 }

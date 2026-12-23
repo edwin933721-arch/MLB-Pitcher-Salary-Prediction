@@ -364,6 +364,13 @@ class PosPredictRequest(BaseModel):
     career_R: Optional[float] = None
     career_RBI: Optional[float] = None
     career_SB: Optional[float] = None
+    prev_fld_inn: Optional[float] = None
+    prev_assists: Optional[float] = None
+    prev_putouts: Optional[float] = None
+    prev_errors: Optional[float] = None
+    prev_dp: Optional[float] = None
+    prev_fld_pct: Optional[float] = None
+    prev_rf9: Optional[float] = None
 
 
 @app.get("/pos-players")

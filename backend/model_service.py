@@ -28,13 +28,15 @@ PREDICTORS = [
 
 POS_GROUPS = ["C", "SS", "CF", "2B", "3B", "OF", "1B", "DH"]
 
-# Exact 52 position player predictors
+# Exact 59 position player predictors (hitting + traditional fielding + multi-year + career + position)
 POS_PREDICTORS = [
     "prev_G", "prev_PA", "prev_AB", "prev_R", "prev_H", "prev_2B", "prev_3B",
     "prev_HR", "prev_RBI", "prev_SB", "prev_CS", "prev_BB", "prev_IBB",
     "prev_SO", "prev_HBP", "prev_TB", "prev_SF", "prev_AVG", "prev_OBP",
     "prev_SLG", "prev_OPS", "prev_ISO", "prev_BB_rate", "prev_K_rate",
     "prev_HR_rate", "prev_SB_net",
+    "prev_fld_inn", "prev_assists", "prev_putouts", "prev_errors", "prev_dp",
+    "prev_fld_pct", "prev_rf9",
     "ops_3yr_avg", "hr_3yr_sum", "pa_3yr_sum", "ops_trend",
     "career_PA", "career_H", "career_HR", "career_R", "career_RBI", "career_SB",
     "pos_C", "pos_SS", "pos_CF", "pos_2B", "pos_3B", "pos_OF", "pos_1B", "pos_DH",

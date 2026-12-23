@@ -506,5 +506,25 @@
       "xgb_importance": 0.0029,
       "avg_importance": 0.0016
     }
-  ]
+  ],
+  "market_values": {
+    "sample": "MLB Pitchers, 6+ yrs (2019\u20132026, n=435)",
+    "items": [
+      {
+        "metric": "+1 bWAR (3-yr avg)",
+        "value_usd": 3873692,
+        "note": "Sustained multi-year value"
+      },
+      {
+        "metric": "+1 bWAR (single yr)",
+        "value_usd": 1375464,
+        "note": "Controlled for age, year & SP/RP"
+      },
+      {
+        "metric": "Median Salary / bWAR",
+        "value_usd": 3566529,
+        "note": "Raw median (prev bWAR \u2265 1.0)"
+      }
+    ]
+  }
 }

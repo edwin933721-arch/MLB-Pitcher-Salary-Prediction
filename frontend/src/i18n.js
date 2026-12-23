@@ -6,7 +6,7 @@ export const LANG_OPTIONS = [
 
 export const TRANSLATIONS = {
   en: {
-    pageTitle: "PitcherVal — MLB Pitcher Salary Predictor",
+    pageTitle: "How much is he worth? — MLB Player Salary Predictor",
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "Connecting model...",
     uniquePitchersBadge: "{n} unique pitchers (2001–2027)",
@@ -245,9 +245,9 @@ export const TRANSLATIONS = {
       career_WAR: "Career bWAR (≤ t−1)",
     },
     guide: {
-      title: "How to Use PitcherVal",
+      title: "How to Use — How much is he worth?",
       subtitle:
-        "PitcherVal forecasts a pitcher's upcoming annual MLB salary (season t) using only information available before that season starts (prior-season t−1 stats, age, experience, and salary history).",
+        "How much is he worth? forecasts an MLB player's upcoming annual salary (season t) using only information available before that season starts (prior-season t−1 stats, age, experience, and salary history).",
       steps: [
         {
           title: "Explore MLB Pitchers",
@@ -316,12 +316,12 @@ export const TRANSLATIONS = {
       sending: "Sending...",
       githubIssue: "Prefer GitHub? Open an Issue →",
     },
-    footer: "PitcherVal · Built from Predicting_Salary.ipynb · Automated daily stats via GitHub Actions + MLB Stats API",
+    footer: "How much is he worth? · Built from Predicting_Salary.ipynb · Automated daily stats via GitHub Actions + MLB Stats API",
     footerFeedback: "Send Feedback",
     modePitchers: "Pitchers ({n})",
     modePosition: "Position Players ({n})",
     posUI: {
-      subtitle: "Ex-ante MLB Position Player Salary Forecasting (t-1 → t) · 52 Predictors · Trained on 10,000 player-seasons (2001–2025)",
+      subtitle: "Ex-ante MLB Position Player Salary Forecasting (t-1 → t) · 59 Predictors (+Defense) · Trained on 10,000 player-seasons (2001–2025)",
       searchPlaceholder: "Search any hitter or team (e.g. Judge, Soto, Ohtani, NYY)...",
       allPositions: "All Positions",
       sortOps: "Sort: Highest OPS",
@@ -370,7 +370,7 @@ export const TRANSLATIONS = {
   },
 
   zh: {
-    pageTitle: "PitcherVal — MLB 投手薪資預測網站",
+    pageTitle: "How much is he worth?（他值多少？）— MLB 球員薪資預測",
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "模型連線中...",
     uniquePitchersBadge: "{n} 位不重複投手 (2001–2027)",
@@ -608,9 +608,9 @@ export const TRANSLATIONS = {
       career_WAR: "生涯累積 bWAR (≤ t−1)",
     },
     guide: {
-      title: "PitcherVal 使用說明",
+      title: "使用說明 — How much is he worth?",
       subtitle:
-        "PitcherVal 僅使用球季開打「前」已掌握的資訊（t−1 季數據、年齡、資歷與薪資歷史），預測投手在下一球季（t）的 MLB 年薪。",
+        "How much is he worth? 僅使用球季開打「前」已掌握的資訊（t−1 季數據、年齡、資歷與薪資歷史），預測 MLB 球員在下一球季（t）的年薪。",
       steps: [
         {
           title: "探索 MLB 投手",
@@ -679,12 +679,12 @@ export const TRANSLATIONS = {
       sending: "送出中...",
       githubIssue: "偏好使用 GitHub？前往開 Issue →",
     },
-    footer: "PitcherVal · 建置自 Predicting_Salary.ipynb · 透過 GitHub Actions + MLB Stats API 每日自動更新數據",
+    footer: "How much is he worth? · 建置自 Predicting_Salary.ipynb · 透過 GitHub Actions + MLB Stats API 每日自動更新數據",
     footerFeedback: "意見回饋",
     modePitchers: "投手 ({n})",
     modePosition: "野手 / 打者 ({n})",
     posUI: {
-      subtitle: "事前預測 MLB 野手年薪（t-1 → t）· 52 項特徵 · 訓練自 10,000 筆野手球季（2001–2025）",
+      subtitle: "事前預測 MLB 野手年薪（t-1 → t）· 59 項特徵 (+守備數據) · 訓練自 10,000 筆野手球季（2001–2025）",
       searchPlaceholder: "搜尋任意打者或球隊（例：Judge、Soto、Ohtani、NYY）...",
       allPositions: "所有守備位置",
       sortOps: "排序：OPS 最高",
@@ -733,7 +733,7 @@ export const TRANSLATIONS = {
   },
 
   ja: {
-    pageTitle: "PitcherVal — MLB 投手年俸予測アプリ",
+    pageTitle: "How much is he worth? — MLB 選手年俸予測",
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "モデル接続中...",
     uniquePitchersBadge: "重複なし {n} 投手 (2001–2027)",
@@ -971,9 +971,9 @@ export const TRANSLATIONS = {
       career_WAR: "通算 bWAR (≤ t−1)",
     },
     guide: {
-      title: "PitcherVal の使い方",
+      title: "使い方 — How much is he worth?",
       subtitle:
-        "PitcherVal はシーズン開幕「前」に得られる情報のみ（前年 t−1 成績・年齢・経歴・年俸履歴）を使って、翌シーズン（t）の MLB 年俸を予測します。",
+        "How much is he worth? はシーズン開幕「前」に得られる情報のみ（前年 t−1 成績・年齢・経歴・年俸履歴）を使って、翌シーズン（t）の MLB 年俸を予測します。",
       steps: [
         {
           title: "MLB 投手を探索する",
@@ -1042,12 +1042,12 @@ export const TRANSLATIONS = {
       sending: "送信中...",
       githubIssue: "GitHub で Issue を開く →",
     },
-    footer: "PitcherVal · Predicting_Salary.ipynb より構築 · GitHub Actions + MLB Stats API で毎日自動更新",
+    footer: "How much is he worth? · Predicting_Salary.ipynb より構築 · GitHub Actions + MLB Stats API で毎日自動更新",
     footerFeedback: "フィードバックを送る",
     modePitchers: "投手 ({n})",
     modePosition: "野手 ({n})",
     posUI: {
-      subtitle: "事前予測モデルによる MLB 野手年俸予測（t-1 → t）· 52 特徴量 · 10,000 シーズンで学習（2001–2025）",
+      subtitle: "事前予測モデルによる MLB 野手年俸予測（t-1 → t）· 59 特徴量 (+守備データ) · 10,000 シーズンで学習（2001–2025）",
       searchPlaceholder: "打者名またはチームで検索（例：Judge、Soto、Ohtani、NYY）...",
       allPositions: "すべての守備位置",
       sortOps: "並び替え：OPS が高い順",

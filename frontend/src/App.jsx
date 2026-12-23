@@ -250,7 +250,8 @@ export default function App() {
       playerMode === "pitcher"
         ? metrics?.test_results?.find((m) => m.model === "WAR Ensemble (v2, 32 feats)") ||
           metrics?.test_results?.find((m) => m.model === "Nominal Ensemble")
-        : posMetrics?.test_results?.find((m) => m.model === "Position Ensemble"),
+        : posMetrics?.test_results?.find((m) => m.model === "Position Ensemble (v2 +Fielding)") ||
+          posMetrics?.test_results?.find((m) => m.model === "Position Ensemble"),
     [playerMode, metrics, posMetrics]
   );
 
@@ -385,7 +386,7 @@ export default function App() {
       <header>
         <div className="brand">
           <div className="brand-row">
-            <h1>PitcherVal</h1>
+            <h1>How much is he worth?</h1>
             <span className={`badge ${isRealModel ? "live" : ""}`}>
               {isRealModel ? t.modelLive : t.modelConnecting}
             </span>
@@ -630,6 +631,9 @@ export default function App() {
                         {selected.rbi != null ? ` · ${selected.rbi} RBI` : ""}
                         {selected.sb != null ? ` · ${selected.sb} SB` : ""}
                         {selected.pa != null ? ` · ${selected.pa} PA` : ""}
+                        {selected.oaa != null ? ` · OAA ${selected.oaa > 0 ? "+" : ""}${selected.oaa}` : ""}
+                        {selected.frv != null ? ` · FRV ${selected.frv > 0 ? "+" : ""}${selected.frv}` : ""}
+                        {selected.fld_pct != null ? ` · FLD ${selected.fld_pct.toFixed(3)}` : ""}
                         {selected.career_hr != null ? ` · ${fmtTemplate(t.posUI.careerHr, { n: selected.career_hr })}` : ""}
                       </>
                     )}
@@ -1052,7 +1056,10 @@ export default function App() {
                     <tr
                       key={row.model}
                       className={
-                        row.model === (playerMode === "pitcher" ? "WAR Ensemble (v2, 32 feats)" : "Position Ensemble")
+                        row.model ===
+                        (playerMode === "pitcher"
+                          ? "WAR Ensemble (v2, 32 feats)"
+                          : "Position Ensemble (v2 +Fielding)")
                           ? "best-row"
                           : ""
                       }
@@ -1073,6 +1080,32 @@ export default function App() {
               </table>
             </div>
           </div>
+
+          {activeMetrics?.market_values?.items && (
+            <div className="card">
+              <h2>
+                {playerMode === "pitcher"
+                  ? "Market Value — What Is +1 bWAR Worth?"
+                  : "Market Value — What Is +1 FRV (DRS) / OAA / HR Worth?"}
+              </h2>
+              <p className="subtitle" style={{ marginBottom: "1rem" }}>
+                {activeMetrics.market_values.sample} · Controlled OLS/Ridge estimates on annual payroll (includes extensions &amp; team options).
+              </p>
+              <div className="kpi-grid" style={{ marginBottom: 0 }}>
+                {activeMetrics.market_values.items.map((mv) => (
+                  <div className="kpi" key={mv.metric}>
+                    <div className="kpi-label">{mv.metric}</div>
+                    <div className="kpi-value" style={{ fontSize: "1.2rem" }}>
+                      {mv.value_usd >= 1_000_000
+                        ? `+$${(mv.value_usd / 1e6).toFixed(2)}M`
+                        : `+$${Math.round(mv.value_usd / 1000)}K`}
+                    </div>
+                    <div className="kpi-sub">{mv.note}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="card">
             <h2>{playerMode === "pitcher" ? t.metrics.featTitle : t.posUI.featTitle}</h2>
