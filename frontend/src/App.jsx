@@ -137,6 +137,15 @@ export default function App() {
   const [robDim, setRobDim] = useState("Salary Bracket");
   const [showGuideBanner, setShowGuideBanner] = useState(true);
 
+  const [fbName, setFbName] = useState("");
+  const [fbContact, setFbContact] = useState("");
+  const [fbCategory, setFbCategory] = useState("Feature Idea");
+  const [fbMessage, setFbMessage] = useState("");
+  const [fbWebsite, setFbWebsite] = useState("");
+  const [fbSending, setFbSending] = useState(false);
+  const [fbDone, setFbDone] = useState(false);
+  const [fbError, setFbError] = useState("");
+
   useEffect(() => {
     fetch(`${API_BASE}/health`)
       .then((r) => r.json())
@@ -288,6 +297,9 @@ export default function App() {
           </button>
           <button className={`tab ${tab === "guide" ? "active" : ""}`} onClick={() => setTab("guide")}>
             How to Use
+          </button>
+          <button className={`tab ${tab === "feedback" ? "active" : ""}`} onClick={() => setTab("feedback")}>
+            Feedback
           </button>
         </div>
       </header>
@@ -861,8 +873,149 @@ export default function App() {
         </>
       )}
 
+      {tab === "feedback" && (
+        <div className="card">
+          <h2>Send Feedback &amp; Suggestions</h2>
+          <p className="subtitle" style={{ marginBottom: "1.1rem" }}>
+            Found a bug, a missing player name, or have an idea to make PitcherVal better? Leave a note below!
+          </p>
+
+          {fbDone ? (
+            <div className="success-box">
+              <strong style={{ color: "var(--green)", fontSize: "1rem" }}>
+                Thanks for your feedback!
+              </strong>
+              <p className="subtitle" style={{ marginTop: "0.35rem", marginBottom: "0.9rem" }}>
+                Your message was received and logged. We appreciate you taking the time to help improve PitcherVal.
+              </p>
+              <button
+                className="btn-ghost"
+                onClick={() => {
+                  setFbDone(false);
+                  setFbMessage("");
+                  setFbError("");
+                }}
+              >
+                Send Another Message
+              </button>
+            </div>
+          ) : (
+            <form
+              className="feedback-form"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setFbError("");
+                if (fbMessage.trim().length < 3) {
+                  setFbError("Please write at least a few characters.");
+                  return;
+                }
+                setFbSending(true);
+                try {
+                  const res = await fetch(`${API_BASE}/feedback`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      name: fbName,
+                      contact: fbContact,
+                      category: fbCategory,
+                      message: fbMessage,
+                      website: fbWebsite,
+                    }),
+                  });
+                  if (!res.ok) {
+                    throw new Error("Could not submit feedback right now.");
+                  }
+                  setFbDone(true);
+                } catch {
+                  setFbError("Submission failed. Please try again in a moment or open a GitHub Issue below.");
+                } finally {
+                  setFbSending(false);
+                }
+              }}
+            >
+              <div className="subtabs" style={{ marginBottom: "0.1rem" }}>
+                {["Feature Idea", "Data / Name Fix", "Bug Report", "General Feedback"].map((cat) => (
+                  <button
+                    type="button"
+                    key={cat}
+                    className={`subtab ${fbCategory === cat ? "active" : ""}`}
+                    onClick={() => setFbCategory(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <div className="feedback-row">
+                <label>
+                  Name (optional)
+                  <input
+                    type="text"
+                    maxLength={80}
+                    placeholder="Your name"
+                    value={fbName}
+                    onChange={(e) => setFbName(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Email / Handle (optional)
+                  <input
+                    type="text"
+                    maxLength={120}
+                    placeholder="If you'd like a reply"
+                    value={fbContact}
+                    onChange={(e) => setFbContact(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <label className="hp-field" aria-hidden="true">
+                Website
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={fbWebsite}
+                  onChange={(e) => setFbWebsite(e.target.value)}
+                />
+              </label>
+
+              <label>
+                Message * ({fbMessage.length}/1000)
+                <textarea
+                  required
+                  maxLength={1000}
+                  placeholder="Share your suggestion, player data issue, or question..."
+                  value={fbMessage}
+                  onChange={(e) => setFbMessage(e.target.value)}
+                />
+              </label>
+
+              {fbError && <div className="error-box">{fbError}</div>}
+
+              <div className="btn-row">
+                <button className="btn" type="submit" disabled={fbSending}>
+                  {fbSending ? "Sending..." : "Send Feedback"}
+                </button>
+                <a
+                  className="github-link"
+                  href="https://github.com/edwin933721-arch/MLB-Pitcher-Salary-Prediction/issues/new"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Prefer GitHub? Open an Issue →
+                </a>
+              </div>
+            </form>
+          )}
+        </div>
+      )}
+
       <footer>
-        PitcherVal · Built from <code>Predicting_Salary.ipynb</code> · Automated daily stats via GitHub Actions + MLB Stats API
+        PitcherVal · Built from <code>Predicting_Salary.ipynb</code> · Automated daily stats via GitHub Actions + MLB Stats API ·{" "}
+        <button className="link-btn" onClick={() => setTab("feedback")}>
+          Send Feedback
+        </button>
       </footer>
     </div>
   );

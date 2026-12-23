@@ -1,7 +1,9 @@
 """FastAPI backend for the MLB Pitcher Salary Predictor."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
+import logging
 import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -17,6 +19,9 @@ PLAYERS_PATH = DATA_DIR / "players.json"
 CATALOG_PATH = DATA_DIR / "catalog.json"
 METRICS_PATH = DATA_DIR / "metrics.json"
 LATEST_STATS_PATH = DATA_DIR / "latest_stats.json"
+FEEDBACK_PATH = DATA_DIR / "feedback.json"
+
+logger = logging.getLogger("pitcherval.feedback")
 
 _CATALOG_CACHE: Optional[Dict[str, Any]] = None
 
@@ -202,6 +207,50 @@ def get_latest_stats() -> Dict[str, Any]:
     if data is None:
         return {"updated_at": None, "season": None, "count": 0, "pitchers": []}
     return data
+
+
+class FeedbackRequest(BaseModel):
+    name: Optional[str] = Field(default=None, max_length=80)
+    contact: Optional[str] = Field(default=None, max_length=120)
+    category: str = Field(default="General Feedback", max_length=40)
+    message: str = Field(..., min_length=3, max_length=1000)
+    website: Optional[str] = Field(default=None, max_length=100)  # honeypot
+
+
+@app.post("/feedback")
+def submit_feedback(payload: FeedbackRequest) -> Dict[str, Any]:
+    # Ignore bots filling the hidden honeypot field
+    if payload.website:
+        return {"status": "ok", "id": "ignored"}
+
+    entry = {
+        "id": datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f"),
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "category": payload.category.strip() or "General Feedback",
+        "name": (payload.name or "").strip() or "Anonymous",
+        "contact": (payload.contact or "").strip() or None,
+        "message": payload.message.strip(),
+    }
+
+    items = _load_json(FEEDBACK_PATH, [])
+    if not isinstance(items, list):
+        items = []
+    items.append(entry)
+    FEEDBACK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with FEEDBACK_PATH.open("w", encoding="utf-8") as f:
+        json.dump(items, f, indent=2, ensure_ascii=False)
+
+    # Also emit a structured log line so submissions remain visible in Render Logs
+    logger.warning("FEEDBACK_RECEIVED %s", json.dumps(entry, ensure_ascii=False))
+    return {"status": "ok", "id": entry["id"], "created_at": entry["created_at"]}
+
+
+@app.get("/feedback")
+def list_feedback() -> List[Dict[str, Any]]:
+    items = _load_json(FEEDBACK_PATH, [])
+    if not isinstance(items, list):
+        return []
+    return list(reversed(items))
 
 
 @app.post("/predict")
