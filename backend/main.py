@@ -14,8 +14,32 @@ from model_service import PREDICTORS, SalaryEnsemble
 
 DATA_DIR = Path(__file__).parent / "data"
 PLAYERS_PATH = DATA_DIR / "players.json"
+CATALOG_PATH = DATA_DIR / "catalog.json"
 METRICS_PATH = DATA_DIR / "metrics.json"
 LATEST_STATS_PATH = DATA_DIR / "latest_stats.json"
+
+_CATALOG_CACHE: Optional[Dict[str, Any]] = None
+
+
+def _get_catalog() -> Dict[str, Any]:
+    global _CATALOG_CACHE
+    if _CATALOG_CACHE is None:
+        if CATALOG_PATH.exists():
+            _CATALOG_CACHE = _load_json(CATALOG_PATH, {})
+        else:
+            players = _load_json(PLAYERS_PATH, [])
+            _CATALOG_CACHE = {
+                "counts": {
+                    "holdout_2026": len(players),
+                    "projected_2027": 0,
+                    "archive": 0,
+                    "unique_pitchers": len(players),
+                },
+                "holdout_2026": players,
+                "projected_2027": [],
+                "archive": [],
+            }
+    return _CATALOG_CACHE
 
 app = FastAPI(title="PitcherVal — MLB Pitcher Salary Predictor API", version="2.0.0")
 app.add_middleware(
@@ -66,14 +90,21 @@ class PredictRequest(BaseModel):
 
 @app.get("/health")
 def health() -> Dict[str, Any]:
-    players = _load_json(PLAYERS_PATH, [])
+    catalog = _get_catalog()
+    counts = catalog.get("counts", {})
     return {
         "status": "ok",
         "model_mode": "trained_joblib" if ensemble.is_trained_artifact else "fallback_heuristic",
-        "players_count": len(players),
+        "players_count": counts.get("holdout_2026", 0),
+        "catalog_counts": counts,
         "predictors_count": len(PREDICTORS),
         "has_latest_stats": LATEST_STATS_PATH.exists(),
     }
+
+
+@app.get("/catalog-counts")
+def catalog_counts() -> Dict[str, Any]:
+    return _get_catalog().get("counts", {})
 
 
 @app.get("/players")
@@ -81,9 +112,29 @@ def list_players(
     q: Optional[str] = Query(default=None, description="Search by player or team name"),
     role: Optional[str] = Query(default=None, description="Starter, Reliever, or Unknown"),
     experience: Optional[str] = Query(default=None, description="Rookie, Arbitration, or Free Agent"),
+    dataset: Optional[str] = Query(
+        default="holdout_2026",
+        description="holdout_2026, projected_2027, archive, or all",
+    ),
     sort: Optional[str] = Query(default="actual_desc", description="Sort order"),
 ) -> List[Dict[str, Any]]:
-    players = _load_json(PLAYERS_PATH, [])
+    catalog = _get_catalog()
+    ds = (dataset or "holdout_2026").lower()
+
+    if ds == "projected_2027":
+        players = list(catalog.get("projected_2027", []))
+    elif ds == "archive":
+        players = list(catalog.get("archive", []))
+    elif ds == "all":
+        # One entry per unique pitcher: prefer projected_2027 -> holdout_2026 -> archive
+        by_pid: Dict[str, Dict[str, Any]] = {}
+        for key in ("archive", "holdout_2026", "projected_2027"):
+            for item in catalog.get(key, []):
+                by_pid[str(item.get("player_id"))] = item
+        players = list(by_pid.values())
+    else:
+        players = list(catalog.get("holdout_2026", []))
+
     if q:
         ql = q.lower()
         players = [
@@ -100,30 +151,43 @@ def list_players(
     if sort == "predicted_desc":
         players.sort(key=lambda p: p.get("predicted_salary_usd") or 0, reverse=True)
     elif sort == "underpaid":
-        # Predicted > Actual means model thinks player is worth more than paid (surplus value)
         players.sort(
-            key=lambda p: (p.get("predicted_salary_usd") or 0) - (p.get("actual_salary_usd") or 0),
+            key=lambda p: (
+                (p.get("predicted_salary_usd") or 0) - (p.get("actual_salary_usd") or 0)
+                if p.get("actual_salary_usd") is not None
+                else (p.get("predicted_salary_usd") or 0) - (p.get("last_salary_usd") or 0)
+            ),
             reverse=True,
         )
     elif sort == "overpaid":
         players.sort(
-            key=lambda p: (p.get("predicted_salary_usd") or 0) - (p.get("actual_salary_usd") or 0),
+            key=lambda p: (
+                (p.get("predicted_salary_usd") or 0) - (p.get("actual_salary_usd") or 0)
+                if p.get("actual_salary_usd") is not None
+                else (p.get("predicted_salary_usd") or 0) - (p.get("last_salary_usd") or 0)
+            ),
             reverse=False,
         )
     elif sort == "era_asc":
         players.sort(key=lambda p: p.get("era") if p.get("era") is not None else 999)
     else:
-        players.sort(key=lambda p: p.get("actual_salary_usd") or 0, reverse=True)
+        players.sort(
+            key=lambda p: p.get("actual_salary_usd")
+            if p.get("actual_salary_usd") is not None
+            else (p.get("predicted_salary_usd") or 0),
+            reverse=True,
+        )
 
     return players
 
 
 @app.get("/players/{player_id}")
 def get_player(player_id: str) -> Dict[str, Any]:
-    players = _load_json(PLAYERS_PATH, [])
-    for p in players:
-        if str(p.get("player_id")) == player_id:
-            return p
+    catalog = _get_catalog()
+    for key in ("projected_2027", "holdout_2026", "archive"):
+        for p in catalog.get(key, []):
+            if str(p.get("player_id")) == player_id:
+                return p
     raise HTTPException(status_code=404, detail="Player not found")
 
 

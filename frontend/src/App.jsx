@@ -122,6 +122,7 @@ export default function App() {
   const [loadingPlayers, setLoadingPlayers] = useState(true);
 
   const [search, setSearch] = useState("");
+  const [dataset, setDataset] = useState("holdout_2026");
   const [role, setRole] = useState("");
   const [experience, setExperience] = useState("");
   const [sort, setSort] = useState("actual_desc");
@@ -150,6 +151,7 @@ export default function App() {
   useEffect(() => {
     setLoadingPlayers(true);
     const params = new URLSearchParams();
+    params.set("dataset", dataset);
     if (search) params.set("q", search);
     if (role) params.set("role", role);
     if (experience) params.set("experience", experience);
@@ -163,7 +165,7 @@ export default function App() {
       })
       .catch(() => setPlayers([]))
       .finally(() => setLoadingPlayers(false));
-  }, [search, role, experience, sort]);
+  }, [dataset, search, role, experience, sort]);
 
   const ensembleMetrics = useMemo(
     () => metrics?.test_results?.find((m) => m.model === "Nominal Ensemble"),
@@ -175,10 +177,26 @@ export default function App() {
 
   const summaryStats = useMemo(() => {
     if (!players.length) return null;
-    const avgActual = players.reduce((s, p) => s + (p.actual_salary_usd || 0), 0) / players.length;
+    const withActual = players.filter((p) => p.actual_salary_usd != null);
+    const avgActual = withActual.length
+      ? withActual.reduce((s, p) => s + p.actual_salary_usd, 0) / withActual.length
+      : null;
     const avgPred = players.reduce((s, p) => s + (p.predicted_salary_usd || 0), 0) / players.length;
     return { avgActual, avgPred };
   }, [players]);
+
+  const counts = health?.catalog_counts || {
+    holdout_2026: 458,
+    projected_2027: 819,
+    archive: 1963,
+    unique_pitchers: 2677,
+  };
+
+  const datasetLabel = (ds) => {
+    if (ds === "projected_2027") return "2027 Projected";
+    if (ds === "archive") return "Archive (In-Sample)";
+    return "2026 Holdout";
+  };
 
   const updateField = (key, value) => {
     setForm((prev) => ({
@@ -202,7 +220,11 @@ export default function App() {
       }
     });
     setForm(next);
-    setFormLabel(`${player.name} (${player.team}, 2026 actual: ${fmtUSD(player.actual_salary_usd)})`);
+    const refText =
+      player.actual_salary_usd != null
+        ? `${player.year} actual: ${fmtUSD(player.actual_salary_usd)}`
+        : `${player.year} projection (last salary: ${fmtUSD(player.last_salary_usd)})`;
+    setFormLabel(`${player.name} (${player.team}, ${refText})`);
     setPrediction({
       ensemble_predicted_usd: player.predicted_salary_usd,
       rf_predicted_usd: player.rf_predicted_usd,
@@ -247,7 +269,7 @@ export default function App() {
             <span className={`badge ${isRealModel ? "live" : ""}`}>
               {isRealModel ? "● Real RF + XGBoost Model" : "Connecting model..."}
             </span>
-            <span className="badge">2026 Holdout ({metrics?.dataset?.test_observations || 458} pitchers)</span>
+            <span className="badge">{counts.unique_pitchers.toLocaleString()} unique pitchers (2001–2027)</span>
           </div>
           <p className="subtitle">
             Ex-ante MLB Pitcher Salary Forecasting (`t-1 → t`) · 27 Predictors · Trained on 9,736 pitcher-seasons (2001–2025)
@@ -275,7 +297,7 @@ export default function App() {
           {showGuideBanner && (
             <div className="guide-banner">
               <span>
-                <strong>Quick Start:</strong> Search or filter 458 MLB pitchers, click any row to compare Actual vs. Predicted salary, or hit <strong>Run What-If in Calculator</strong> to test custom stats.
+                <strong>Quick Start:</strong> Explore <strong>{counts.unique_pitchers.toLocaleString()} MLB pitchers</strong> across 2026 Holdout, 2027 Projections, and the 2001–2025 Archive — click any row to inspect or run a what-if forecast.
               </span>
               <div className="btn-row">
                 <button className="btn-ghost" onClick={() => setTab("guide")}>
@@ -300,8 +322,12 @@ export default function App() {
             </div>
             <div className="kpi">
               <div className="kpi-label">Showing Pitchers</div>
-              <div className="kpi-value">{players.length}</div>
-              <div className="kpi-sub">Avg actual: {summaryStats ? fmtM(summaryStats.avgActual) : "—"}</div>
+              <div className="kpi-value">{players.length.toLocaleString()}</div>
+              <div className="kpi-sub">
+                {summaryStats?.avgActual != null
+                  ? `Avg actual: ${fmtM(summaryStats.avgActual)}`
+                  : "Forward-looking 2027 forecasts"}
+              </div>
             </div>
             <div className="kpi">
               <div className="kpi-label">Avg Predicted</div>
@@ -332,17 +358,33 @@ export default function App() {
               </div>
               <div className="kpi-grid" style={{ marginBottom: 0 }}>
                 <div className="kpi">
-                  <div className="kpi-label">2026 Actual</div>
-                  <div className="kpi-value">{fmtUSD(selected.actual_salary_usd)}</div>
-                  <div className="kpi-sub">Last salary: {fmtUSD(selected.last_salary_usd)}</div>
+                  <div className="kpi-label">
+                    {selected.actual_salary_usd != null ? `${selected.year} Actual` : "Latest Known Salary"}
+                  </div>
+                  <div className="kpi-value">
+                    {fmtUSD(selected.actual_salary_usd ?? selected.last_salary_usd)}
+                  </div>
+                  <div className="kpi-sub">
+                    {selected.dataset ? datasetLabel(selected.dataset) : `${selected.year}`}
+                    {selected.actual_salary_usd != null ? ` · Prev: ${fmtUSD(selected.last_salary_usd)}` : ""}
+                  </div>
                 </div>
                 <div className="kpi highlight">
-                  <div className="kpi-label">Ensemble Predicted</div>
-                  <div className="kpi-value">{fmtUSD(selected.predicted_salary_usd)}</div>
-                  <div className={`kpi-sub ${selected.predicted_salary_usd - selected.actual_salary_usd >= 0 ? "pos" : "neg"}`}>
-                    {selected.predicted_salary_usd - selected.actual_salary_usd >= 0 ? "+" : ""}
-                    {fmtUSD(selected.predicted_salary_usd - selected.actual_salary_usd)} vs. actual
+                  <div className="kpi-label">
+                    {selected.dataset === "projected_2027" ? "2027 Projected" : "Ensemble Predicted"}
                   </div>
+                  <div className="kpi-value">{fmtUSD(selected.predicted_salary_usd)}</div>
+                  {(() => {
+                    const base = selected.actual_salary_usd ?? selected.last_salary_usd;
+                    if (base == null) return <div className="kpi-sub">No prior salary on file</div>;
+                    const delta = selected.predicted_salary_usd - base;
+                    return (
+                      <div className={`kpi-sub ${delta >= 0 ? "pos" : "neg"}`}>
+                        {delta >= 0 ? "+" : ""}
+                        {fmtUSD(delta)} vs. {selected.actual_salary_usd != null ? "actual" : "prev salary"}
+                      </div>
+                    );
+                  })()}
                 </div>
                 <div className="kpi">
                   <div className="kpi-label">Model Breakdown</div>
@@ -367,10 +409,48 @@ export default function App() {
           )}
 
           <div className="card">
+            <div className="subtabs" style={{ marginBottom: "0.95rem" }}>
+              <button
+                className={`subtab ${dataset === "holdout_2026" ? "active" : ""}`}
+                onClick={() => { setDataset("holdout_2026"); setSelected(null); }}
+              >
+                2026 Holdout ({counts.holdout_2026})
+              </button>
+              <button
+                className={`subtab ${dataset === "projected_2027" ? "active" : ""}`}
+                onClick={() => { setDataset("projected_2027"); setSort("predicted_desc"); setSelected(null); }}
+              >
+                2027 Projections ({counts.projected_2027})
+              </button>
+              <button
+                className={`subtab ${dataset === "archive" ? "active" : ""}`}
+                onClick={() => { setDataset("archive"); setSelected(null); }}
+              >
+                Historical Archive ({counts.archive.toLocaleString()})
+              </button>
+              <button
+                className={`subtab ${dataset === "all" ? "active" : ""}`}
+                onClick={() => { setDataset("all"); setSelected(null); }}
+              >
+                All Pitchers ({counts.unique_pitchers.toLocaleString()})
+              </button>
+            </div>
+
+            {dataset === "archive" && (
+              <p className="subtitle" style={{ marginBottom: "0.85rem" }}>
+                Historical pitchers (2001–2025, latest labelled season each) are <strong>in-sample</strong> (used in training) and included so you can explore legends like Strasburg, Price, Cliff Lee, and Felix Hernandez.
+              </p>
+            )}
+            {dataset === "projected_2027" && (
+              <p className="subtitle" style={{ marginBottom: "0.85rem" }}>
+                Forward-looking <strong>2027 salary forecasts</strong> for all 819 active 2026 pitchers using their actual 2026 pitching stats — including 361 pitchers who weren&apos;t in the 2026 salary sheet!
+              </p>
+            )}
+
             <div className="controls">
               <input
                 className="search-input"
-                placeholder="Search pitcher or team (e.g. Wheeler, LAD, Skubal)..."
+                placeholder="Search any pitcher or team (e.g. Skubal, Kimbrel, Kershaw, LAD)..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -405,21 +485,23 @@ export default function App() {
                   <thead>
                     <tr>
                       <th>Player</th>
+                      <th>Year / Set</th>
                       <th>Role</th>
                       <th>Tier</th>
                       <th className="num">ERA</th>
                       <th className="num">IP</th>
-                      <th className="num">2026 Actual</th>
+                      <th className="num">{dataset === "projected_2027" ? "Prev Salary" : "Actual / Prev"}</th>
                       <th className="num">Predicted</th>
-                      <th className="num">Diff (Pred − Act)</th>
+                      <th className="num">Diff</th>
                     </tr>
                   </thead>
                   <tbody>
                     {pagedPlayers.map((p) => {
-                      const diff = (p.predicted_salary_usd || 0) - (p.actual_salary_usd || 0);
+                      const refSal = p.actual_salary_usd ?? p.last_salary_usd;
+                      const diff = refSal != null ? (p.predicted_salary_usd || 0) - refSal : null;
                       return (
                         <tr
-                          key={p.player_id}
+                          key={p.id || `${p.player_id}-${p.year}`}
                           className="clickable"
                           onClick={() => setSelected(p)}
                         >
@@ -428,16 +510,25 @@ export default function App() {
                             <span style={{ color: "var(--muted)", fontSize: "0.82rem" }}>{p.team}</span>
                           </td>
                           <td>
+                            <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
+                              {p.year} {p.dataset === "projected_2027" ? "Proj" : p.dataset === "archive" ? "Hist" : "Test"}
+                            </span>
+                          </td>
+                          <td>
                             <span className={`pill ${p.role.toLowerCase()}`}>{p.role}</span>
                           </td>
                           <td>{p.experience}</td>
                           <td className="num">{p.era != null ? p.era.toFixed(2) : "—"}</td>
                           <td className="num">{p.innings != null ? p.innings.toFixed(1) : "—"}</td>
-                          <td className="num">{fmtUSD(p.actual_salary_usd)}</td>
+                          <td className="num">
+                            {refSal != null ? fmtUSD(refSal) : "—"}
+                            {p.actual_salary_usd == null && p.last_salary_usd != null ? (
+                              <span style={{ color: "var(--muted)", fontSize: "0.72rem" }}> prev</span>
+                            ) : null}
+                          </td>
                           <td className="num">{fmtUSD(p.predicted_salary_usd)}</td>
-                          <td className={`num ${diff >= 0 ? "pos" : "neg"}`}>
-                            {diff >= 0 ? "+" : ""}
-                            {fmtUSD(diff)}
+                          <td className={`num ${diff == null ? "" : diff >= 0 ? "pos" : "neg"}`}>
+                            {diff == null ? "—" : `${diff >= 0 ? "+" : ""}${fmtUSD(diff)}`}
                           </td>
                         </tr>
                       );
