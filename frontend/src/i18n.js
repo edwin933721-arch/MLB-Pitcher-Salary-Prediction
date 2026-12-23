@@ -9,7 +9,7 @@ export const TRANSLATIONS = {
     pageTitle: "How much is he worth? — MLB Player Salary Predictor",
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "Connecting model...",
-    uniquePitchersBadge: "{n} unique pitchers (2001–2027)",
+    uniquePitchersBadge: "{n} unique players (2001–2027)",
     subtitle:
       "Ex-ante MLB Pitcher Salary Forecasting (t-1 → t) · 32 Predictors (+bWAR) · Trained on 9,736 pitcher-seasons (2001–2025)",
     tabs: {
@@ -200,6 +200,7 @@ export const TRANSLATIONS = {
       robTitle: "Holdout Robustness Breakdown",
       colGroup: "Group",
       colPitchers: "Pitchers",
+      colPlayers: "Players",
       colMaeM: "MAE ($M)",
       colRmseM: "RMSE ($M)",
       colBiasM: "Bias ($M)",
@@ -373,7 +374,7 @@ export const TRANSLATIONS = {
     pageTitle: "How much is he worth?（他值多少？）— MLB 球員薪資預測",
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "模型連線中...",
-    uniquePitchersBadge: "{n} 位不重複投手 (2001–2027)",
+    uniquePitchersBadge: "{n} 位不重複球員 (2001–2027)",
     subtitle: "事前預測 MLB 投手年薪（t-1 → t）· 32 項特徵 (+bWAR) · 訓練自 9,736 筆投手球季（2001–2025）",
     tabs: {
       explorer: "球員探索",
@@ -563,6 +564,7 @@ export const TRANSLATIONS = {
       robTitle: "樣本外穩健性分析",
       colGroup: "分組",
       colPitchers: "投手數",
+      colPlayers: "球員數",
       colMaeM: "MAE ($M)",
       colRmseM: "RMSE ($M)",
       colBiasM: "偏差 ($M)",
@@ -736,7 +738,7 @@ export const TRANSLATIONS = {
     pageTitle: "How much is he worth? — MLB 選手年俸予測",
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "モデル接続中...",
-    uniquePitchersBadge: "重複なし {n} 投手 (2001–2027)",
+    uniquePitchersBadge: "重複なし {n} 選手 (2001–2027)",
     subtitle: "事前予測モデルによる MLB 投手年俸予測（t-1 → t）· 32 特徴量 (+bWAR) · 9,736 シーズンで学習（2001–2025）",
     tabs: {
       explorer: "選手エクスプローラー",
@@ -926,6 +928,7 @@ export const TRANSLATIONS = {
       robTitle: "ホールドアウト頑健性分析",
       colGroup: "グループ",
       colPitchers: "投手数",
+      colPlayers: "選手数",
       colMaeM: "MAE ($M)",
       colRmseM: "RMSE ($M)",
       colBiasM: "バイアス ($M)",

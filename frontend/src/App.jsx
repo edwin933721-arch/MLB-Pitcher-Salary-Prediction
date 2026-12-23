@@ -509,7 +509,9 @@ export default function App() {
               <div className="kpi-sub">{t.kpi.vsBaseline}</div>
             </div>
             <div className="kpi">
-              <div className="kpi-label">{t.kpi.showingPitchers}</div>
+              <div className="kpi-label">
+                {playerMode === "pitcher" ? t.kpi.showingPitchers : t.metrics.colPlayers}
+              </div>
               <div className="kpi-value">{players.length.toLocaleString()}</div>
               <div className="kpi-sub">
                 {summaryStats?.avgActual != null
@@ -1157,7 +1159,7 @@ export default function App() {
                 <thead>
                   <tr>
                     <th>{t.metrics.colGroup}</th>
-                    <th className="num">{t.metrics.colPitchers}</th>
+                    <th className="num">{playerMode === "pitcher" ? t.metrics.colPitchers : t.metrics.colPlayers}</th>
                     <th className="num">{t.metrics.colMaeM}</th>
                     <th className="num">{t.metrics.colRmseM}</th>
                     <th className="num">{t.metrics.colLogRmse}</th>
@@ -1175,7 +1177,7 @@ export default function App() {
                       <td className="num">${row.rmse_m.toFixed(3)}M</td>
                       <td className="num">{row.log_rmse.toFixed(3)}</td>
                       <td className={`num ${row.bias_m >= 0 ? "pos" : "neg"}`}>
-                        {row.bias_m >= 0 ? "+" : ""}${row.bias_m.toFixed(3)}M
+                        {row.bias_m >= 0 ? "+" : "−"}${Math.abs(row.bias_m).toFixed(3)}M
                       </td>
                     </tr>
                   ))}
