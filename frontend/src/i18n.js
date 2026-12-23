@@ -284,6 +284,7 @@ export const TRANSLATIONS = {
       meaningCol: "What It Means",
       terms: [
         ["Ex-Ante (t−1 → t)", "Predicts season t salary using only prior-season stats and contract history (no future data leakage)."],
+        ["Salary Basis (Payroll Salary)", "All dollar figures use Spotrac's annual Payroll Salary = base salary + signing bonus spread over guaranteed years before any opt-out (not cash paid that year and not Luxury Tax/CBT AAV)."],
         ["Unknown Role", "Pitchers who did not throw in the previous MLB season (e.g., injury, rookies, or returning from minors/overseas)."],
         ["2TM / 3TM", "Multi-team combined row for a pitcher traded mid-season (Baseball-Reference notation for 2 or 3 teams in one year)."],
         ["Experience Tiers", "Rookie: 0–2 prior seasons · Arbitration: 3–5 · Free Agent: 6+."],
@@ -352,6 +353,7 @@ export const TRANSLATIONS = {
           heading: "Salary & Model Terms",
           items: [
             ["Actual / Prev", "For 2026 Holdout & Archive, the player's actual MLB contract salary. For 2027 Projections, their latest known prior salary."],
+            ["What Does 'Salary' Mean Here?", "Dollar figures come from Spotrac's Payroll Salary: that year's base salary plus signing bonus divided by guaranteed years before any opt-out. It is NOT total cash paid that year or the MLB Luxury Tax (CBT) number. Example: Kyle Tucker (2026) shows $33M ($1M base + $64M bonus ÷ 2 guaranteed yrs), vs. $55M cash or $57.2M Luxury Tax."],
             ["Diff (Pred − Act)", "Predicted salary minus Actual (or latest prior) salary. Green (+) means the model estimates higher value (potentially undervalued); red (−) means actual salary exceeds the estimate."],
             ["Cost / WAR", "Annual salary divided by prior-season WAR — shows roughly how much a team paid per win produced."],
             ["RMSE Range (±$3.07M / ±$3.39M)", "Typical prediction error band on the 2026 holdout test set. Values are rounded to $0.1M so the site never implies false dollar-level precision."],
@@ -690,6 +692,7 @@ export const TRANSLATIONS = {
       meaningCol: "說明",
       terms: [
         ["事前預測 (t−1 → t)", "僅用前一季數據與過去合約來預測下一季薪資，避免偷看未來資訊。"],
+        ["薪資口徑 (Payroll Salary)", "本站金額採用 Spotrac 的「帳面薪資」＝ 當年底薪＋簽約金除以「跳脫前的保證年數」攤提。這不是當年實領現金，也不是 MLB 豪華稅 (CBT) 金額。"],
         ["未知定位 (Unknown)", "前一年沒有在 MLB 出賽的投手（例如受傷復出、新秀或從小聯盟／海外回歸）。"],
         ["2TM / 3TM", "季中曾被交易的投手，代表該球季效力 2 支或 3 支球隊的合併總數據（Baseball-Reference 格式）。"],
         ["年資層級", "新秀：0–2 季 · 薪資仲裁：3–5 季 · 自由球員：6 季以上。"],
@@ -758,6 +761,7 @@ export const TRANSLATIONS = {
           heading: "薪資與模型名詞",
           items: [
             ["實際 / 前薪", "在 2026 測試集與歷史資料顯示實際年薪；在 2027 預測則顯示最新已知的前一年薪資。"],
+            ["這裡的「薪資」怎麼算的？", "本站採用 Spotrac 的 Payroll Salary（團隊帳面薪資）：當年底薪 ＋ 簽約金依「跳脫權前的保證年數」平均攤提。它既不是當年實領現金，也不是豪華稅 (CBT) 金額。舉例：Kyle Tucker 在 2026 年顯示為 $33M（$1M 底薪 ＋ $64M 簽約金 ÷ 2 年保證約），而非實領現金 $55M 或豪華稅 $57.2M。"],
             ["差額（預測 − 實際）", "預測薪資減去實際（或前一年）薪資。綠字 (+) 代表模型估值較高（可能被低估／高 CP 值）；紅字 (−) 代表實際薪資高於模型估值。"],
             ["每 WAR 成本 (Cost / WAR)", "年薪 ÷ 前一季 WAR，代表球隊平均每買下 1 勝花了多少錢。"],
             ["RMSE 誤差區間（±$3.07M / ±$3.39M）", "模型在 2026 樣本外測試集的典型誤差範圍。因此預測值四捨五入到 $0.1M，避免假裝精準到個位數美元。"],
@@ -1096,6 +1100,7 @@ export const TRANSLATIONS = {
       meaningCol: "意味",
       terms: [
         ["事前予測 (t−1 → t)", "未来のデータを使わず、前年成績と契約履歴のみで翌年の年俸を予測する手法です。"],
+        ["年俸の基準 (Payroll Salary)", "本サイトの金額は Spotrac の「帳面年俸」＝ 当年の基本給＋契約金をオプトアウト前の保証年数で割った額です。実現金や贅沢税 (CBT) 額とは異なります。"],
         ["不明 (Unknown)", "前年に MLB 登板がなかった投手（故障離脱・ルーキー・海外復帰など）。"],
         ["2TM / 3TM", "シーズン途中で移籍した投手の 2 球団／3 球団合算成績（Baseball-Reference の表記）。"],
         ["経験区分", "ルーキー：0–2 年 · 年俸調停：3–5 年 · FA：6 年以上。"],
@@ -1164,6 +1169,7 @@ export const TRANSLATIONS = {
           heading: "年俸・モデル用語",
           items: [
             ["実年俸 / 前年", "2026 検証・歴代データは実年俸、2027 予測では直近の判明済年俸を表示します。"],
+            ["このサイトの「年俸」の計算基準", "Spotrac の Payroll Salary（チーム帳簿上の年俸配分）を採用しています。基本給 ＋ 契約金を「オプトアウト前の保証年数」で均等割りした数字で、その年に実際に受け取る現金や MLB 贅沢税 (CBT) 額ではありません。例：Kyle Tucker（2026 年）は実現金 $55M・贅沢税 $57.2M に対し、$33M（基本給 $1M ＋ 契約金 $64M ÷ 保証 2 年）と表示されます。"],
             ["差額（予測 − 実年俸）", "予測年俸から実年俸（または前年年俸）を引いた値。緑 (+) はモデル評価が高い（割安）、赤 (−) は実年俸が予測を上回ることを示します。"],
             ["1 WAR 単価", "年俸 ÷ 前年 WAR。1 勝あたりの平均支払額の目安です。"],
             ["RMSE 誤差範囲（±$3.07M / ±$3.39M）", "2026 検証データでの典型的な予測誤差幅。過度な精度の誤解を避けるため、予測額は $0.1M 単位に丸めています。"],
