@@ -412,6 +412,8 @@ def list_pos_players(
 
     if sort == "predicted_desc":
         players.sort(key=lambda p: p.get("predicted_salary_usd") or 0, reverse=True)
+    elif sort == "war_desc":
+        players.sort(key=lambda p: p.get("prev_war") if p.get("prev_war") is not None else -99, reverse=True)
     elif sort == "ops_desc":
         players.sort(key=lambda p: p.get("ops") if p.get("ops") is not None else -1, reverse=True)
     elif sort == "hr_desc":

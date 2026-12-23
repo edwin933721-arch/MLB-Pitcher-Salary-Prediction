@@ -665,6 +665,21 @@
     "sample": "MLB Position Players, 6+ yrs (2019\u20132026, n=983, PA\u2265200)",
     "items": [
       {
+        "metric": "+1 est. WAR (3-yr avg)",
+        "value_usd": 3528807,
+        "note": "Sustained value (wOBA+FRV+Pos)"
+      },
+      {
+        "metric": "+1 est. WAR (single yr)",
+        "value_usd": 2980787,
+        "note": "Controlled for age & year"
+      },
+      {
+        "metric": "Median Salary / WAR",
+        "value_usd": 3676471,
+        "note": "Raw median (prev est. WAR \u2265 1.0)"
+      },
+      {
         "metric": "+1 FRV (\u2248 +1 DRS)",
         "value_usd": 96177,
         "note": "Fielding Run Value (runs saved)"

@@ -453,7 +453,6 @@ export default function App() {
               setRobDim("Salary Bracket");
             }}
           >
-            <span aria-hidden="true" style={{ marginRight: "0.35rem" }}>🧤</span>
             {fmtTemplate(t.modePitchers, { n: pitcherUnique.toLocaleString() })}
           </button>
           <button
@@ -472,16 +471,6 @@ export default function App() {
               setRobDim("Salary Bracket");
             }}
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              style={{ verticalAlign: "-2px", marginRight: "0.35rem" }}
-              fill="currentColor"
-            >
-              <path d="M20.7 3.3a2.4 2.4 0 0 0-3.4 0L6.8 13.8a1 1 0 0 0-.2.3l-1.9 3.6-1.4-.4a1 1 0 0 0-1 .3l-.6.6a1 1 0 0 0 0 1.4l2.7 2.7a1 1 0 0 0 1.4 0l.6-.6a1 1 0 0 0 .3-1l-.4-1.4 3.6-1.9a1 1 0 0 0 .3-.2L20.7 6.7a2.4 2.4 0 0 0 0-3.4Z" />
-            </svg>
             {fmtTemplate(t.modePosition, { n: posUnique.toLocaleString() })}
           </button>
         </div>
@@ -632,6 +621,7 @@ export default function App() {
                       <>
                         {selected.ops != null ? `${selected.ops.toFixed(3)} OPS` : "—"}
                         {selected.hr != null ? ` · ${selected.hr} HR` : ""}
+                        {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} est. WAR` : ""}
                       </>
                     )}
                   </div>
@@ -649,11 +639,10 @@ export default function App() {
                         {selected.avg != null ? `${selected.avg.toFixed(3)} AVG` : "—"}
                         {selected.rbi != null ? ` · ${selected.rbi} RBI` : ""}
                         {selected.sb != null ? ` · ${selected.sb} SB` : ""}
-                        {selected.pa != null ? ` · ${selected.pa} PA` : ""}
                         {selected.oaa != null ? ` · OAA ${selected.oaa > 0 ? "+" : ""}${selected.oaa}` : ""}
                         {selected.frv != null ? ` · FRV ${selected.frv > 0 ? "+" : ""}${selected.frv}` : ""}
-                        {selected.fld_pct != null ? ` · FLD ${selected.fld_pct.toFixed(3)}` : ""}
-                        {selected.career_hr != null ? ` · ${fmtTemplate(t.posUI.careerHr, { n: selected.career_hr })}` : ""}
+                        {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} est. WAR` : ""}
+                        {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
                       </>
                     )}
                   </div>
@@ -747,6 +736,7 @@ export default function App() {
                   </>
                 ) : (
                   <>
+                    <option value="war_desc">Sort: Highest est. WAR</option>
                     <option value="ops_desc">{t.posUI.sortOps}</option>
                     <option value="hr_desc">{t.posUI.sortHr}</option>
                   </>
@@ -773,7 +763,9 @@ export default function App() {
                       <th>{t.table.tier}</th>
                       <th className="num">{playerMode === "pitcher" ? t.table.era : t.posUI.colOps}</th>
                       <th className="num">{playerMode === "pitcher" ? t.table.ip : t.posUI.colHr}</th>
-                      <th className="num">{playerMode === "pitcher" ? t.table.war : t.posUI.colRbi}</th>
+                      <th className="num" title={playerMode === "pitcher" ? "Prior-season bWAR" : "Estimated WAR (wOBA + BsR + Statcast FRV + Position Adj)"}>
+                        {playerMode === "pitcher" ? t.table.war : "est. WAR"}
+                      </th>
                       <th className="num hint-abbr" title={t.table.tooltipActual}>
                         {dataset === "projected_2027" ? t.table.prevSalary : t.table.actualOrPrev}
                       </th>
@@ -844,7 +836,9 @@ export default function App() {
                             <>
                               <td className="num">{p.ops != null ? p.ops.toFixed(3) : "—"}</td>
                               <td className="num">{p.hr != null ? p.hr : "—"}</td>
-                              <td className="num">{p.rbi != null ? p.rbi : "—"}</td>
+                              <td className="num" title={p.career_war != null ? `Career est. WAR: ${p.career_war.toFixed(1)}` : undefined}>
+                                {p.prev_war != null ? p.prev_war.toFixed(1) : "—"}
+                              </td>
                             </>
                           )}
                           <td className="num">
@@ -1105,7 +1099,7 @@ export default function App() {
               <h2>
                 {playerMode === "pitcher"
                   ? "Market Value — What Is +1 bWAR Worth?"
-                  : "Market Value — What Is +1 FRV (DRS) / OAA / HR Worth?"}
+                  : "Market Value — What Is +1 est. WAR / FRV (DRS) / OAA / HR Worth?"}
               </h2>
               <p className="subtitle" style={{ marginBottom: "1rem" }}>
                 {activeMetrics.market_values.sample} · Controlled OLS/Ridge estimates on annual payroll (includes extensions &amp; team options).
