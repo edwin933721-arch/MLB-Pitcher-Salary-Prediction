@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
-const FORMSUBMIT_URL = import.meta.env.VITE_FORMSUBMIT_URL || "";
+const WEB3FORMS_KEY = "b20c8a7d-fb72-4f90-a06f-a089b8a14d7d";
 
 const fmtUSD = (val) =>
   val == null
@@ -912,8 +912,16 @@ export default function App() {
                 }
                 setFbSending(true);
                 try {
+                  const withTimeout = (url, options, ms = 8000) => {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), ms);
+                    return fetch(url, { ...options, signal: controller.signal }).finally(() =>
+                      clearTimeout(timer)
+                    );
+                  };
+
                   const requests = [
-                    fetch(`${API_BASE}/feedback`, {
+                    withTimeout(`${API_BASE}/feedback`, {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify({
@@ -926,21 +934,22 @@ export default function App() {
                     }),
                   ];
 
-                  if (FORMSUBMIT_URL && !fbWebsite) {
+                  if (!fbWebsite) {
                     requests.push(
-                      fetch(FORMSUBMIT_URL, {
+                      withTimeout("https://api.web3forms.com/submit", {
                         method: "POST",
                         headers: {
                           "Content-Type": "application/json",
                           Accept: "application/json",
                         },
                         body: JSON.stringify({
-                          _subject: `[PitcherVal Feedback] ${fbCategory} from ${fbName.trim() || "Anonymous"}`,
-                          _template: "table",
-                          Category: fbCategory,
-                          Name: fbName.trim() || "Anonymous",
-                          Contact: fbContact.trim() || "—",
-                          Message: fbMessage.trim(),
+                          access_key: WEB3FORMS_KEY,
+                          subject: `[PitcherVal Feedback] ${fbCategory} from ${fbName.trim() || "Anonymous"}`,
+                          from_name: "PitcherVal Website",
+                          category: fbCategory,
+                          name: fbName.trim() || "Anonymous",
+                          contact: fbContact.trim() || "—",
+                          message: fbMessage.trim(),
                         }),
                       })
                     );
