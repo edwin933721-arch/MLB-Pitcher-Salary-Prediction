@@ -1,14 +1,16 @@
 """FastAPI backend for the MLB Pitcher Salary Predictor."""
 from __future__ import annotations
 
+from collections import defaultdict
 from datetime import datetime, timezone
 import json
 import logging
 import math
 from pathlib import Path
+import time
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -19,7 +21,6 @@ PLAYERS_PATH = DATA_DIR / "players.json"
 CATALOG_PATH = DATA_DIR / "catalog.json"
 METRICS_PATH = DATA_DIR / "metrics.json"
 LATEST_STATS_PATH = DATA_DIR / "latest_stats.json"
-FEEDBACK_PATH = DATA_DIR / "feedback.json"
 
 logger = logging.getLogger("pitcherval.feedback")
 
@@ -46,14 +47,24 @@ def _get_catalog() -> Dict[str, Any]:
             }
     return _CATALOG_CACHE
 
-app = FastAPI(title="PitcherVal — MLB Pitcher Salary Predictor API", version="2.0.0")
+ALLOWED_ORIGINS = [
+    "https://mlb-pitcher-salary-prediction.vercel.app",
+    "http://localhost:5173",
+]
+
+app = FastAPI(title="PitcherVal — MLB Pitcher Salary Predictor API", version="2.1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
 )
+
+# Simple in-memory rate limit for POST /feedback (max 5 submissions per 10 min per IP)
+_FEEDBACK_HITS: Dict[str, List[float]] = defaultdict(list)
+_FEEDBACK_WINDOW_SEC = 600
+_FEEDBACK_MAX_PER_WINDOW = 5
 
 ensemble = SalaryEnsemble()
 
@@ -218,39 +229,33 @@ class FeedbackRequest(BaseModel):
 
 
 @app.post("/feedback")
-def submit_feedback(payload: FeedbackRequest) -> Dict[str, Any]:
+def submit_feedback(payload: FeedbackRequest, request: Request) -> Dict[str, Any]:
     # Ignore bots filling the hidden honeypot field
     if payload.website:
         return {"status": "ok", "id": "ignored"}
 
-    entry = {
-        "id": datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f"),
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "category": payload.category.strip() or "General Feedback",
-        "name": (payload.name or "").strip() or "Anonymous",
-        "contact": (payload.contact or "").strip() or None,
-        "message": payload.message.strip(),
-    }
+    client_ip = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip() or (
+        request.client.host if request.client else "unknown"
+    )
+    now = time.time()
+    recent = [t for t in _FEEDBACK_HITS[client_ip] if now - t < _FEEDBACK_WINDOW_SEC]
+    if len(recent) >= _FEEDBACK_MAX_PER_WINDOW:
+        raise HTTPException(status_code=429, detail="Too many submissions. Please try again later.")
+    recent.append(now)
+    _FEEDBACK_HITS[client_ip] = recent
 
-    items = _load_json(FEEDBACK_PATH, [])
-    if not isinstance(items, list):
-        items = []
-    items.append(entry)
-    FEEDBACK_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with FEEDBACK_PATH.open("w", encoding="utf-8") as f:
-        json.dump(items, f, indent=2, ensure_ascii=False)
+    entry_id = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
+    created_at = datetime.now(timezone.utc).isoformat()
+    category = payload.category.strip() or "General Feedback"
 
-    # Also emit a structured log line so submissions remain visible in Render Logs
-    logger.warning("FEEDBACK_RECEIVED %s", json.dumps(entry, ensure_ascii=False))
-    return {"status": "ok", "id": entry["id"], "created_at": entry["created_at"]}
-
-
-@app.get("/feedback")
-def list_feedback() -> List[Dict[str, Any]]:
-    items = _load_json(FEEDBACK_PATH, [])
-    if not isinstance(items, list):
-        return []
-    return list(reversed(items))
+    # Log only non-PII metadata; full message is delivered privately via Web3Forms to owner email
+    logger.warning(
+        "FEEDBACK_RECEIVED id=%s category=%s created_at=%s",
+        entry_id,
+        category,
+        created_at,
+    )
+    return {"status": "ok", "id": entry_id, "created_at": created_at}
 
 
 @app.post("/predict")
