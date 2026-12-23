@@ -15,7 +15,7 @@ const fmtUSD = (val) =>
 
 const fmtM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(2)}M`);
 const fmtPredM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(1)}M`);
-const OVERALL_RMSE_USD = 3_158_417;
+const OVERALL_RMSE_USD = 3_070_189;
 const fmtRange = (val) => {
   if (val == null) return null;
   const low = Math.max(780_000, val - OVERALL_RMSE_USD);
@@ -50,6 +50,11 @@ const INITIAL_FORM = {
   prev_K9: 9.4,
   prev_BB9: 2.5,
   prev_HR9: 1.0,
+  prev_WAR: 2.5,
+  war_3yr_sum: 6.5,
+  war_3yr_avg: 2.2,
+  war_trend: 0.3,
+  career_WAR: 8.5,
 };
 
 const SECTION_KEYS = [
@@ -62,6 +67,16 @@ const SECTION_KEYS = [
       "last_salary_usd",
       "years_since_last_salary",
       "has_previous_year",
+    ],
+  },
+  {
+    key: "war",
+    fields: [
+      "prev_WAR",
+      "war_3yr_sum",
+      "war_3yr_avg",
+      "war_trend",
+      "career_WAR",
     ],
   },
   {
@@ -173,7 +188,9 @@ export default function App() {
   }, [dataset, search, role, experience, sort]);
 
   const ensembleMetrics = useMemo(
-    () => metrics?.test_results?.find((m) => m.model === "Nominal Ensemble"),
+    () =>
+      metrics?.test_results?.find((m) => m.model === "WAR Ensemble (v2, 32 feats)") ||
+      metrics?.test_results?.find((m) => m.model === "Nominal Ensemble"),
     [metrics]
   );
 
@@ -456,11 +473,14 @@ export default function App() {
                   <div className="kpi-label">{t.kpi.prevPitchingLine}</div>
                   <div className="kpi-value" style={{ fontSize: "1.05rem" }}>
                     {selected.era != null ? `${selected.era.toFixed(2)} ERA` : t.kpi.didNotPitch}
+                    {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} bWAR` : ""}
                   </div>
                   <div className="kpi-sub">
                     {selected.innings != null
                       ? `${selected.innings} IP · ${selected.whip ?? "—"} WHIP · ${selected.k9 ?? "—"} K/9`
                       : t.kpi.missingPrevSeason}
+                    {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} WAR` : ""}
+                    {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
                   </div>
                 </div>
               </div>
@@ -530,6 +550,7 @@ export default function App() {
                 <option value="predicted_desc">{t.filters.sortPredicted}</option>
                 <option value="underpaid">{t.filters.sortUnderpaid}</option>
                 <option value="overpaid">{t.filters.sortOverpaid}</option>
+                <option value="war_desc">{t.filters.sortWar}</option>
                 <option value="era_asc">{t.filters.sortEra}</option>
               </select>
             </div>
@@ -551,6 +572,7 @@ export default function App() {
                       <th>{t.table.tier}</th>
                       <th className="num">{t.table.era}</th>
                       <th className="num">{t.table.ip}</th>
+                      <th className="num">{t.table.war}</th>
                       <th className="num hint-abbr" title={t.table.tooltipActual}>
                         {dataset === "projected_2027" ? t.table.prevSalary : t.table.actualOrPrev}
                       </th>
@@ -606,6 +628,9 @@ export default function App() {
                           </td>
                           <td className="num" title={p.innings == null ? t.table.tooltipNoPrev : undefined}>
                             {p.innings != null ? p.innings.toFixed(1) : "—"}
+                          </td>
+                          <td className="num" title={p.career_war != null ? `Career bWAR: ${p.career_war.toFixed(1)}` : undefined}>
+                            {p.prev_war != null ? p.prev_war.toFixed(1) : "—"}
                           </td>
                           <td className="num">
                             {refSal != null ? fmtPredM(refSal) : "—"}
@@ -784,7 +809,12 @@ export default function App() {
                 </thead>
                 <tbody>
                   {(metrics?.test_results || []).map((row) => (
-                    <tr key={row.model} className={row.model === "Nominal Ensemble" ? "best-row" : ""}>
+                    <tr
+                      key={row.model}
+                      className={
+                        row.model === "WAR Ensemble (v2, 32 feats)" ? "best-row" : ""
+                      }
+                    >
                       <td>
                         <strong>{row.model}</strong>
                       </td>

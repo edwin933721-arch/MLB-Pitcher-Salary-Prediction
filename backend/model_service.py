@@ -1,8 +1,9 @@
-"""Model loading and prediction helpers for the MLB Pitcher Salary Predictor.
+"""Model loading and prediction helpers for the MLB Pitcher Salary Predictor (v2 WAR-Enhanced).
 
-Loads the exact trained 50/50 Random Forest + XGBoost pipelines exported from
-`Predicting_Salary.ipynb` (`backend/models/final_rf.joblib` and
-`backend/models/final_xgb.joblib`) using the exact 27 ex-ante predictors.
+Loads the trained 50/50 Random Forest + XGBoost pipelines (`backend/models/final_rf.joblib`
+and `backend/models/final_xgb.joblib`) using the 32 ex-ante predictors (base 27 from
+`Predicting_Salary.ipynb` + 5 Baseball-Reference WAR features: `prev_WAR`, `war_3yr_sum`,
+`war_3yr_avg`, `war_trend`, `career_WAR`).
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ MODELS_DIR = Path(__file__).parent / "models"
 RF_PATH = MODELS_DIR / "final_rf.joblib"
 XGB_PATH = MODELS_DIR / "final_xgb.joblib"
 
-# Exact 27 predictors from Predicting_Salary.ipynb (cells 103 & 105)
+# Exact 32 predictors: base 27 from Predicting_Salary.ipynb + 5 strictly ex-ante WAR features
 PREDICTORS = [
     "prev_G", "prev_GS", "prev_W", "prev_L", "prev_SV", "prev_ip_true",
     "prev_IBB", "prev_HBP", "prev_BK", "prev_WP", "prev_GF", "prev_CG",
@@ -26,6 +27,7 @@ PREDICTORS = [
     "prev_starting_ratio",
     "age", "prior_seasons", "last_log_salary", "years_since_last_salary",
     "has_previous_salary", "has_prior_season", "has_previous_year", "year",
+    "prev_WAR", "war_3yr_sum", "war_3yr_avg", "war_trend", "career_WAR",
 ]
 
 
@@ -55,7 +57,7 @@ class SalaryEnsemble:
             self.is_trained_artifact = True
 
     def predict(self, features: Dict[str, Optional[float]]) -> Tuple[float, float, float]:
-        """Return (rf_usd, xgb_usd, ensemble_usd) using the exact 27 features."""
+        """Return (rf_usd, xgb_usd, ensemble_usd) using the exact 32 features."""
         row_data = {col: _to_float_or_nan(features.get(col)) for col in PREDICTORS}
         row = pd.DataFrame([row_data], columns=PREDICTORS)
 

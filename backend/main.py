@@ -102,6 +102,11 @@ class PredictRequest(BaseModel):
     years_since_last_salary: Optional[float] = 1
     has_previous_year: Optional[float] = 1
     year: Optional[float] = 2026
+    prev_WAR: Optional[float] = None
+    war_3yr_sum: Optional[float] = None
+    war_3yr_avg: Optional[float] = None
+    war_trend: Optional[float] = None
+    career_WAR: Optional[float] = None
 
 
 @app.get("/health")
@@ -166,6 +171,8 @@ def list_players(
 
     if sort == "predicted_desc":
         players.sort(key=lambda p: p.get("predicted_salary_usd") or 0, reverse=True)
+    elif sort == "war_desc":
+        players.sort(key=lambda p: p.get("prev_war") if p.get("prev_war") is not None else -99, reverse=True)
     elif sort == "underpaid":
         players.sort(
             key=lambda p: (
@@ -274,6 +281,10 @@ def predict_salary(payload: PredictRequest) -> Dict[str, Any]:
         g = payload.prev_G or 0.0
         gs = payload.prev_GS or 0.0
         data["prev_starting_ratio"] = (gs / g) if g > 0 else None
+
+    # Auto-compute derived WAR trend if user filled prev_WAR + war_3yr_avg
+    if data.get("war_trend") is None and data.get("prev_WAR") is not None and data.get("war_3yr_avg") is not None:
+        data["war_trend"] = data["prev_WAR"] - data["war_3yr_avg"]
 
     rf_usd, xgb_usd, ens_usd = ensemble.predict(data)
     return {
