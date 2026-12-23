@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
+const FORMSUBMIT_URL = import.meta.env.VITE_FORMSUBMIT_URL || "";
 
 const fmtUSD = (val) =>
   val == null
@@ -911,18 +912,45 @@ export default function App() {
                 }
                 setFbSending(true);
                 try {
-                  const res = await fetch(`${API_BASE}/feedback`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      name: fbName,
-                      contact: fbContact,
-                      category: fbCategory,
-                      message: fbMessage,
-                      website: fbWebsite,
+                  const requests = [
+                    fetch(`${API_BASE}/feedback`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        name: fbName,
+                        contact: fbContact,
+                        category: fbCategory,
+                        message: fbMessage,
+                        website: fbWebsite,
+                      }),
                     }),
-                  });
-                  if (!res.ok) {
+                  ];
+
+                  if (FORMSUBMIT_URL && !fbWebsite) {
+                    requests.push(
+                      fetch(FORMSUBMIT_URL, {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json",
+                          Accept: "application/json",
+                        },
+                        body: JSON.stringify({
+                          _subject: `[PitcherVal Feedback] ${fbCategory} from ${fbName.trim() || "Anonymous"}`,
+                          _template: "table",
+                          Category: fbCategory,
+                          Name: fbName.trim() || "Anonymous",
+                          Contact: fbContact.trim() || "—",
+                          Message: fbMessage.trim(),
+                        }),
+                      })
+                    );
+                  }
+
+                  const results = await Promise.allSettled(requests);
+                  const anyOk = results.some(
+                    (r) => r.status === "fulfilled" && r.value.ok
+                  );
+                  if (!anyOk) {
                     throw new Error("Could not submit feedback right now.");
                   }
                   setFbDone(true);

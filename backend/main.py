@@ -5,10 +5,8 @@ from datetime import datetime, timezone
 import json
 import logging
 import math
-import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-import urllib.request
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -244,41 +242,7 @@ def submit_feedback(payload: FeedbackRequest) -> Dict[str, Any]:
 
     # Also emit a structured log line so submissions remain visible in Render Logs
     logger.warning("FEEDBACK_RECEIVED %s", json.dumps(entry, ensure_ascii=False))
-
-    # Optional email forwarding via FormSubmit (set FEEDBACK_TO_EMAIL in Render env vars)
-    emailed = False
-    to_email = os.getenv("FEEDBACK_TO_EMAIL", "").strip()
-    if to_email:
-        try:
-            email_payload = json.dumps(
-                {
-                    "_subject": f"[PitcherVal Feedback] {entry['category']} from {entry['name']}",
-                    "_template": "table",
-                    "Category": entry["category"],
-                    "Name": entry["name"],
-                    "Contact": entry["contact"] or "—",
-                    "Message": entry["message"],
-                    "Submitted (UTC)": entry["created_at"],
-                }
-            ).encode("utf-8")
-            req = urllib.request.Request(
-                f"https://formsubmit.co/ajax/{to_email}",
-                data=email_payload,
-                headers={
-                    "Content-Type": "application/json",
-                    "Accept": "application/json",
-                    "Origin": os.getenv("FRONTEND_ORIGIN", "https://mlb-pitcher-salary-prediction.vercel.app"),
-                    "Referer": os.getenv("FRONTEND_ORIGIN", "https://mlb-pitcher-salary-prediction.vercel.app") + "/",
-                    "User-Agent": "PitcherVal-Backend/1.0",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                emailed = resp.status == 200
-        except Exception as exc:
-            logger.warning("FEEDBACK_EMAIL_FAILED %s", exc)
-
-    return {"status": "ok", "id": entry["id"], "created_at": entry["created_at"], "emailed": emailed}
+    return {"status": "ok", "id": entry["id"], "created_at": entry["created_at"]}
 
 
 @app.get("/feedback")
