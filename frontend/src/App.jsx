@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { LANG_OPTIONS, TRANSLATIONS, detectInitialLang, fmtTemplate } from "./i18n";
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
 const WEB3FORMS_KEY = "b20c8a7d-fb72-4f90-a06f-a089b8a14d7d";
@@ -41,81 +42,65 @@ const INITIAL_FORM = {
   prev_HR9: 1.0,
 };
 
-const SECTION_FIELDS = [
+const SECTION_KEYS = [
   {
-    title: "Profile & Contract History",
+    key: "profile",
     fields: [
-      ["age", "Age"],
-      ["prior_seasons", "Prior MLB Seasons"],
-      ["year", "Target Season Year"],
-      ["last_salary_usd", "Previous Salary (USD)"],
-      ["years_since_last_salary", "Years Since Last Salary"],
-      ["has_previous_year", "Pitched Prior Year (1/0)"],
+      "age",
+      "prior_seasons",
+      "year",
+      "last_salary_usd",
+      "years_since_last_salary",
+      "has_previous_year",
     ],
   },
   {
-    title: "Workload & Role (t-1)",
+    key: "workload",
     fields: [
-      ["prev_G", "Games (G)"],
-      ["prev_GS", "Starts (GS)"],
-      ["prev_ip_true", "Innings Pitched (IP)"],
-      ["prev_W", "Wins (W)"],
-      ["prev_L", "Losses (L)"],
-      ["prev_SV", "Saves (SV)"],
-      ["prev_GF", "Games Finished (GF)"],
-      ["prev_CG", "Complete Games (CG)"],
-      ["prev_SHO", "Shutouts (SHO)"],
+      "prev_G",
+      "prev_GS",
+      "prev_ip_true",
+      "prev_W",
+      "prev_L",
+      "prev_SV",
+      "prev_GF",
+      "prev_CG",
+      "prev_SHO",
     ],
   },
   {
-    title: "Efficiency & Discipline (t-1)",
+    key: "efficiency",
     fields: [
-      ["prev_ERA", "ERA"],
-      ["prev_WHIP", "WHIP"],
-      ["prev_K9", "K / 9"],
-      ["prev_BB9", "BB / 9"],
-      ["prev_HR9", "HR / 9"],
-      ["prev_IBB", "Intentional Walks (IBB)"],
-      ["prev_HBP", "Hit By Pitch (HBP)"],
-      ["prev_WP", "Wild Pitches (WP)"],
-      ["prev_BK", "Balks (BK)"],
+      "prev_ERA",
+      "prev_WHIP",
+      "prev_K9",
+      "prev_BB9",
+      "prev_HR9",
+      "prev_IBB",
+      "prev_HBP",
+      "prev_WP",
+      "prev_BK",
     ],
   },
 ];
 
-const FEATURE_LABELS = {
-  last_log_salary: "Last Salary (log)",
-  prior_seasons: "Prior MLB Seasons",
-  prev_starting_ratio: "Starting Ratio (GS/G)",
-  year: "Season Year",
-  prev_GS: "Games Started",
-  prev_ip_true: "Innings Pitched",
-  age: "Age",
-  prev_W: "Wins",
-  prev_G: "Games",
-  prev_ERA: "ERA",
-  prev_WHIP: "WHIP",
-  prev_K9: "K / 9",
-  prev_BB9: "BB / 9",
-  prev_HR9: "HR / 9",
-  prev_SV: "Saves",
-  prev_GF: "Games Finished",
-  prev_L: "Losses",
-  prev_HBP: "HBP",
-  prev_WP: "Wild Pitches",
-  prev_IBB: "IBB",
-  years_since_last_salary: "Yrs Since Salary",
-  has_previous_salary: "Has Prev Salary",
-  has_prior_season: "Has Prior Season",
-  has_previous_year: "Pitched Last Yr",
-  prev_CG: "Complete Games",
-  prev_SHO: "Shutouts",
-  prev_BK: "Balks",
-};
-
 const PAGE_SIZE = 25;
 
 export default function App() {
+  const [lang, setLang] = useState(detectInitialLang);
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+  useEffect(() => {
+    const opt = LANG_OPTIONS.find((o) => o.code === lang);
+    document.documentElement.lang = opt?.htmlLang || "en";
+    document.title = t.pageTitle;
+    try {
+      localStorage.setItem("pitcherval_lang", lang);
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang, t.pageTitle]);
+
   const [tab, setTab] = useState("explorer");
   const [health, setHealth] = useState(null);
   const [players, setPlayers] = useState([]);
@@ -131,7 +116,7 @@ export default function App() {
   const [selected, setSelected] = useState(null);
 
   const [form, setForm] = useState(INITIAL_FORM);
-  const [formLabel, setFormLabel] = useState("Custom Pitcher");
+  const [formLabel, setFormLabel] = useState("");
   const [prediction, setPrediction] = useState(null);
   const [loadingPred, setLoadingPred] = useState(false);
 
@@ -202,11 +187,21 @@ export default function App() {
     unique_pitchers: 2677,
   };
 
-  const datasetLabel = (ds) => {
-    if (ds === "projected_2027") return "2027 Projected";
-    if (ds === "archive") return "Archive (In-Sample)";
-    return "2026 Holdout";
+  const roleLabel = (r) => {
+    if (r === "Starter") return t.filters.starter;
+    if (r === "Reliever") return t.filters.reliever;
+    return t.filters.unknownRole;
   };
+
+  const tierLabel = (tier) => {
+    if (tier === "Rookie") return t.filters.rookie;
+    if (tier === "Arbitration") return t.filters.arbitration;
+    if (tier === "Free Agent") return t.filters.freeAgent;
+    return tier;
+  };
+
+  const datasetTag = (ds) => t.datasets[`tag_${ds}`] || t.datasets.tag_holdout_2026;
+  const datasetShort = (ds) => t.datasets[`short_${ds}`] || t.datasets.short_holdout_2026;
 
   const updateField = (key, value) => {
     setForm((prev) => ({
@@ -232,8 +227,8 @@ export default function App() {
     setForm(next);
     const refText =
       player.actual_salary_usd != null
-        ? `${player.year} actual: ${fmtUSD(player.actual_salary_usd)}`
-        : `${player.year} projection (last salary: ${fmtUSD(player.last_salary_usd)})`;
+        ? `${fmtTemplate(t.kpi.actualYear, { year: player.year })}: ${fmtUSD(player.actual_salary_usd)}`
+        : `${player.year} (${t.kpi.prevPrefix}: ${fmtUSD(player.last_salary_usd)})`;
     setFormLabel(`${player.name} (${player.team}, ${refText})`);
     setPrediction({
       ensemble_predicted_usd: player.predicted_salary_usd,
@@ -277,31 +272,48 @@ export default function App() {
           <div className="brand-row">
             <h1>PitcherVal</h1>
             <span className={`badge ${isRealModel ? "live" : ""}`}>
-              {isRealModel ? "● Real RF + XGBoost Model" : "Connecting model..."}
+              {isRealModel ? t.modelLive : t.modelConnecting}
             </span>
-            <span className="badge">{counts.unique_pitchers.toLocaleString()} unique pitchers (2001–2027)</span>
+            <span className="badge">
+              {fmtTemplate(t.uniquePitchersBadge, {
+                n: counts.unique_pitchers.toLocaleString(),
+              })}
+            </span>
           </div>
-          <p className="subtitle">
-            Ex-ante MLB Pitcher Salary Forecasting (`t-1 → t`) · 27 Predictors · Trained on 9,736 pitcher-seasons (2001–2025)
-          </p>
+          <p className="subtitle">{t.subtitle}</p>
         </div>
 
-        <div className="tabs">
-          <button className={`tab ${tab === "explorer" ? "active" : ""}`} onClick={() => setTab("explorer")}>
-            Player Explorer
-          </button>
-          <button className={`tab ${tab === "calculator" ? "active" : ""}`} onClick={() => setTab("calculator")}>
-            Salary Calculator
-          </button>
-          <button className={`tab ${tab === "metrics" ? "active" : ""}`} onClick={() => setTab("metrics")}>
-            Model & Metrics
-          </button>
-          <button className={`tab ${tab === "guide" ? "active" : ""}`} onClick={() => setTab("guide")}>
-            How to Use
-          </button>
-          <button className={`tab ${tab === "feedback" ? "active" : ""}`} onClick={() => setTab("feedback")}>
-            Feedback
-          </button>
+        <div className="header-controls">
+          <div className="lang-switch" role="group" aria-label="Language switcher">
+            {LANG_OPTIONS.map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                className={`lang-btn ${lang === opt.code ? "active" : ""}`}
+                onClick={() => setLang(opt.code)}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="tabs">
+            <button className={`tab ${tab === "explorer" ? "active" : ""}`} onClick={() => setTab("explorer")}>
+              {t.tabs.explorer}
+            </button>
+            <button className={`tab ${tab === "calculator" ? "active" : ""}`} onClick={() => setTab("calculator")}>
+              {t.tabs.calculator}
+            </button>
+            <button className={`tab ${tab === "metrics" ? "active" : ""}`} onClick={() => setTab("metrics")}>
+              {t.tabs.metrics}
+            </button>
+            <button className={`tab ${tab === "guide" ? "active" : ""}`} onClick={() => setTab("guide")}>
+              {t.tabs.guide}
+            </button>
+            <button className={`tab ${tab === "feedback" ? "active" : ""}`} onClick={() => setTab("feedback")}>
+              {t.tabs.feedback}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -310,42 +322,46 @@ export default function App() {
           {showGuideBanner && (
             <div className="guide-banner">
               <span>
-                <strong>Quick Start:</strong> Explore <strong>{counts.unique_pitchers.toLocaleString()} MLB pitchers</strong> across 2026 Holdout, 2027 Projections, and the 2001–2025 Archive — click any row to inspect or run a what-if forecast.
+                <strong>{t.quickStartTitle}</strong>{" "}
+                {fmtTemplate(t.quickStartBody, {
+                  n: counts.unique_pitchers.toLocaleString(),
+                })}
               </span>
               <div className="btn-row">
                 <button className="btn-ghost" onClick={() => setTab("guide")}>
-                  Full Guide
+                  {t.fullGuide}
                 </button>
                 <button className="btn-ghost" onClick={() => setShowGuideBanner(false)}>
-                  Dismiss
+                  {t.dismiss}
                 </button>
               </div>
             </div>
           )}
+
           <div className="kpi-grid">
             <div className="kpi highlight">
-              <div className="kpi-label">Holdout Log R²</div>
+              <div className="kpi-label">{t.kpi.holdoutLogR2}</div>
               <div className="kpi-value">{ensembleMetrics ? ensembleMetrics.log_r2.toFixed(4) : "—"}</div>
-              <div className="kpi-sub">Target ≥ 0.68 (Magel & Hoffman)</div>
+              <div className="kpi-sub">{t.kpi.targetNote}</div>
             </div>
             <div className="kpi">
-              <div className="kpi-label">Ensemble RMSE</div>
+              <div className="kpi-label">{t.kpi.ensembleRmse}</div>
               <div className="kpi-value">{ensembleMetrics ? fmtM(ensembleMetrics.rmse_usd) : "—"}</div>
-              <div className="kpi-sub">vs. $3.72M prev-salary baseline</div>
+              <div className="kpi-sub">{t.kpi.vsBaseline}</div>
             </div>
             <div className="kpi">
-              <div className="kpi-label">Showing Pitchers</div>
+              <div className="kpi-label">{t.kpi.showingPitchers}</div>
               <div className="kpi-value">{players.length.toLocaleString()}</div>
               <div className="kpi-sub">
                 {summaryStats?.avgActual != null
-                  ? `Avg actual: ${fmtM(summaryStats.avgActual)}`
-                  : "Forward-looking 2027 forecasts"}
+                  ? fmtTemplate(t.kpi.avgActual, { v: fmtM(summaryStats.avgActual) })
+                  : t.kpi.forward2027}
               </div>
             </div>
             <div className="kpi">
-              <div className="kpi-label">Avg Predicted</div>
+              <div className="kpi-label">{t.kpi.avgPredicted}</div>
               <div className="kpi-value">{summaryStats ? fmtM(summaryStats.avgPred) : "—"}</div>
-              <div className="kpi-sub">50/50 RF + XGBoost</div>
+              <div className="kpi-sub">{t.kpi.rfXgbSplit}</div>
             </div>
           </div>
 
@@ -357,64 +373,73 @@ export default function App() {
                     {selected.name} <span className="pill">{selected.team}</span>
                   </h2>
                   <p className="subtitle">
-                    {selected.role} · {selected.experience} · Age {selected.age ?? "—"} · {selected.prior_seasons} prior seasons
+                    {roleLabel(selected.role)} · {tierLabel(selected.experience)} ·{" "}
+                    {fmtTemplate(t.kpi.ageLabel, { age: selected.age ?? "—" })} ·{" "}
+                    {fmtTemplate(t.kpi.priorSeasonsLabel, { n: selected.prior_seasons })}
                   </p>
                 </div>
                 <div className="btn-row">
                   <button className="btn" onClick={() => loadPlayerIntoCalculator(selected)}>
-                    Run What-If in Calculator
+                    {t.drawer.runWhatIf}
                   </button>
                   <button className="btn-ghost" onClick={() => setSelected(null)}>
-                    Close
+                    {t.drawer.close}
                   </button>
                 </div>
               </div>
               <div className="kpi-grid" style={{ marginBottom: 0 }}>
                 <div className="kpi">
                   <div className="kpi-label">
-                    {selected.actual_salary_usd != null ? `${selected.year} Actual` : "Latest Known Salary"}
+                    {selected.actual_salary_usd != null
+                      ? fmtTemplate(t.kpi.actualYear, { year: selected.year })
+                      : t.kpi.latestKnownSalary}
                   </div>
                   <div className="kpi-value">
                     {fmtUSD(selected.actual_salary_usd ?? selected.last_salary_usd)}
                   </div>
                   <div className="kpi-sub">
-                    {selected.dataset ? datasetLabel(selected.dataset) : `${selected.year}`}
-                    {selected.actual_salary_usd != null ? ` · Prev: ${fmtUSD(selected.last_salary_usd)}` : ""}
+                    {datasetTag(selected.dataset)}
+                    {selected.actual_salary_usd != null
+                      ? ` · ${t.kpi.prevPrefix}: ${fmtUSD(selected.last_salary_usd)}`
+                      : ""}
                   </div>
                 </div>
                 <div className="kpi highlight">
                   <div className="kpi-label">
-                    {selected.dataset === "projected_2027" ? "2027 Projected" : "Ensemble Predicted"}
+                    {selected.dataset === "projected_2027"
+                      ? t.kpi.projected2027
+                      : t.kpi.ensemblePredicted}
                   </div>
                   <div className="kpi-value">{fmtUSD(selected.predicted_salary_usd)}</div>
                   {(() => {
                     const base = selected.actual_salary_usd ?? selected.last_salary_usd;
-                    if (base == null) return <div className="kpi-sub">No prior salary on file</div>;
+                    if (base == null) return <div className="kpi-sub">{t.kpi.noPriorSalary}</div>;
                     const delta = selected.predicted_salary_usd - base;
                     return (
                       <div className={`kpi-sub ${delta >= 0 ? "pos" : "neg"}`}>
                         {delta >= 0 ? "+" : ""}
-                        {fmtUSD(delta)} vs. {selected.actual_salary_usd != null ? "actual" : "prev salary"}
+                        {fmtUSD(delta)}{" "}
+                        {selected.actual_salary_usd != null ? t.kpi.vsActual : t.kpi.vsPrevSalary}
                       </div>
                     );
                   })()}
                 </div>
                 <div className="kpi">
-                  <div className="kpi-label">Model Breakdown</div>
+                  <div className="kpi-label">{t.kpi.modelBreakdown}</div>
                   <div className="kpi-value" style={{ fontSize: "1.05rem" }}>
                     RF: {fmtM(selected.rf_predicted_usd)}
                   </div>
                   <div className="kpi-sub">XGB: {fmtM(selected.xgb_predicted_usd)}</div>
                 </div>
                 <div className="kpi">
-                  <div className="kpi-label">2025 Pitching Line</div>
+                  <div className="kpi-label">{t.kpi.prevPitchingLine}</div>
                   <div className="kpi-value" style={{ fontSize: "1.05rem" }}>
-                    {selected.era != null ? `${selected.era.toFixed(2)} ERA` : "Did not pitch"}
+                    {selected.era != null ? `${selected.era.toFixed(2)} ERA` : t.kpi.didNotPitch}
                   </div>
                   <div className="kpi-sub">
                     {selected.innings != null
                       ? `${selected.innings} IP · ${selected.whip ?? "—"} WHIP · ${selected.k9 ?? "—"} K/9`
-                      : "Missing t-1 pitching season"}
+                      : t.kpi.missingPrevSeason}
                   </div>
                 </div>
               </div>
@@ -427,85 +452,87 @@ export default function App() {
                 className={`subtab ${dataset === "holdout_2026" ? "active" : ""}`}
                 onClick={() => { setDataset("holdout_2026"); setSelected(null); }}
               >
-                2026 Holdout ({counts.holdout_2026})
+                {fmtTemplate(t.datasets.holdout_2026, { n: counts.holdout_2026 })}
               </button>
               <button
                 className={`subtab ${dataset === "projected_2027" ? "active" : ""}`}
                 onClick={() => { setDataset("projected_2027"); setSort("predicted_desc"); setSelected(null); }}
               >
-                2027 Projections ({counts.projected_2027})
+                {fmtTemplate(t.datasets.projected_2027, { n: counts.projected_2027 })}
               </button>
               <button
                 className={`subtab ${dataset === "archive" ? "active" : ""}`}
                 onClick={() => { setDataset("archive"); setSelected(null); }}
               >
-                Historical Archive ({counts.archive.toLocaleString()})
+                {fmtTemplate(t.datasets.archive, { n: counts.archive.toLocaleString() })}
               </button>
               <button
                 className={`subtab ${dataset === "all" ? "active" : ""}`}
                 onClick={() => { setDataset("all"); setSelected(null); }}
               >
-                All Pitchers ({counts.unique_pitchers.toLocaleString()})
+                {fmtTemplate(t.datasets.all, { n: counts.unique_pitchers.toLocaleString() })}
               </button>
             </div>
 
             {dataset === "archive" && (
               <p className="subtitle" style={{ marginBottom: "0.85rem" }}>
-                Historical pitchers (2001–2025, latest labelled season each) are <strong>in-sample</strong> (used in training) and included so you can explore legends like Strasburg, Price, Cliff Lee, and Felix Hernandez.
+                {t.datasets.archiveNote}
               </p>
             )}
             {dataset === "projected_2027" && (
               <p className="subtitle" style={{ marginBottom: "0.85rem" }}>
-                Forward-looking <strong>2027 salary forecasts</strong> for all 819 active 2026 pitchers using their actual 2026 pitching stats — including 361 pitchers who weren&apos;t in the 2026 salary sheet!
+                {t.datasets.projectedNote}
               </p>
             )}
 
             <div className="controls">
               <input
                 className="search-input"
-                placeholder="Search any pitcher or team (e.g. Skubal, Kimbrel, Kershaw, LAD)..."
+                placeholder={t.filters.searchPlaceholder}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
               <select value={role} onChange={(e) => setRole(e.target.value)}>
-                <option value="">All Roles</option>
-                <option value="Starter">Starter</option>
-                <option value="Reliever">Reliever</option>
-                <option value="Unknown">Unknown (no t-1)</option>
+                <option value="">{t.filters.allRoles}</option>
+                <option value="Starter">{t.filters.starter}</option>
+                <option value="Reliever">{t.filters.reliever}</option>
+                <option value="Unknown">{t.filters.unknownRoleOption}</option>
               </select>
               <select value={experience} onChange={(e) => setExperience(e.target.value)}>
-                <option value="">All Experience Tiers</option>
-                <option value="Rookie">Rookie (0–2 yrs)</option>
-                <option value="Arbitration">Arbitration (3–5 yrs)</option>
-                <option value="Free Agent">Free Agent (6+ yrs)</option>
+                <option value="">{t.filters.allTiers}</option>
+                <option value="Rookie">{t.filters.rookieOption}</option>
+                <option value="Arbitration">{t.filters.arbOption}</option>
+                <option value="Free Agent">{t.filters.faOption}</option>
               </select>
               <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                <option value="actual_desc">Sort: Highest Actual Salary</option>
-                <option value="predicted_desc">Sort: Highest Predicted</option>
-                <option value="underpaid">Sort: Most Underpaid (Pred &gt; Actual)</option>
-                <option value="overpaid">Sort: Most Overpaid (Actual &gt; Pred)</option>
-                <option value="era_asc">Sort: Lowest ERA</option>
+                <option value="actual_desc">{t.filters.sortActual}</option>
+                <option value="predicted_desc">{t.filters.sortPredicted}</option>
+                <option value="underpaid">{t.filters.sortUnderpaid}</option>
+                <option value="overpaid">{t.filters.sortOverpaid}</option>
+                <option value="era_asc">{t.filters.sortEra}</option>
               </select>
             </div>
 
             {loadingPlayers ? (
-              <div className="empty-state">Loading 2026 MLB pitchers…</div>
+              <div className="empty-state">{t.table.loading}</div>
             ) : pagedPlayers.length === 0 ? (
-              <div className="empty-state">No pitchers match those filters.</div>
+              <div className="empty-state">{t.table.empty}</div>
             ) : (
               <div className="table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Player</th>
-                      <th>Year / Set</th>
-                      <th>Role</th>
-                      <th>Tier</th>
-                      <th className="num">ERA</th>
-                      <th className="num">IP</th>
-                      <th className="num">{dataset === "projected_2027" ? "Prev Salary" : "Actual / Prev"}</th>
-                      <th className="num">Predicted</th>
-                      <th className="num">Diff</th>
+                      <th>{t.table.player}</th>
+                      <th>{t.table.yearSet}</th>
+                      <th>{t.table.role}</th>
+                      <th>{t.table.tier}</th>
+                      <th className="num">{t.table.era}</th>
+                      <th className="num">{t.table.ip}</th>
+                      <th className="num">
+                        {dataset === "projected_2027" ? t.table.prevSalary : t.table.actualOrPrev}
+                      </th>
+                      <th className="num">{t.table.predicted}</th>
+                      <th className="num">{t.table.diff}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -524,19 +551,22 @@ export default function App() {
                           </td>
                           <td>
                             <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
-                              {p.year} {p.dataset === "projected_2027" ? "Proj" : p.dataset === "archive" ? "Hist" : "Test"}
+                              {p.year} {datasetShort(p.dataset)}
                             </span>
                           </td>
                           <td>
-                            <span className={`pill ${p.role.toLowerCase()}`}>{p.role}</span>
+                            <span className={`pill ${p.role.toLowerCase()}`}>{roleLabel(p.role)}</span>
                           </td>
-                          <td>{p.experience}</td>
+                          <td>{tierLabel(p.experience)}</td>
                           <td className="num">{p.era != null ? p.era.toFixed(2) : "—"}</td>
                           <td className="num">{p.innings != null ? p.innings.toFixed(1) : "—"}</td>
                           <td className="num">
                             {refSal != null ? fmtUSD(refSal) : "—"}
                             {p.actual_salary_usd == null && p.last_salary_usd != null ? (
-                              <span style={{ color: "var(--muted)", fontSize: "0.72rem" }}> prev</span>
+                              <span style={{ color: "var(--muted)", fontSize: "0.72rem" }}>
+                                {" "}
+                                {t.table.prevTag}
+                              </span>
                             ) : null}
                           </td>
                           <td className="num">{fmtUSD(p.predicted_salary_usd)}</td>
@@ -553,18 +583,19 @@ export default function App() {
 
             <div className="pagination">
               <span>
-                Showing {(page - 1) * PAGE_SIZE + (pagedPlayers.length ? 1 : 0)}–
-                {(page - 1) * PAGE_SIZE + pagedPlayers.length} of {players.length} pitchers (click any row for details)
+                {fmtTemplate(t.table.showing, {
+                  start: (page - 1) * PAGE_SIZE + (pagedPlayers.length ? 1 : 0),
+                  end: (page - 1) * PAGE_SIZE + pagedPlayers.length,
+                  total: players.length,
+                })}
               </span>
               <div className="btn-row">
                 <button className="btn-ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-                  ← Prev
+                  {t.table.prevBtn}
                 </button>
-                <span>
-                  Page {page} / {totalPages}
-                </span>
+                <span>{fmtTemplate(t.table.pageOf, { page, total: totalPages })}</span>
                 <button className="btn-ghost" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>
-                  Next →
+                  {t.table.nextBtn}
                 </button>
               </div>
             </div>
@@ -576,24 +607,28 @@ export default function App() {
         <div className="card">
           <div className="detail-head">
             <div>
-              <h2>Interactive Salary Calculator</h2>
-              <p className="subtitle">Loaded profile: {formLabel}</p>
+              <h2>{t.calc.title}</h2>
+              <p className="subtitle">
+                {fmtTemplate(t.calc.loadedProfile, {
+                  label: formLabel || t.calc.customPitcher,
+                })}
+              </p>
             </div>
             <div className="btn-row">
               {players.slice(0, 3).map((p) => (
-                <button key={p.player_id} className="btn-ghost" onClick={() => loadPlayerIntoCalculator(p)}>
-                  Load {p.name.split(" ").pop()}
+                <button key={p.id || p.player_id} className="btn-ghost" onClick={() => loadPlayerIntoCalculator(p)}>
+                  {fmtTemplate(t.calc.loadBtn, { name: p.name.split(" ").pop() })}
                 </button>
               ))}
               <button
                 className="btn-ghost"
                 onClick={() => {
                   setForm(INITIAL_FORM);
-                  setFormLabel("Custom Pitcher");
+                  setFormLabel("");
                   setPrediction(null);
                 }}
               >
-                Reset
+                {t.calc.reset}
               </button>
             </div>
           </div>
@@ -601,43 +636,45 @@ export default function App() {
           {prediction && (
             <div className="kpi-grid">
               <div className="kpi highlight">
-                <div className="kpi-label">Ensemble Prediction</div>
+                <div className="kpi-label">{t.calc.ensemblePred}</div>
                 <div className="kpi-value">{fmtUSD(prediction.ensemble_predicted_usd)}</div>
-                <div className="kpi-sub">50% RF + 50% XGBoost</div>
+                <div className="kpi-sub">{t.calc.ensembleSub}</div>
               </div>
               <div className="kpi">
-                <div className="kpi-label">Random Forest</div>
+                <div className="kpi-label">{t.calc.rfLabel}</div>
                 <div className="kpi-value">{fmtUSD(prediction.rf_predicted_usd)}</div>
-                <div className="kpi-sub">300 trees · depth 15</div>
+                <div className="kpi-sub">{t.calc.rfSub}</div>
               </div>
               <div className="kpi">
-                <div className="kpi-label">XGBoost</div>
+                <div className="kpi-label">{t.calc.xgbLabel}</div>
                 <div className="kpi-value">{fmtUSD(prediction.xgb_predicted_usd)}</div>
-                <div className="kpi-sub">500 trees · depth 4 · lr 0.05</div>
+                <div className="kpi-sub">{t.calc.xgbSub}</div>
               </div>
               <div className="kpi">
-                <div className="kpi-label">Log Salary (ln USD)</div>
+                <div className="kpi-label">{t.calc.logSalary}</div>
                 <div className="kpi-value">{prediction.log_salary}</div>
                 <div className="kpi-sub">
-                  Mode: {prediction.model_mode === "trained_joblib" ? "Trained Model" : "Heuristic"}
+                  {prediction.model_mode === "trained_joblib"
+                    ? t.calc.modeTrained
+                    : t.calc.modeHeuristic}
                 </div>
               </div>
             </div>
           )}
 
           <form onSubmit={handlePredict}>
-            {SECTION_FIELDS.map((section) => (
-              <div className="form-section" key={section.title}>
-                <h3>{section.title}</h3>
+            {SECTION_KEYS.map((section) => (
+              <div className="form-section" key={section.key}>
+                <h3>{t.calc.sections[section.key]}</h3>
                 <div className="grid">
-                  {section.fields.map(([key, label]) => (
+                  {section.fields.map((key) => (
                     <label key={key}>
-                      {label}
+                      {t.calc.fields[key] || key}
                       <input
                         type="number"
                         step="any"
                         value={form[key] ?? ""}
-                        placeholder="optional"
+                        placeholder={t.calc.optionalPlaceholder}
                         onChange={(e) => updateField(key, e.target.value)}
                       />
                     </label>
@@ -646,7 +683,7 @@ export default function App() {
               </div>
             ))}
             <button className="btn" type="submit" disabled={loadingPred}>
-              {loadingPred ? "Running ensemble..." : "Predict 2026 Salary"}
+              {loadingPred ? t.calc.predicting : t.calc.predictBtn}
             </button>
           </form>
         </div>
@@ -656,44 +693,44 @@ export default function App() {
         <>
           <div className="kpi-grid">
             <div className="kpi">
-              <div className="kpi-label">Training Observations</div>
+              <div className="kpi-label">{t.kpi.trainObs}</div>
               <div className="kpi-value">{metrics?.dataset?.train_observations?.toLocaleString() || "—"}</div>
               <div className="kpi-sub">{metrics?.dataset?.train_years || "2001–2025"}</div>
             </div>
             <div className="kpi">
-              <div className="kpi-label">2026 Holdout Test</div>
+              <div className="kpi-label">{t.kpi.holdout2026Card}</div>
               <div className="kpi-value">{metrics?.dataset?.test_observations?.toLocaleString() || "—"}</div>
-              <div className="kpi-sub">Strictly isolated future season</div>
+              <div className="kpi-sub">{t.kpi.strictlyIsolated}</div>
             </div>
             <div className="kpi">
-              <div className="kpi-label">Predictors</div>
+              <div className="kpi-label">{t.kpi.predictorsCard}</div>
               <div className="kpi-value">{metrics?.dataset?.predictors || 27}</div>
-              <div className="kpi-sub">19 pitching + 8 history/context</div>
+              <div className="kpi-sub">{t.kpi.predictorsSub}</div>
             </div>
             <div className="kpi highlight">
-              <div className="kpi-label">Ensemble Dollar R²</div>
+              <div className="kpi-label">{t.kpi.ensembleDollarR2}</div>
               <div className="kpi-value">{ensembleMetrics ? ensembleMetrics.r2.toFixed(4) : "—"}</div>
               <div className="kpi-sub">Log R²: {ensembleMetrics ? ensembleMetrics.log_r2.toFixed(4) : "—"}</div>
             </div>
           </div>
 
           <div className="card">
-            <h2>Part F — 2026 Holdout Model Comparison</h2>
+            <h2>{t.metrics.partFTitle}</h2>
             <p className="subtitle" style={{ marginBottom: "1rem" }}>
-              Out-of-time evaluation across all 458 MLB pitchers in 2026. The 50/50 RF + XGBoost ensemble achieves the lowest RMSE in both dollar and log space.
+              {t.metrics.partFSub}
             </p>
             <div className="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Model</th>
-                    <th className="num">MAE ($)</th>
-                    <th className="num">RMSE ($)</th>
-                    <th className="num">Dollar R²</th>
-                    <th className="num">Log MAE</th>
-                    <th className="num">Log RMSE</th>
-                    <th className="num">Log R²</th>
-                    <th className="num">Dollar Bias</th>
+                    <th>{t.metrics.colModel}</th>
+                    <th className="num">{t.metrics.colMae}</th>
+                    <th className="num">{t.metrics.colRmse}</th>
+                    <th className="num">{t.metrics.colDollarR2}</th>
+                    <th className="num">{t.metrics.colLogMae}</th>
+                    <th className="num">{t.metrics.colLogRmse}</th>
+                    <th className="num">{t.metrics.colLogR2}</th>
+                    <th className="num">{t.metrics.colBias}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -717,13 +754,13 @@ export default function App() {
           </div>
 
           <div className="card">
-            <h2>Top Feature Importances (RF + XGBoost Avg)</h2>
+            <h2>{t.metrics.featTitle}</h2>
             <p className="subtitle" style={{ marginBottom: "1rem" }}>
-              Lagged salary (`last_log_salary`) and MLB experience (`prior_seasons`) anchor compensation predictions, refined by role and prior-season performance.
+              {t.metrics.featSub}
             </p>
             {topFeatures.map((item) => (
               <div className="bar-row" key={item.feature}>
-                <span>{FEATURE_LABELS[item.feature] || item.feature}</span>
+                <span>{t.featureLabels[item.feature] || item.feature}</span>
                 <div className="bar-track">
                   <div
                     className="bar-fill"
@@ -736,7 +773,7 @@ export default function App() {
           </div>
 
           <div className="card">
-            <h2>Holdout Robustness Breakdown</h2>
+            <h2>{t.metrics.robTitle}</h2>
             <div className="subtabs">
               {robDims.map((dim) => (
                 <button
@@ -744,7 +781,7 @@ export default function App() {
                   className={`subtab ${robDim === dim ? "active" : ""}`}
                   onClick={() => setRobDim(dim)}
                 >
-                  {dim}
+                  {t.metrics.robDims[dim] || dim}
                 </button>
               ))}
             </div>
@@ -752,12 +789,12 @@ export default function App() {
               <table>
                 <thead>
                   <tr>
-                    <th>Group</th>
-                    <th className="num">Pitchers</th>
-                    <th className="num">MAE ($M)</th>
-                    <th className="num">RMSE ($M)</th>
-                    <th className="num">Log RMSE</th>
-                    <th className="num">Bias ($M)</th>
+                    <th>{t.metrics.colGroup}</th>
+                    <th className="num">{t.metrics.colPitchers}</th>
+                    <th className="num">{t.metrics.colMaeM}</th>
+                    <th className="num">{t.metrics.colRmseM}</th>
+                    <th className="num">{t.metrics.colLogRmse}</th>
+                    <th className="num">{t.metrics.colBiasM}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -785,89 +822,58 @@ export default function App() {
       {tab === "guide" && (
         <>
           <div className="card">
-            <h2>How to Use PitcherVal</h2>
+            <h2>{t.guide.title}</h2>
             <p className="subtitle" style={{ marginBottom: "1.1rem" }}>
-              PitcherVal forecasts a pitcher&apos;s upcoming annual MLB salary (season <em>t</em>) using only information available <strong>before</strong> that season starts (prior-season <em>t−1</em> stats, age, experience, and salary history).
+              {t.guide.subtitle}
             </p>
 
             <div className="guide-grid">
-              <div className="guide-step">
-                <div className="step-num">1</div>
-                <h3>Explore 2026 Pitchers</h3>
-                <ul className="guide-list">
-                  <li>Use the search box to find any pitcher by <strong>name or team</strong> (e.g., <code>Wheeler</code>, <code>LAD</code>, <code>Ohtani</code>).</li>
-                  <li>Filter by <strong>Role</strong> (<code>Starter</code>, <code>Reliever</code>, <code>Unknown</code>) and <strong>Experience</strong> (<code>Rookie</code>, <code>Arbitration</code>, <code>Free Agent</code>).</li>
-                  <li>Sort by <strong>Most Underpaid</strong> (Predicted &gt; Actual) or <strong>Most Overpaid</strong> (Actual &gt; Predicted) to spot surplus value.</li>
-                  <li>Click any pitcher row to open their 2025 pitching line and Random Forest vs. XGBoost breakdown.</li>
-                </ul>
-              </div>
-
-              <div className="guide-step">
-                <div className="step-num">2</div>
-                <h3>Run What-If Predictions</h3>
-                <ul className="guide-list">
-                  <li>Click <strong>Run What-If in Calculator</strong> from any player&apos;s drawer, or pick a <code>Load …</code> shortcut at the top of <strong>Salary Calculator</strong>.</li>
-                  <li>Adjust any inputs — profile, previous salary, workload, or ERA/WHIP/K9/BB9/HR9 (leave optional fields blank for rookies or missed seasons).</li>
-                  <li>Click <strong>Predict 2026 Salary</strong> to see the live <strong>50/50 Ensemble</strong>, <strong>Random Forest</strong>, and <strong>XGBoost</strong> outputs.</li>
-                </ul>
-              </div>
-
-              <div className="guide-step">
-                <div className="step-num">3</div>
-                <h3>Review Model Performance</h3>
-                <ul className="guide-list">
-                  <li>Open <strong>Model &amp; Metrics</strong> for the full Part F 2026 holdout comparison against baselines and OLS.</li>
-                  <li>Check <strong>Top Feature Importances</strong> to see which signals drive salary predictions most (e.g., lagged salary &amp; prior seasons).</li>
-                  <li>Switch across the 4 <strong>Robustness Breakdown</strong> tabs to inspect accuracy by salary bracket, experience, role, and salary history.</li>
-                </ul>
-              </div>
+              {t.guide.steps.map((step, i) => (
+                <div className="guide-step" key={step.title}>
+                  <div className="step-num">{i + 1}</div>
+                  <h3>{step.title}</h3>
+                  <ul className="guide-list">
+                    {step.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             <div className="tip-box">
-              <strong>Reading the Colors &amp; Status Badge:</strong> A green <strong>+Diff</strong> means the model predicts a higher salary than the pitcher actually earns (<em>potentially underpaid / surplus value</em>). A red <strong>−Diff</strong> means actual salary exceeds the prediction. Wait ~15–20 seconds on first load after inactivity until the top badge turns green (<strong>● Real RF + XGBoost Model</strong>).
+              <strong>{t.guide.tipTitle}</strong> {t.guide.tipBody}
             </div>
           </div>
 
           <div className="card">
-            <h2>Key Terms &amp; Notes</h2>
+            <h2>{t.guide.termsTitle}</h2>
             <div className="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Term</th>
-                    <th>What It Means</th>
+                    <th>{t.guide.termCol}</th>
+                    <th>{t.guide.meaningCol}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td><strong>Ex-Ante (t−1 → t)</strong></td>
-                    <td>Predicts season <em>t</em> salary using only prior-season stats and prior contract history (no future data leakage).</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Unknown Role</strong></td>
-                    <td>Pitchers who did not throw in the previous MLB season (e.g., injury, rookies, or returning from overseas/minors).</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Experience Tiers</strong></td>
-                    <td><strong>Rookie:</strong> 0–2 prior seasons · <strong>Arbitration:</strong> 3–5 · <strong>Free Agent:</strong> 6+.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Log Salary (ln USD)</strong></td>
-                    <td>Natural log of nominal salary. The model trains in log space to stabilize variance across league-minimum vs. $30M+ deals, then exponentiates back to USD.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Daily Data Refresh</strong></td>
-                    <td>A GitHub Actions job runs daily at <code>12:00 UTC</code> to fetch fresh pitching stats from the MLB Stats API into <code>backend/data/latest_stats.json</code>.</td>
-                  </tr>
+                  {t.guide.terms.map(([term, desc]) => (
+                    <tr key={term}>
+                      <td>
+                        <strong>{term}</strong>
+                      </td>
+                      <td>{desc}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
             <div className="btn-row" style={{ marginTop: "1rem" }}>
               <button className="btn" onClick={() => setTab("explorer")}>
-                Explore 2026 Pitchers
+                {t.guide.ctaExplore}
               </button>
               <button className="btn-ghost" onClick={() => setTab("calculator")}>
-                Open Salary Calculator
+                {t.guide.ctaCalc}
               </button>
             </div>
           </div>
@@ -876,18 +882,18 @@ export default function App() {
 
       {tab === "feedback" && (
         <div className="card">
-          <h2>Send Feedback &amp; Suggestions</h2>
+          <h2>{t.feedback.title}</h2>
           <p className="subtitle" style={{ marginBottom: "1.1rem" }}>
-            Found a bug, a missing player name, or have an idea to make PitcherVal better? Leave a note below!
+            {t.feedback.subtitle}
           </p>
 
           {fbDone ? (
             <div className="success-box">
               <strong style={{ color: "var(--green)", fontSize: "1rem" }}>
-                Thanks for your feedback!
+                {t.feedback.thanksTitle}
               </strong>
               <p className="subtitle" style={{ marginTop: "0.35rem", marginBottom: "0.9rem" }}>
-                Your message was received and logged. We appreciate you taking the time to help improve PitcherVal.
+                {t.feedback.thanksBody}
               </p>
               <button
                 className="btn-ghost"
@@ -897,7 +903,7 @@ export default function App() {
                   setFbError("");
                 }}
               >
-                Send Another Message
+                {t.feedback.sendAnother}
               </button>
             </div>
           ) : (
@@ -907,7 +913,7 @@ export default function App() {
                 e.preventDefault();
                 setFbError("");
                 if (fbMessage.trim().length < 3) {
-                  setFbError("Please write at least a few characters.");
+                  setFbError(t.feedback.errShort);
                   return;
                 }
                 setFbSending(true);
@@ -964,42 +970,42 @@ export default function App() {
                   }
                   setFbDone(true);
                 } catch {
-                  setFbError("Submission failed. Please try again in a moment or open a GitHub Issue below.");
+                  setFbError(t.feedback.errSend);
                 } finally {
                   setFbSending(false);
                 }
               }}
             >
               <div className="subtabs" style={{ marginBottom: "0.1rem" }}>
-                {["Feature Idea", "Data / Name Fix", "Bug Report", "General Feedback"].map((cat) => (
+                {t.feedback.categories.map((cat) => (
                   <button
                     type="button"
-                    key={cat}
-                    className={`subtab ${fbCategory === cat ? "active" : ""}`}
-                    onClick={() => setFbCategory(cat)}
+                    key={cat.value}
+                    className={`subtab ${fbCategory === cat.value ? "active" : ""}`}
+                    onClick={() => setFbCategory(cat.value)}
                   >
-                    {cat}
+                    {cat.label}
                   </button>
                 ))}
               </div>
 
               <div className="feedback-row">
                 <label>
-                  Name (optional)
+                  {t.feedback.nameLabel}
                   <input
                     type="text"
                     maxLength={80}
-                    placeholder="Your name"
+                    placeholder={t.feedback.namePlaceholder}
                     value={fbName}
                     onChange={(e) => setFbName(e.target.value)}
                   />
                 </label>
                 <label>
-                  Email / Handle (optional)
+                  {t.feedback.contactLabel}
                   <input
                     type="text"
                     maxLength={120}
-                    placeholder="If you'd like a reply"
+                    placeholder={t.feedback.contactPlaceholder}
                     value={fbContact}
                     onChange={(e) => setFbContact(e.target.value)}
                   />
@@ -1018,11 +1024,11 @@ export default function App() {
               </label>
 
               <label>
-                Message * ({fbMessage.length}/1000)
+                {fmtTemplate(t.feedback.messageLabel, { n: fbMessage.length })}
                 <textarea
                   required
                   maxLength={1000}
-                  placeholder="Share your suggestion, player data issue, or question..."
+                  placeholder={t.feedback.messagePlaceholder}
                   value={fbMessage}
                   onChange={(e) => setFbMessage(e.target.value)}
                 />
@@ -1032,7 +1038,7 @@ export default function App() {
 
               <div className="btn-row">
                 <button className="btn" type="submit" disabled={fbSending}>
-                  {fbSending ? "Sending..." : "Send Feedback"}
+                  {fbSending ? t.feedback.sending : t.feedback.sendBtn}
                 </button>
                 <a
                   className="github-link"
@@ -1040,7 +1046,7 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Prefer GitHub? Open an Issue →
+                  {t.feedback.githubIssue}
                 </a>
               </div>
             </form>
@@ -1049,9 +1055,9 @@ export default function App() {
       )}
 
       <footer>
-        PitcherVal · Built from <code>Predicting_Salary.ipynb</code> · Automated daily stats via GitHub Actions + MLB Stats API ·{" "}
+        {t.footer} ·{" "}
         <button className="link-btn" onClick={() => setTab("feedback")}>
-          Send Feedback
+          {t.footerFeedback}
         </button>
       </footer>
     </div>
