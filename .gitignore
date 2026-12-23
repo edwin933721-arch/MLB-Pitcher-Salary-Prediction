@@ -1,7 +1,18 @@
-node_modules/
-frontend/dist/
+# Raw datasets
+*.csv
+*.xlsx
+
+# Jupyter / Python cache
+.ipynb_checkpoints/
 __pycache__/
 *.pyc
+
+# macOS system file
+.DS_Store
+
+# Web app / Node / model artifacts
+node_modules/
+frontend/dist/
 .venv/
 .env
 backend/models/*.joblib
