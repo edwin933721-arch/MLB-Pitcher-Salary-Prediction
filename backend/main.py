@@ -77,7 +77,7 @@ ALLOWED_ORIGINS = [
     "http://localhost:5173",
 ]
 
-app = FastAPI(title="PitcherVal — MLB Pitcher Salary Predictor API", version="2.1.0")
+app = FastAPI(title="How much is he worth? — MLB Player Salary Prediction API", version="3.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,

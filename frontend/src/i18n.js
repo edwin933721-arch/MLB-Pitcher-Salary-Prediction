@@ -11,7 +11,7 @@ export const TRANSLATIONS = {
     modelConnecting: "Connecting model...",
     uniquePitchersBadge: "{n} unique players (2001–2027)",
     subtitle:
-      "Ex-ante MLB Pitcher Salary Forecasting (t-1 → t) · 32 Predictors (+bWAR) · Trained on 9,736 pitcher-seasons (2001–2025)",
+      "MLB Player Salary Forecasting • 2001–2027 · Pitchers (+bWAR, 32 feats) & Position Players (+Fielding, 59 feats)",
     tabs: {
       explorer: "Player Explorer",
       calculator: "Salary Calculator",
@@ -375,7 +375,7 @@ export const TRANSLATIONS = {
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "模型連線中...",
     uniquePitchersBadge: "{n} 位不重複球員 (2001–2027)",
-    subtitle: "事前預測 MLB 投手年薪（t-1 → t）· 32 項特徵 (+bWAR) · 訓練自 9,736 筆投手球季（2001–2025）",
+    subtitle: "MLB 球員薪資預測 • 2001–2027 · 投手 (+bWAR, 32 特徵) 與野手 (+守備, 59 特徵)",
     tabs: {
       explorer: "球員探索",
       calculator: "薪資計算機",
@@ -739,7 +739,7 @@ export const TRANSLATIONS = {
     modelLive: "● RF + XGBoost (+WAR v2)",
     modelConnecting: "モデル接続中...",
     uniquePitchersBadge: "重複なし {n} 選手 (2001–2027)",
-    subtitle: "事前予測モデルによる MLB 投手年俸予測（t-1 → t）· 32 特徴量 (+bWAR) · 9,736 シーズンで学習（2001–2025）",
+    subtitle: "MLB 選手年俸予測 • 2001–2027 · 投手 (+bWAR, 32 特徴量) & 野手 (+守備, 59 特徴量)",
     tabs: {
       explorer: "選手エクスプローラー",
       calculator: "年俸シミュレーター",

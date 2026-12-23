@@ -1,6 +1,8 @@
-# MLB Pitcher Salary Forecasting (2001–2026)
+# MLB Player Salary Prediction — *How much is he worth?* (2001–2027)
 
-A supervised regression pipeline for forecasting Major League Baseball (MLB) pitcher salaries using strictly *ex-ante* ($t-1$) pitching performance, lagged compensation, service time, and career efficiency metrics.
+An end-to-end machine learning web application and supervised regression pipeline for forecasting **Major League Baseball (MLB) pitcher and position player salaries** using strictly *ex-ante* ($t-1 \rightarrow t$) performance, multi-year WAR/offensive track records, fielding metrics, lagged compensation, and service time.
+
+> Originally built from our ML final project (`Predicting_Salary.ipynb`, MLB Pitcher Salary Forecasting 2001–2026), now expanded into a full **Pitchers (+bWAR v2) + Position Players (+Fielding v2)** valuation platform covering **4,914 unique MLB players**.
 
 ---
 
@@ -101,23 +103,23 @@ To prevent look-ahead bias from league-wide payroll inflation, the final modelin
 
 ---
 
-## 9. Web App (`PitcherVal`)
+## 9. Live Web App — *How much is he worth?*
 
-Interactive web app built from `Predicting_Salary.ipynb` using a **50/50 Random Forest + XGBoost** ensemble:
+Interactive full-stack web app (**React + Vite** on Vercel, **FastAPI** on Render, **daily GitHub Actions** data refresh from the official MLB Stats API):
 
-- `backend/` — FastAPI service exposing `/health`, `/players`, `/players/{id}`, `/predict`, and `/metrics`.
-- `frontend/` — React + Vite dashboard with Player Explorer, Salary Calculator, and Model & Metrics views.
+- **Live Site:** [mlb-pitcher-salary-prediction.vercel.app](https://mlb-pitcher-salary-prediction.vercel.app/)
+- **Languages:** English (`EN`), Traditional Chinese (`繁中`), Japanese (`日本語`) with auto-detection
+- **Theme:** Light & Dark mode toggle (system preference + `localStorage` persistence)
+- **Two Trained Ensemble Models (2026 Holdout, strictly out-of-time):**
+  - **Pitchers (`v2 +bWAR`, 32 features, `n = 458` holdout):** `Log R² = 0.8478`, `Dollar R² = 0.8106`, `RMSE = $3.07M` (`2,677` unique pitchers across `2026 Holdout`, `2027 Projections`, and `2001–2025 Archive`)
+  - **Position Players (`v2 +Fielding`, 59 features, `n = 419` holdout):** `Log R² = 0.8879`, `Dollar R² = 0.8509`, `RMSE = $3.39M` (`2,237` unique players, with Statcast `OAA` / `FRV` & `est. WAR` scouting metrics)
+- **Market Value Estimates (2019–2026, `6+ yrs`):** `+$3.87M / 3-yr bWAR` (pitchers), `+$3.53M / 3-yr est. WAR` (position players), `+$96K / FRV (≈DRS)`, `+$80K / OAA`, `+$253K / HR`, `+$4.01M SS premium`
+
+### Structure
+- `backend/` — FastAPI service (`main.py`, `model_service.py`), trained RF + XGBoost pipelines (`backend/models/`), and player/metrics catalogs (`backend/data/`).
+- `frontend/` — Modern dark/light analytics dashboard with two-column interactive Predictor (range sliders + RMSE range meter), Player Explorer, Model & Metrics, How to Use guide, and Web3Forms Feedback tab.
 - `pipeline/` — Automated MLB Stats API fetcher (`fetch_mlb_stats.py`).
-- `.github/workflows/update-data.yml` — Daily GitHub Actions cron job that refreshes pitching stats and commits `backend/data/latest_stats.json`.
-
-### Plugging in your trained model
-Export `final_rf` and `final_xgb` from `Predicting_Salary.ipynb` and place them in `backend/models/`:
-```python
-import joblib
-joblib.dump(final_rf, "final_rf.joblib")
-joblib.dump(final_xgb, "final_xgb.joblib")
-```
-Until then, the API uses a fallback heuristic estimator so you can test the UI immediately.
+- `.github/workflows/update-data.yml` — Daily GitHub Actions cron job (`12:00 UTC`) refreshing pitching stats into `backend/data/latest_stats.json`.
 
 ### Local run
 ```bash
