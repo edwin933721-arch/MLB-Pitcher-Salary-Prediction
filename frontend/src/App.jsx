@@ -134,6 +134,7 @@ export default function App() {
   const [loadingPred, setLoadingPred] = useState(false);
 
   const [robDim, setRobDim] = useState("Salary Bracket");
+  const [showGuideBanner, setShowGuideBanner] = useState(true);
 
   useEffect(() => {
     fetch(`${API_BASE}/health`)
@@ -263,11 +264,29 @@ export default function App() {
           <button className={`tab ${tab === "metrics" ? "active" : ""}`} onClick={() => setTab("metrics")}>
             Model & Metrics
           </button>
+          <button className={`tab ${tab === "guide" ? "active" : ""}`} onClick={() => setTab("guide")}>
+            How to Use
+          </button>
         </div>
       </header>
 
       {tab === "explorer" && (
         <>
+          {showGuideBanner && (
+            <div className="guide-banner">
+              <span>
+                <strong>Quick Start:</strong> Search or filter 458 MLB pitchers, click any row to compare Actual vs. Predicted salary, or hit <strong>Run What-If in Calculator</strong> to test custom stats.
+              </span>
+              <div className="btn-row">
+                <button className="btn-ghost" onClick={() => setTab("guide")}>
+                  Full Guide
+                </button>
+                <button className="btn-ghost" onClick={() => setShowGuideBanner(false)}>
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
           <div className="kpi-grid">
             <div className="kpi highlight">
               <div className="kpi-label">Holdout Log R²</div>
@@ -654,6 +673,98 @@ export default function App() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </>
+      )}
+
+      {tab === "guide" && (
+        <>
+          <div className="card">
+            <h2>How to Use PitcherVal</h2>
+            <p className="subtitle" style={{ marginBottom: "1.1rem" }}>
+              PitcherVal forecasts a pitcher&apos;s upcoming annual MLB salary (season <em>t</em>) using only information available <strong>before</strong> that season starts (prior-season <em>t−1</em> stats, age, experience, and salary history).
+            </p>
+
+            <div className="guide-grid">
+              <div className="guide-step">
+                <div className="step-num">1</div>
+                <h3>Explore 2026 Pitchers</h3>
+                <ul className="guide-list">
+                  <li>Use the search box to find any pitcher by <strong>name or team</strong> (e.g., <code>Wheeler</code>, <code>LAD</code>, <code>Ohtani</code>).</li>
+                  <li>Filter by <strong>Role</strong> (<code>Starter</code>, <code>Reliever</code>, <code>Unknown</code>) and <strong>Experience</strong> (<code>Rookie</code>, <code>Arbitration</code>, <code>Free Agent</code>).</li>
+                  <li>Sort by <strong>Most Underpaid</strong> (Predicted &gt; Actual) or <strong>Most Overpaid</strong> (Actual &gt; Predicted) to spot surplus value.</li>
+                  <li>Click any pitcher row to open their 2025 pitching line and Random Forest vs. XGBoost breakdown.</li>
+                </ul>
+              </div>
+
+              <div className="guide-step">
+                <div className="step-num">2</div>
+                <h3>Run What-If Predictions</h3>
+                <ul className="guide-list">
+                  <li>Click <strong>Run What-If in Calculator</strong> from any player&apos;s drawer, or pick a <code>Load …</code> shortcut at the top of <strong>Salary Calculator</strong>.</li>
+                  <li>Adjust any inputs — profile, previous salary, workload, or ERA/WHIP/K9/BB9/HR9 (leave optional fields blank for rookies or missed seasons).</li>
+                  <li>Click <strong>Predict 2026 Salary</strong> to see the live <strong>50/50 Ensemble</strong>, <strong>Random Forest</strong>, and <strong>XGBoost</strong> outputs.</li>
+                </ul>
+              </div>
+
+              <div className="guide-step">
+                <div className="step-num">3</div>
+                <h3>Review Model Performance</h3>
+                <ul className="guide-list">
+                  <li>Open <strong>Model &amp; Metrics</strong> for the full Part F 2026 holdout comparison against baselines and OLS.</li>
+                  <li>Check <strong>Top Feature Importances</strong> to see which signals drive salary predictions most (e.g., lagged salary &amp; prior seasons).</li>
+                  <li>Switch across the 4 <strong>Robustness Breakdown</strong> tabs to inspect accuracy by salary bracket, experience, role, and salary history.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="tip-box">
+              <strong>Reading the Colors &amp; Status Badge:</strong> A green <strong>+Diff</strong> means the model predicts a higher salary than the pitcher actually earns (<em>potentially underpaid / surplus value</em>). A red <strong>−Diff</strong> means actual salary exceeds the prediction. Wait ~15–20 seconds on first load after inactivity until the top badge turns green (<strong>● Real RF + XGBoost Model</strong>).
+            </div>
+          </div>
+
+          <div className="card">
+            <h2>Key Terms &amp; Notes</h2>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Term</th>
+                    <th>What It Means</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ex-Ante (t−1 → t)</strong></td>
+                    <td>Predicts season <em>t</em> salary using only prior-season stats and prior contract history (no future data leakage).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Unknown Role</strong></td>
+                    <td>Pitchers who did not throw in the previous MLB season (e.g., injury, rookies, or returning from overseas/minors).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Experience Tiers</strong></td>
+                    <td><strong>Rookie:</strong> 0–2 prior seasons · <strong>Arbitration:</strong> 3–5 · <strong>Free Agent:</strong> 6+.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Log Salary (ln USD)</strong></td>
+                    <td>Natural log of nominal salary. The model trains in log space to stabilize variance across league-minimum vs. $30M+ deals, then exponentiates back to USD.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Daily Data Refresh</strong></td>
+                    <td>A GitHub Actions job runs daily at <code>12:00 UTC</code> to fetch fresh pitching stats from the MLB Stats API into <code>backend/data/latest_stats.json</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="btn-row" style={{ marginTop: "1rem" }}>
+              <button className="btn" onClick={() => setTab("explorer")}>
+                Explore 2026 Pitchers
+              </button>
+              <button className="btn-ghost" onClick={() => setTab("calculator")}>
+                Open Salary Calculator
+              </button>
             </div>
           </div>
         </>

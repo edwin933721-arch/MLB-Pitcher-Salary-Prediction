@@ -432,3 +432,74 @@ footer {
   font-size: 0.8rem;
   color: var(--muted);
 }
+
+.guide-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, rgba(52, 211, 153, 0.06) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  padding: 0.8rem 1.05rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+}
+
+.guide-banner strong {
+  color: var(--text);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.guide-step {
+  background: #090f1e;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 0.6rem;
+}
+
+.guide-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.guide-list li {
+  margin-bottom: 0.38rem;
+}
+
+.guide-list strong {
+  color: var(--text);
+}
+
+.tip-box {
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.87rem;
+  color: var(--text);
+}
