@@ -1713,16 +1713,19 @@ export default function App() {
               </a>
               <a
                 className="ext-link"
-                href={`https://www.fangraphs.com/search?search=${encodeURIComponent(selected.name)}`}
+                href={`https://www.google.com/search?q=${encodeURIComponent(`site:fangraphs.com/players ${selected.name}`)}`}
                 target="_blank"
                 rel="noreferrer"
               >
                 {t.fangraphsLabel}
               </a>
-              {playerMode === "position" && /^\d+$/.test(String(selected.player_id)) && (
+              {(selected.savant_url || (playerMode === "position" && /^\d+$/.test(String(selected.player_id)))) && (
                 <a
                   className="ext-link"
-                  href={`https://baseballsavant.mlb.com/savant-player/${selected.player_id}`}
+                  href={
+                    selected.savant_url ||
+                    `https://baseballsavant.mlb.com/savant-player/${selected.player_id}`
+                  }
                   target="_blank"
                   rel="noreferrer"
                 >
