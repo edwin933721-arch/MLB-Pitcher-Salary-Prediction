@@ -65,7 +65,9 @@
       "war_3yr_avg": 5.2533,
       "war_trend": -0.1633,
       "career_WAR": 39.94
-    }
+    },
+    "bbref_id": "wheelza01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/wheelza01.shtml"
   },
   {
     "id": "holdout_2026:degroja01:2026",
@@ -133,7 +135,9 @@
       "war_3yr_avg": 1.3567,
       "war_trend": 1.6133,
       "career_WAR": 45.26
-    }
+    },
+    "bbref_id": "degroja01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/degroja01.shtml"
   },
   {
     "id": "holdout_2026:colege01:2026",
@@ -201,7 +205,9 @@
       "war_3yr_avg": 3.94,
       "war_trend": -2.09,
       "career_WAR": 42.59
-    }
+    },
+    "bbref_id": "colege01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/colege01.shtml"
   },
   {
     "id": "holdout_2026:glasnty01:2026",
@@ -269,7 +275,9 @@
       "war_3yr_avg": 2.0467,
       "war_trend": -0.1367,
       "career_WAR": 11.02
-    }
+    },
+    "bbref_id": "glasnty01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/glasnty01.shtml"
   },
   {
     "id": "holdout_2026:skubata01:2026",
@@ -337,7 +345,9 @@
       "war_3yr_avg": 5.0033,
       "war_trend": 1.3867,
       "career_WAR": 18.11
-    }
+    },
+    "bbref_id": "skubata01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/skubata01.shtml"
   },
   {
     "id": "holdout_2026:grayso01:2026",
@@ -405,7 +415,9 @@
       "war_3yr_avg": 2.8367,
       "war_trend": -1.5167,
       "career_WAR": 33.45
-    }
+    },
+    "bbref_id": "grayso01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/grayso01.shtml"
   },
   {
     "id": "holdout_2026:burneco01:2026",
@@ -473,7 +485,9 @@
       "war_3yr_avg": 3.0733,
       "war_trend": -1.2433,
       "career_WAR": 19.34
-    }
+    },
+    "bbref_id": "burneco01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/burneco01.shtml"
   },
   {
     "id": "holdout_2026:eovalna01:2026",
@@ -541,7 +555,9 @@
       "war_3yr_avg": 2.9867,
       "war_trend": 1.3233,
       "career_WAR": 25.18
-    }
+    },
+    "bbref_id": "eovalna01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/eovalna01.shtml"
   },
   {
     "id": "holdout_2026:ohtansh01:2026",
@@ -609,7 +625,9 @@
       "war_3yr_avg": 3.7267,
       "war_trend": -2.5967,
       "career_WAR": 16.15
-    }
+    },
+    "bbref_id": "ohtansh01",
+    "bbref_url": "https://www.baseball-reference.com/players/o/ohtansh01.shtml"
   },
   {
     "id": "holdout_2026:snellbl01:2026",
@@ -677,7 +695,9 @@
       "war_3yr_avg": 3.3767,
       "war_trend": -1.9667,
       "career_WAR": 25.29
-    }
+    },
+    "bbref_id": "snellbl01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/snellbl01.shtml"
   },
   {
     "id": "holdout_2026:rodonca01:2026",
@@ -745,7 +765,9 @@
       "war_3yr_avg": 1.9333,
       "war_trend": 2.8067,
       "career_WAR": 22.25
-    }
+    },
+    "bbref_id": "rodonca01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rodonca01.shtml"
   },
   {
     "id": "holdout_2026:rayro02:2026",
@@ -813,7 +835,9 @@
       "war_3yr_avg": 0.92,
       "war_trend": 2.08,
       "career_WAR": 20.85
-    }
+    },
+    "bbref_id": "rayro02",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rayro02.shtml"
   },
   {
     "id": "holdout_2026:severlu01:2026",
@@ -881,7 +905,9 @@
       "war_3yr_avg": 0.5633,
       "war_trend": 0.9767,
       "career_WAR": 15.06
-    }
+    },
+    "bbref_id": "severlu01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/severlu01.shtml"
   },
   {
     "id": "holdout_2026:crochga01:2026",
@@ -949,7 +975,9 @@
       "war_3yr_avg": 3.4233,
       "war_trend": 2.5867,
       "career_WAR": 11.82
-    }
+    },
+    "bbref_id": "crochga01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/crochga01.shtml"
   },
   {
     "id": "holdout_2026:nolaaa01:2026",
@@ -1017,7 +1045,9 @@
       "war_3yr_avg": 1.9633,
       "war_trend": -2.3033,
       "career_WAR": 35.47
-    }
+    },
+    "bbref_id": "nolaaa01",
+    "bbref_url": "https://www.baseball-reference.com/players/n/nolaaa01.shtml"
   },
   {
     "id": "holdout_2026:gausmke01:2026",
@@ -1085,7 +1115,9 @@
       "war_3yr_avg": 2.8567,
       "war_trend": 1.1033,
       "career_WAR": 28.3
-    }
+    },
+    "bbref_id": "gausmke01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gausmke01.shtml"
   },
   {
     "id": "holdout_2026:webblo01:2026",
@@ -1153,7 +1185,9 @@
       "war_3yr_avg": 4.54,
       "war_trend": -0.32,
       "career_WAR": 21.7
-    }
+    },
+    "bbref_id": "webblo01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/webblo01.shtml"
   },
   {
     "id": "holdout_2026:valdefr01:2026",
@@ -1221,7 +1255,9 @@
       "war_3yr_avg": 3.7667,
       "war_trend": -0.3067,
       "career_WAR": 18.77
-    }
+    },
+    "bbref_id": "valdefr01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/valdefr01.shtml"
   },
   {
     "id": "holdout_2026:extra_imanash01:2026",
@@ -1289,7 +1325,9 @@
       "war_3yr_avg": 2.245,
       "war_trend": -0.765,
       "career_WAR": 4.49
-    }
+    },
+    "bbref_id": "imanash01",
+    "bbref_url": "https://www.baseball-reference.com/players/i/imanash01.shtml"
   },
   {
     "id": "holdout_2026:woodrbr01:2026",
@@ -1357,7 +1395,9 @@
       "war_3yr_avg": 2.2033,
       "war_trend": -0.9633,
       "career_WAR": 17.93
-    }
+    },
+    "bbref_id": "woodrbr01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/woodrbr01.shtml"
   },
   {
     "id": "holdout_2026:lugose01:2026",
@@ -1425,7 +1465,9 @@
       "war_3yr_avg": 2.8933,
       "war_trend": -1.3133,
       "career_WAR": 17.09
-    }
+    },
+    "bbref_id": "lugose01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lugose01.shtml"
   },
   {
     "id": "holdout_2026:javiecr01:2026",
@@ -1493,7 +1535,9 @@
       "war_3yr_avg": 0.5967,
       "war_trend": -0.4567,
       "career_WAR": 8.0
-    }
+    },
+    "bbref_id": "javiecr01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/javiecr01.shtml"
   },
   {
     "id": "holdout_2026:kikucyu01:2026",
@@ -1561,7 +1605,9 @@
       "war_3yr_avg": 2.0833,
       "war_trend": 0.7567,
       "career_WAR": 7.09
-    }
+    },
+    "bbref_id": "kikucyu01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kikucyu01.shtml"
   },
   {
     "id": "holdout_2026:rodried05:2026",
@@ -1629,7 +1675,9 @@
       "war_3yr_avg": 1.2067,
       "war_trend": -0.9567,
       "career_WAR": 18.24
-    }
+    },
+    "bbref_id": "rodried05",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rodried05.shtml"
   },
   {
     "id": "holdout_2026:ceasedy01:2026",
@@ -1697,7 +1745,9 @@
       "war_3yr_avg": 2.4133,
       "war_trend": -1.3933,
       "career_WAR": 16.51
-    }
+    },
+    "bbref_id": "ceasedy01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/ceasedy01.shtml"
   },
   {
     "id": "holdout_2026:pivetni01:2026",
@@ -1765,7 +1815,9 @@
       "war_3yr_avg": 2.9167,
       "war_trend": 2.0833,
       "career_WAR": 14.92
-    }
+    },
+    "bbref_id": "pivetni01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/pivetni01.shtml"
   },
   {
     "id": "holdout_2026:flaheja01:2026",
@@ -1833,7 +1885,9 @@
       "war_3yr_avg": 1.6333,
       "war_trend": -0.8333,
       "career_WAR": 13.91
-    }
+    },
+    "bbref_id": "flaheja01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/flaheja01.shtml"
   },
   {
     "id": "holdout_2026:stridsp01:2026",
@@ -1901,7 +1955,9 @@
       "war_3yr_avg": 1.2733,
       "war_trend": -0.3433,
       "career_WAR": 7.65
-    }
+    },
+    "bbref_id": "stridsp01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/stridsp01.shtml"
   },
   {
     "id": "holdout_2026:manaese01:2026",
@@ -1969,7 +2025,9 @@
       "war_3yr_avg": 0.9467,
       "war_trend": -1.2167,
       "career_WAR": 14.54
-    }
+    },
+    "bbref_id": "manaese01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/manaese01.shtml"
   },
   {
     "id": "holdout_2026:haderjo01:2026",
@@ -2037,7 +2095,9 @@
       "war_3yr_avg": 1.8267,
       "war_trend": 0.3933,
       "career_WAR": 14.91
-    }
+    },
+    "bbref_id": "haderjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/haderjo01.shtml"
   },
   {
     "id": "holdout_2026:bassich01:2026",
@@ -2105,7 +2165,9 @@
       "war_3yr_avg": 1.6067,
       "war_trend": 0.5433,
       "career_WAR": 18.42
-    }
+    },
+    "bbref_id": "bassich01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bassich01.shtml"
   },
   {
     "id": "holdout_2026:extra_imaita01:2026",
@@ -2173,7 +2235,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "imaita01",
+    "bbref_url": "https://www.baseball-reference.com/players/i/imaita01.shtml"
   },
   {
     "id": "holdout_2026:kellyme01:2026",
@@ -2241,7 +2305,9 @@
       "war_3yr_avg": 2.57,
       "war_trend": 0.13,
       "career_WAR": 16.37
-    }
+    },
+    "bbref_id": "kellyme01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kellyme01.shtml"
   },
   {
     "id": "holdout_2026:salech01:2026",
@@ -2309,7 +2375,9 @@
       "war_3yr_avg": 3.9033,
       "war_trend": -0.0333,
       "career_WAR": 57.26
-    }
+    },
+    "bbref_id": "salech01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/salech01.shtml"
   },
   {
     "id": "holdout_2026:taillja01:2026",
@@ -2377,7 +2445,9 @@
       "war_3yr_avg": 1.0633,
       "war_trend": 0.2967,
       "career_WAR": 15.49
-    }
+    },
+    "bbref_id": "taillja01",
+    "bbref_url": "https://www.baseball-reference.com/players/t/taillja01.shtml"
   },
   {
     "id": "holdout_2026:wachami01:2026",
@@ -2445,7 +2515,9 @@
       "war_3yr_avg": 2.8733,
       "war_trend": -0.1133,
       "career_WAR": 19.97
-    }
+    },
+    "bbref_id": "wachami01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/wachami01.shtml"
   },
   {
     "id": "holdout_2026:walketa01:2026",
@@ -2513,7 +2585,9 @@
       "war_3yr_avg": 0.8633,
       "war_trend": 0.6367,
       "career_WAR": 12.61
-    }
+    },
+    "bbref_id": "walketa01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/walketa01.shtml"
   },
   {
     "id": "holdout_2026:mcculla02:2026",
@@ -2581,7 +2655,9 @@
       "war_3yr_avg": 1.19,
       "war_trend": -2.37,
       "career_WAR": 9.85
-    }
+    },
+    "bbref_id": "mcculla02",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mcculla02.shtml"
   },
   {
     "id": "holdout_2026:alcansa01:2026",
@@ -2649,7 +2725,9 @@
       "war_3yr_avg": 3.95,
       "war_trend": -3.97,
       "career_WAR": 20.63
-    }
+    },
+    "bbref_id": "alcansa01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/alcansa01.shtml"
   },
   {
     "id": "holdout_2026:boydma01:2026",
@@ -2717,7 +2795,9 @@
       "war_3yr_avg": 1.0167,
       "war_trend": 1.5633,
       "career_WAR": 12.25
-    }
+    },
+    "bbref_id": "boydma01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/boydma01.shtml"
   },
   {
     "id": "holdout_2026:kingmi01:2026",
@@ -2785,7 +2865,9 @@
       "war_3yr_avg": 2.8433,
       "war_trend": -1.6533,
       "career_WAR": 10.85
-    }
+    },
+    "bbref_id": "kingmi01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kingmi01.shtml"
   },
   {
     "id": "holdout_2026:kellemi03:2026",
@@ -2853,7 +2935,9 @@
       "war_3yr_avg": 2.17,
       "war_trend": -0.6,
       "career_WAR": 7.69
-    }
+    },
+    "bbref_id": "kellemi03",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kellemi03.shtml"
   },
   {
     "id": "holdout_2026:galleza01:2026",
@@ -2921,7 +3005,9 @@
       "war_3yr_avg": 2.65,
       "war_trend": -1.75,
       "career_WAR": 20.54
-    }
+    },
+    "bbref_id": "galleza01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/galleza01.shtml"
   },
   {
     "id": "holdout_2026:extra_yamamyo01:2026",
@@ -2989,7 +3075,9 @@
       "war_3yr_avg": 3.385,
       "war_trend": 1.485,
       "career_WAR": 6.77
-    }
+    },
+    "bbref_id": "yamamyo01",
+    "bbref_url": "https://www.baseball-reference.com/players/y/yamamyo01.shtml"
   },
   {
     "id": "holdout_2026:biebesh01:2026",
@@ -3057,7 +3145,9 @@
       "war_3yr_avg": 1.11,
       "war_trend": -0.33,
       "career_WAR": 18.56
-    }
+    },
+    "bbref_id": "biebesh01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/biebesh01.shtml"
   },
   {
     "id": "holdout_2026:freelky01:2026",
@@ -3125,7 +3215,9 @@
       "war_3yr_avg": 0.9633,
       "war_trend": 0.3867,
       "career_WAR": 19.26
-    }
+    },
+    "bbref_id": "freelky01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/freelky01.shtml"
   },
   {
     "id": "holdout_2026:iglesra01:2026",
@@ -3193,7 +3285,9 @@
       "war_3yr_avg": 1.7233,
       "war_trend": -0.4733,
       "career_WAR": 18.74
-    }
+    },
+    "bbref_id": "iglesra01",
+    "bbref_url": "https://www.baseball-reference.com/players/i/iglesra01.shtml"
   },
   {
     "id": "holdout_2026:friedma01:2026",
@@ -3261,7 +3355,9 @@
       "war_3yr_avg": 3.5267,
       "war_trend": 1.0633,
       "career_WAR": 27.52
-    }
+    },
+    "bbref_id": "friedma01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/friedma01.shtml"
   },
   {
     "id": "holdout_2026:willide03:2026",
@@ -3329,7 +3425,9 @@
       "war_3yr_avg": 1.2233,
       "war_trend": -1.4733,
       "career_WAR": 8.63
-    }
+    },
+    "bbref_id": "willide03",
+    "bbref_url": "https://www.baseball-reference.com/players/w/willide03.shtml"
   },
   {
     "id": "holdout_2026:diazed04:2026",
@@ -3397,7 +3495,9 @@
       "war_3yr_avg": 2.2533,
       "war_trend": 0.8467,
       "career_WAR": 13.95
-    }
+    },
+    "bbref_id": "diazed04",
+    "bbref_url": "https://www.baseball-reference.com/players/d/diazed04.shtml"
   },
   {
     "id": "holdout_2026:extra_sengako01:2026",
@@ -3465,7 +3565,9 @@
       "war_3yr_avg": 2.2967,
       "war_trend": 0.0333,
       "career_WAR": 6.89
-    }
+    },
+    "bbref_id": "sengako01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sengako01.shtml"
   },
   {
     "id": "holdout_2026:helslry01:2026",
@@ -3533,7 +3635,9 @@
       "war_3yr_avg": 1.45,
       "war_trend": -1.33,
       "career_WAR": 7.16
-    }
+    },
+    "bbref_id": "helslry01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/helslry01.shtml"
   },
   {
     "id": "holdout_2026:lopezre01:2026",
@@ -3601,7 +3705,9 @@
       "war_3yr_avg": 2.37,
       "war_trend": -2.39,
       "career_WAR": 12.21
-    }
+    },
+    "bbref_id": "lopezre01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lopezre01.shtml"
   },
   {
     "id": "holdout_2026:treinbl01:2026",
@@ -3669,7 +3775,9 @@
       "war_3yr_avg": 0.3633,
       "war_trend": -0.9833,
       "career_WAR": 12.01
-    }
+    },
+    "bbref_id": "treinbl01",
+    "bbref_url": "https://www.baseball-reference.com/players/t/treinbl01.shtml"
   },
   {
     "id": "holdout_2026:chapmar01:2026",
@@ -3737,7 +3845,9 @@
       "war_3yr_avg": 1.6967,
       "war_trend": 1.7433,
       "career_WAR": 24.14
-    }
+    },
+    "bbref_id": "chapmar01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/chapmar01.shtml"
   },
   {
     "id": "holdout_2026:fairbpe01:2026",
@@ -3805,7 +3915,9 @@
       "war_3yr_avg": 1.1967,
       "war_trend": 0.0433,
       "career_WAR": 4.9
-    }
+    },
+    "bbref_id": "fairbpe01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/fairbpe01.shtml"
   },
   {
     "id": "holdout_2026:holmecl01:2026",
@@ -3873,7 +3985,9 @@
       "war_3yr_avg": 1.51,
       "war_trend": 0.63,
       "career_WAR": 6.35
-    }
+    },
+    "bbref_id": "holmecl01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/holmecl01.shtml"
   },
   {
     "id": "holdout_2026:suarero01:2026",
@@ -3941,7 +4055,9 @@
       "war_3yr_avg": 1.4067,
       "war_trend": 0.7333,
       "career_WAR": 5.69
-    }
+    },
+    "bbref_id": "suarero01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/suarero01.shtml"
   },
   {
     "id": "holdout_2026:sandopa02:2026",
@@ -4009,7 +4125,9 @@
       "war_3yr_avg": 1.2433,
       "war_trend": -1.2333,
       "career_WAR": 6.18
-    }
+    },
+    "bbref_id": "sandopa02",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sandopa02.shtml"
   },
   {
     "id": "holdout_2026:singebr01:2026",
@@ -4077,7 +4195,9 @@
       "war_3yr_avg": 2.07,
       "war_trend": 0.96,
       "career_WAR": 11.78
-    }
+    },
+    "bbref_id": "singebr01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/singebr01.shtml"
   },
   {
     "id": "holdout_2026:hoffmje02:2026",
@@ -4145,7 +4265,9 @@
       "war_3yr_avg": 1.54,
       "war_trend": -1.04,
       "career_WAR": 4.56
-    }
+    },
+    "bbref_id": "hoffmje02",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hoffmje02.shtml"
   },
   {
     "id": "holdout_2026:hicksjo03:2026",
@@ -4213,7 +4335,9 @@
       "war_3yr_avg": 0.04,
       "war_trend": -1.78,
       "career_WAR": 1.0
-    }
+    },
+    "bbref_id": "hicksjo03",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hicksjo03.shtml"
   },
   {
     "id": "holdout_2026:scottta01:2026",
@@ -4281,7 +4405,9 @@
       "war_3yr_avg": 2.3233,
       "war_trend": -2.9233,
       "career_WAR": 8.02
-    }
+    },
+    "bbref_id": "scottta01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/scottta01.shtml"
   },
   {
     "id": "holdout_2026:maydu01:2026",
@@ -4349,7 +4475,9 @@
       "war_3yr_avg": 0.18,
       "war_trend": -0.86,
       "career_WAR": 2.58
-    }
+    },
+    "bbref_id": "maydu01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/maydu01.shtml"
   },
   {
     "id": "holdout_2026:senzaan01:2026",
@@ -4417,7 +4545,9 @@
       "war_3yr_avg": -0.1633,
       "war_trend": -0.3867,
       "career_WAR": 6.88
-    }
+    },
+    "bbref_id": "senzaan01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/senzaan01.shtml"
   },
   {
     "id": "holdout_2026:luzarje01:2026",
@@ -4485,7 +4615,9 @@
       "war_3yr_avg": 3.0133,
       "war_trend": 0.7367,
       "career_WAR": 10.95
-    }
+    },
+    "bbref_id": "luzarje01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/luzarje01.shtml"
   },
   {
     "id": "holdout_2026:minteaj01:2026",
@@ -4553,7 +4685,9 @@
       "war_3yr_avg": 0.7667,
       "war_trend": -0.3267,
       "career_WAR": 6.09
-    }
+    },
+    "bbref_id": "minteaj01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/minteaj01.shtml"
   },
   {
     "id": "holdout_2026:gilbelo01:2026",
@@ -4621,7 +4755,9 @@
       "war_3yr_avg": 2.5867,
       "war_trend": -0.5567,
       "career_WAR": 11.83
-    }
+    },
+    "bbref_id": "gilbelo01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gilbelo01.shtml"
   },
   {
     "id": "holdout_2026:sprinje01:2026",
@@ -4689,7 +4825,9 @@
       "war_3yr_avg": 1.3867,
       "war_trend": 1.1233,
       "career_WAR": 8.52
-    }
+    },
+    "bbref_id": "sprinje01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sprinje01.shtml"
   },
   {
     "id": "holdout_2026:estevca01:2026",
@@ -4757,7 +4895,9 @@
       "war_3yr_avg": 1.6067,
       "war_trend": 0.4333,
       "career_WAR": 6.89
-    }
+    },
+    "bbref_id": "estevca01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/estevca01.shtml"
   },
   {
     "id": "holdout_2026:paganem01:2026",
@@ -4825,7 +4965,9 @@
       "war_3yr_avg": 1.2233,
       "war_trend": 0.7067,
       "career_WAR": 6.39
-    }
+    },
+    "bbref_id": "paganem01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/paganem01.shtml"
   },
   {
     "id": "holdout_2026:mahlety01:2026",
@@ -4893,7 +5035,9 @@
       "war_3yr_avg": 0.8933,
       "war_trend": 1.2867,
       "career_WAR": 11.66
-    }
+    },
+    "bbref_id": "mahlety01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mahlety01.shtml"
   },
   {
     "id": "holdout_2026:bummeaa01:2026",
@@ -4961,7 +5105,9 @@
       "war_3yr_avg": -0.11,
       "war_trend": 0.21,
       "career_WAR": 3.97
-    }
+    },
+    "bbref_id": "bummeaa01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bummeaa01.shtml"
   },
   {
     "id": "holdout_2026:weavelu01:2026",
@@ -5029,7 +5175,9 @@
       "war_3yr_avg": 0.67,
       "war_trend": 0.09,
       "career_WAR": 3.23
-    }
+    },
+    "bbref_id": "weavelu01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/weavelu01.shtml"
   },
   {
     "id": "holdout_2026:alvarjo03:2026",
@@ -5097,7 +5245,9 @@
       "war_3yr_avg": 0.66,
       "war_trend": -0.25,
       "career_WAR": 4.6
-    }
+    },
+    "bbref_id": "alvarjo03",
+    "bbref_url": "https://www.baseball-reference.com/players/a/alvarjo03.shtml"
   },
   {
     "id": "holdout_2026:bednada01:2026",
@@ -5165,7 +5315,9 @@
       "war_3yr_avg": 1.3133,
       "war_trend": 0.9767,
       "career_WAR": 7.09
-    }
+    },
+    "bbref_id": "bednada01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bednada01.shtml"
   },
   {
     "id": "holdout_2026:kellebr01:2026",
@@ -5233,7 +5385,9 @@
       "war_3yr_avg": 0.5333,
       "war_trend": 0.9567,
       "career_WAR": 10.3
-    }
+    },
+    "bbref_id": "kellebr01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kellebr01.shtml"
   },
   {
     "id": "holdout_2026:kittran01:2026",
@@ -5301,7 +5455,9 @@
       "war_3yr_avg": 0.7633,
       "war_trend": -0.2133,
       "career_WAR": 4.71
-    }
+    },
+    "bbref_id": "kittran01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kittran01.shtml"
   },
   {
     "id": "holdout_2026:martini01:2026",
@@ -5369,7 +5525,9 @@
       "war_3yr_avg": 2.6067,
       "war_trend": -0.4167,
       "career_WAR": 11.06
-    }
+    },
+    "bbref_id": "martini01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/martini01.shtml"
   },
   {
     "id": "holdout_2026:finneky01:2026",
@@ -5437,7 +5595,9 @@
       "war_3yr_avg": 1.0333,
       "war_trend": 0.1067,
       "career_WAR": 4.47
-    }
+    },
+    "bbref_id": "finneky01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/finneky01.shtml"
   },
   {
     "id": "holdout_2026:rogerty01:2026",
@@ -5505,7 +5665,9 @@
       "war_3yr_avg": 1.8467,
       "war_trend": 0.5833,
       "career_WAR": 9.88
-    }
+    },
+    "bbref_id": "rogerty01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rogerty01.shtml"
   },
   {
     "id": "holdout_2026:greenhu01:2026",
@@ -5573,7 +5735,9 @@
       "war_3yr_avg": 3.7233,
       "war_trend": 0.4267,
       "career_WAR": 13.15
-    }
+    },
+    "bbref_id": "greenhu01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/greenhu01.shtml"
   },
   {
     "id": "holdout_2026:peterda01:2026",
@@ -5641,7 +5805,9 @@
       "war_3yr_avg": 1.6467,
       "war_trend": -0.0567,
       "career_WAR": 6.96
-    }
+    },
+    "bbref_id": "peterda01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/peterda01.shtml"
   },
   {
     "id": "holdout_2026:eflinza01:2026",
@@ -5709,7 +5875,9 @@
       "war_3yr_avg": 2.0,
       "war_trend": -2.35,
       "career_WAR": 13.01
-    }
+    },
+    "bbref_id": "eflinza01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/eflinza01.shtml"
   },
   {
     "id": "holdout_2026:peralfr01:2026",
@@ -5777,7 +5945,9 @@
       "war_3yr_avg": 3.3067,
       "war_trend": 2.2233,
       "career_WAR": 14.84
-    }
+    },
+    "bbref_id": "peralfr01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/peralfr01.shtml"
   },
   {
     "id": "holdout_2026:verlaju01:2026",
@@ -5845,7 +6015,9 @@
       "war_3yr_avg": 1.54,
       "war_trend": -0.21,
       "career_WAR": 82.49
-    }
+    },
+    "bbref_id": "verlaju01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/verlaju01.shtml"
   },
   {
     "id": "holdout_2026:lorenmi01:2026",
@@ -5913,7 +6085,9 @@
       "war_3yr_avg": 1.5567,
       "war_trend": -1.1367,
       "career_WAR": 10.36
-    }
+    },
+    "bbref_id": "lorenmi01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lorenmi01.shtml"
   },
   {
     "id": "holdout_2026:sotogr01:2026",
@@ -5981,7 +6155,9 @@
       "war_3yr_avg": 0.0833,
       "war_trend": -0.1433,
       "career_WAR": 2.25
-    }
+    },
+    "bbref_id": "sotogr01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sotogr01.shtml"
   },
   {
     "id": "holdout_2026:suarera01:2026",
@@ -6049,7 +6225,9 @@
       "war_3yr_avg": 3.36,
       "war_trend": 1.46,
       "career_WAR": 18.13
-    }
+    },
+    "bbref_id": "suarera01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/suarera01.shtml"
   },
   {
     "id": "holdout_2026:dominse01:2026",
@@ -6117,7 +6295,9 @@
       "war_3yr_avg": 0.38,
       "war_trend": 0.14,
       "career_WAR": 4.67
-    }
+    },
+    "bbref_id": "dominse01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/dominse01.shtml"
   },
   {
     "id": "holdout_2026:duranjh01:2026",
@@ -6185,7 +6365,9 @@
       "war_3yr_avg": 1.7767,
       "war_trend": 1.3633,
       "career_WAR": 8.19
-    }
+    },
+    "bbref_id": "duranjh01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/duranjh01.shtml"
   },
   {
     "id": "holdout_2026:matzst01:2026",
@@ -6253,7 +6435,9 @@
       "war_3yr_avg": 0.8967,
       "war_trend": 0.0233,
       "career_WAR": 10.43
-    }
+    },
+    "bbref_id": "matzst01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/matzst01.shtml"
   },
   {
     "id": "holdout_2026:strahma01:2026",
@@ -6321,7 +6505,9 @@
       "war_3yr_avg": 2.2533,
       "war_trend": -0.2933,
       "career_WAR": 11.04
-    }
+    },
+    "bbref_id": "strahma01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/strahma01.shtml"
   },
   {
     "id": "holdout_2026:whitlga01:2026",
@@ -6389,7 +6575,9 @@
       "war_3yr_avg": 1.1133,
       "war_trend": 1.1567,
       "career_WAR": 8.0
-    }
+    },
+    "bbref_id": "whitlga01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/whitlga01.shtml"
   },
   {
     "id": "holdout_2026:anderdr02:2026",
@@ -6457,7 +6645,9 @@
       "war_3yr_avg": -0.0533,
       "war_trend": 0.3433,
       "career_WAR": -0.3
-    }
+    },
+    "bbref_id": "anderdr02",
+    "bbref_url": "https://www.baseball-reference.com/players/a/anderdr02.shtml"
   },
   {
     "id": "holdout_2026:housead01:2026",
@@ -6525,7 +6715,9 @@
       "war_3yr_avg": 1.0367,
       "war_trend": 2.1033,
       "career_WAR": 5.85
-    }
+    },
+    "bbref_id": "housead01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/housead01.shtml"
   },
   {
     "id": "holdout_2026:munozan01:2026",
@@ -6593,7 +6785,9 @@
       "war_3yr_avg": 1.7033,
       "war_trend": 0.7567,
       "career_WAR": 6.79
-    }
+    },
+    "bbref_id": "munozan01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/munozan01.shtml"
   },
   {
     "id": "holdout_2026:willitr01:2026",
@@ -6661,7 +6855,9 @@
       "war_3yr_avg": 0.5867,
       "war_trend": -1.1167,
       "career_WAR": 8.04
-    }
+    },
+    "bbref_id": "willitr01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/willitr01.shtml"
   },
   {
     "id": "holdout_2026:adamja01:2026",
@@ -6729,7 +6925,9 @@
       "war_3yr_avg": 1.86,
       "war_trend": 0.41,
       "career_WAR": 8.51
-    }
+    },
+    "bbref_id": "adamja01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/adamja01.shtml"
   },
   {
     "id": "holdout_2026:kirbyge01:2026",
@@ -6797,7 +6995,9 @@
       "war_3yr_avg": 2.1933,
       "war_trend": -1.4533,
       "career_WAR": 7.94
-    }
+    },
+    "bbref_id": "kirbyge01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kirbyge01.shtml"
   },
   {
     "id": "holdout_2026:phillev01:2026",
@@ -6865,7 +7065,9 @@
       "war_3yr_avg": 0.4867,
       "war_trend": -0.0767,
       "career_WAR": 3.48
-    }
+    },
+    "bbref_id": "phillev01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/phillev01.shtml"
   },
   {
     "id": "holdout_2026:sorokmi01:2026",
@@ -6933,7 +7135,9 @@
       "war_3yr_avg": 0.2567,
       "war_trend": 0.3833,
       "career_WAR": 6.97
-    }
+    },
+    "bbref_id": "sorokmi01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sorokmi01.shtml"
   },
   {
     "id": "holdout_2026:rogertr01:2026",
@@ -7001,7 +7205,9 @@
       "war_3yr_avg": 2.0667,
       "war_trend": 3.2133,
       "career_WAR": 9.07
-    }
+    },
+    "bbref_id": "rogertr01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rogertr01.shtml"
   },
   {
     "id": "holdout_2026:bellobr01:2026",
@@ -7069,7 +7275,9 @@
       "war_3yr_avg": 2.1833,
       "war_trend": 0.0467,
       "career_WAR": 6.9
-    }
+    },
+    "bbref_id": "bellobr01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bellobr01.shtml"
   },
   {
     "id": "holdout_2026:bubickr01:2026",
@@ -7137,7 +7345,9 @@
       "war_3yr_avg": 1.4133,
       "war_trend": 1.6767,
       "career_WAR": 5.52
-    }
+    },
+    "bbref_id": "bubickr01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bubickr01.shtml"
   },
   {
     "id": "holdout_2026:mizeca01:2026",
@@ -7205,7 +7415,9 @@
       "war_3yr_avg": 0.6267,
       "war_trend": 1.0333,
       "career_WAR": 4.7
-    }
+    },
+    "bbref_id": "mizeca01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mizeca01.shtml"
   },
   {
     "id": "holdout_2026:dovalca01:2026",
@@ -7273,7 +7485,9 @@
       "war_3yr_avg": 0.4267,
       "war_trend": -0.0667,
       "career_WAR": 3.71
-    }
+    },
+    "bbref_id": "dovalca01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/dovalca01.shtml"
   },
   {
     "id": "holdout_2026:ryanjo04:2026",
@@ -7341,7 +7555,9 @@
       "war_3yr_avg": 2.8467,
       "war_trend": 1.6633,
       "career_WAR": 11.23
-    }
+    },
+    "bbref_id": "ryanjo04",
+    "bbref_url": "https://www.baseball-reference.com/players/r/ryanjo04.shtml"
   },
   {
     "id": "holdout_2026:civalaa01:2026",
@@ -7409,7 +7625,9 @@
       "war_3yr_avg": 1.3,
       "war_trend": -1.12,
       "career_WAR": 6.89
-    }
+    },
+    "bbref_id": "civalaa01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/civalaa01.shtml"
   },
   {
     "id": "holdout_2026:ponceco01:2026",
@@ -7477,7 +7695,9 @@
       "war_3yr_avg": -0.28,
       "war_trend": -0.59,
       "career_WAR": -0.56
-    }
+    },
+    "bbref_id": "ponceco01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/ponceco01.shtml"
   },
   {
     "id": "holdout_2026:quintjo01:2026",
@@ -7545,7 +7765,9 @@
       "war_3yr_avg": 1.8033,
       "war_trend": -0.4533,
       "career_WAR": 32.88
-    }
+    },
+    "bbref_id": "quintjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/q/quintjo01.shtml"
   },
   {
     "id": "holdout_2026:extra_matsuyu01:2026",
@@ -7613,7 +7835,9 @@
       "war_3yr_avg": 0.66,
       "war_trend": -0.13,
       "career_WAR": 1.32
-    }
+    },
+    "bbref_id": "matsuyu01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/matsuyu01.shtml"
   },
   {
     "id": "holdout_2026:abreubr01:2026",
@@ -7681,7 +7905,9 @@
       "war_3yr_avg": 2.2667,
       "war_trend": 0.2533,
       "career_WAR": 7.44
-    }
+    },
+    "bbref_id": "abreubr01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/abreubr01.shtml"
   },
   {
     "id": "holdout_2026:kremede01:2026",
@@ -7749,7 +7975,9 @@
       "war_3yr_avg": 1.4433,
       "war_trend": 0.7667,
       "career_WAR": 6.61
-    }
+    },
+    "bbref_id": "kremede01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kremede01.shtml"
   },
   {
     "id": "holdout_2026:rasmudr01:2026",
@@ -7817,7 +8045,9 @@
       "war_3yr_avg": 2.0933,
       "war_trend": 2.3067,
       "career_WAR": 11.0
-    }
+    },
+    "bbref_id": "rasmudr01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rasmudr01.shtml"
   },
   {
     "id": "holdout_2026:brownhu01:2026",
@@ -7885,7 +8115,9 @@
       "war_3yr_avg": 2.93,
       "war_trend": 3.01,
       "career_WAR": 9.61
-    }
+    },
+    "bbref_id": "brownhu01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/brownhu01.shtml"
   },
   {
     "id": "holdout_2026:ashbyaa01:2026",
@@ -7953,7 +8185,9 @@
       "war_3yr_avg": 0.5533,
       "war_trend": 1.3867,
       "career_WAR": 1.33
-    }
+    },
+    "bbref_id": "ashbyaa01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/ashbyaa01.shtml"
   },
   {
     "id": "holdout_2026:gorema01:2026",
@@ -8021,7 +8255,9 @@
       "war_3yr_avg": 1.9333,
       "war_trend": 1.1267,
       "career_WAR": 6.14
-    }
+    },
+    "bbref_id": "gorema01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gorema01.shtml"
   },
   {
     "id": "holdout_2026:grifffo01:2026",
@@ -8089,7 +8325,9 @@
       "war_3yr_avg": -0.05,
       "war_trend": -0.13,
       "career_WAR": -0.1
-    }
+    },
+    "bbref_id": "grifffo01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/grifffo01.shtml"
   },
   {
     "id": "holdout_2026:johnspi01:2026",
@@ -8157,7 +8395,9 @@
       "war_3yr_avg": 0.7167,
       "war_trend": 0.3433,
       "career_WAR": 3.11
-    }
+    },
+    "bbref_id": "johnspi01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/johnspi01.shtml"
   },
   {
     "id": "holdout_2026:matonph01:2026",
@@ -8225,7 +8465,9 @@
       "war_3yr_avg": 1.1067,
       "war_trend": 0.2433,
       "career_WAR": 2.21
-    }
+    },
+    "bbref_id": "matonph01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/matonph01.shtml"
   },
   {
     "id": "holdout_2026:reaco01:2026",
@@ -8293,7 +8535,9 @@
       "war_3yr_avg": 0.7933,
       "war_trend": -0.1433,
       "career_WAR": 1.89
-    }
+    },
+    "bbref_id": "reaco01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/reaco01.shtml"
   },
   {
     "id": "holdout_2026:oberba01:2026",
@@ -8361,7 +8605,9 @@
       "war_3yr_avg": 2.3233,
       "war_trend": -1.3533,
       "career_WAR": 9.11
-    }
+    },
+    "bbref_id": "oberba01",
+    "bbref_url": "https://www.baseball-reference.com/players/o/oberba01.shtml"
   },
   {
     "id": "holdout_2026:extra_suganto01:2026",
@@ -8429,7 +8675,9 @@
       "war_3yr_avg": 1.13,
       "war_trend": 0.0,
       "career_WAR": 1.13
-    }
+    },
+    "bbref_id": "suganto01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/suganto01.shtml"
   },
   {
     "id": "holdout_2026:harvehu01:2026",
@@ -8497,7 +8745,9 @@
       "war_3yr_avg": 0.8433,
       "war_trend": -0.1533,
       "career_WAR": 4.06
-    }
+    },
+    "bbref_id": "harvehu01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/harvehu01.shtml"
   },
   {
     "id": "holdout_2026:kayan01:2026",
@@ -8565,7 +8815,9 @@
       "war_3yr_avg": -0.09,
       "war_trend": -0.08,
       "career_WAR": -0.16
-    }
+    },
+    "bbref_id": "kayan01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kayan01.shtml"
   },
   {
     "id": "holdout_2026:yateski01:2026",
@@ -8633,7 +8885,9 @@
       "war_3yr_avg": 1.2133,
       "war_trend": -1.7433,
       "career_WAR": 8.27
-    }
+    },
+    "bbref_id": "yateski01",
+    "bbref_url": "https://www.baseball-reference.com/players/y/yateski01.shtml"
   },
   {
     "id": "holdout_2026:raleybr01:2026",
@@ -8701,7 +8955,9 @@
       "war_3yr_avg": 0.83,
       "war_trend": -0.13,
       "career_WAR": 2.3
-    }
+    },
+    "bbref_id": "raleybr01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/raleybr01.shtml"
   },
   {
     "id": "holdout_2026:lodolni01:2026",
@@ -8769,7 +9025,9 @@
       "war_3yr_avg": 1.97,
       "war_trend": 2.72,
       "career_WAR": 8.46
-    }
+    },
+    "bbref_id": "lodolni01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lodolni01.shtml"
   },
   {
     "id": "holdout_2026:megiltr01:2026",
@@ -8837,7 +9095,9 @@
       "war_3yr_avg": 1.0667,
       "war_trend": 0.5133,
       "career_WAR": 1.64
-    }
+    },
+    "bbref_id": "megiltr01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/megiltr01.shtml"
   },
   {
     "id": "holdout_2026:raganco01:2026",
@@ -8905,7 +9165,9 @@
       "war_3yr_avg": 2.41,
       "war_trend": -2.19,
       "career_WAR": 7.13
-    }
+    },
+    "bbref_id": "raganco01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/raganco01.shtml"
   },
   {
     "id": "holdout_2026:ferguca01:2026",
@@ -8973,7 +9235,9 @@
       "war_3yr_avg": 0.1867,
       "war_trend": 0.7733,
       "career_WAR": 1.55
-    }
+    },
+    "bbref_id": "ferguca01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/ferguca01.shtml"
   },
   {
     "id": "holdout_2026:newcose01:2026",
@@ -9041,7 +9305,9 @@
       "war_3yr_avg": 0.7033,
       "war_trend": 1.0567,
       "career_WAR": 4.96
-    }
+    },
+    "bbref_id": "newcose01",
+    "bbref_url": "https://www.baseball-reference.com/players/n/newcose01.shtml"
   },
   {
     "id": "holdout_2026:schmicl01:2026",
@@ -9109,7 +9375,9 @@
       "war_3yr_avg": 1.45,
       "war_trend": 0.3,
       "career_WAR": 4.75
-    }
+    },
+    "bbref_id": "schmicl01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/schmicl01.shtml"
   },
   {
     "id": "holdout_2026:cabreed02:2026",
@@ -9177,7 +9445,9 @@
       "war_3yr_avg": 1.62,
       "war_trend": 0.95,
       "career_WAR": 6.54
-    }
+    },
+    "bbref_id": "cabreed02",
+    "bbref_url": "https://www.baseball-reference.com/players/c/cabreed02.shtml"
   },
   {
     "id": "holdout_2026:peralwa01:2026",
@@ -9245,7 +9515,9 @@
       "war_3yr_avg": 0.9167,
       "war_trend": 0.0533,
       "career_WAR": 4.8
-    }
+    },
+    "bbref_id": "peralwa01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/peralwa01.shtml"
   },
   {
     "id": "holdout_2026:extra_bibeeta01:2026",
@@ -9313,7 +9585,9 @@
       "war_3yr_avg": 2.5133,
       "war_trend": -1.4833,
       "career_WAR": 7.54
-    }
+    },
+    "bbref_id": "bibeeta01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bibeeta01.shtml"
   },
   {
     "id": "holdout_2026:lauerer01:2026",
@@ -9381,7 +9655,9 @@
       "war_3yr_avg": 1.01,
       "war_trend": 1.24,
       "career_WAR": 5.91
-    }
+    },
+    "bbref_id": "lauerer01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lauerer01.shtml"
   },
   {
     "id": "holdout_2026:romerjo01:2026",
@@ -9449,7 +9725,9 @@
       "war_3yr_avg": 1.0633,
       "war_trend": 0.6467,
       "career_WAR": 2.56
-    }
+    },
+    "bbref_id": "romerjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/romerjo01.shtml"
   },
   {
     "id": "holdout_2026:houckta01:2026",
@@ -9517,7 +9795,9 @@
       "war_3yr_avg": 1.0233,
       "war_trend": -2.4133,
       "career_WAR": 7.54
-    }
+    },
+    "bbref_id": "houckta01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/houckta01.shtml"
   },
   {
     "id": "holdout_2026:armstsh01:2026",
@@ -9585,7 +9865,9 @@
       "war_3yr_avg": 0.97,
       "war_trend": 0.55,
       "career_WAR": 3.99
-    }
+    },
+    "bbref_id": "armstsh01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/armstsh01.shtml"
   },
   {
     "id": "holdout_2026:extra_millema03:2026",
@@ -9653,7 +9935,9 @@
       "war_3yr_avg": 1.83,
       "war_trend": 0.51,
       "career_WAR": 5.49
-    }
+    },
+    "bbref_id": "millema03",
+    "bbref_url": "https://www.baseball-reference.com/players/m/millema03.shtml"
   },
   {
     "id": "holdout_2026:martich02:2026",
@@ -9721,7 +10005,9 @@
       "war_3yr_avg": 1.09,
       "war_trend": -1.16,
       "career_WAR": 7.64
-    }
+    },
+    "bbref_id": "martich02",
+    "bbref_url": "https://www.baseball-reference.com/players/m/martich02.shtml"
   },
   {
     "id": "holdout_2026:paddach01:2026",
@@ -9789,7 +10075,9 @@
       "war_3yr_avg": 0.24,
       "war_trend": 0.0,
       "career_WAR": 3.45
-    }
+    },
+    "bbref_id": "paddach01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/paddach01.shtml"
   },
   {
     "id": "holdout_2026:pallaan01:2026",
@@ -9857,7 +10145,9 @@
       "war_3yr_avg": 0.1533,
       "war_trend": -1.3533,
       "career_WAR": 2.11
-    }
+    },
+    "bbref_id": "pallaan01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/pallaan01.shtml"
   },
   {
     "id": "holdout_2026:pomerdr01:2026",
@@ -9925,7 +10215,9 @@
       "war_3yr_avg": 0.9,
       "war_trend": 0.05,
       "career_WAR": 13.41
-    }
+    },
+    "bbref_id": "pomerdr01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/pomerdr01.shtml"
   },
   {
     "id": "holdout_2026:thielca01:2026",
@@ -9993,7 +10285,9 @@
       "war_3yr_avg": 0.4267,
       "war_trend": 0.6533,
       "career_WAR": 5.6
-    }
+    },
+    "bbref_id": "thielca01",
+    "bbref_url": "https://www.baseball-reference.com/players/t/thielca01.shtml"
   },
   {
     "id": "holdout_2026:thompry02:2026",
@@ -10061,7 +10355,9 @@
       "war_3yr_avg": 0.4933,
       "war_trend": -0.2633,
       "career_WAR": 2.0
-    }
+    },
+    "bbref_id": "thompry02",
+    "bbref_url": "https://www.baseball-reference.com/players/t/thompry02.shtml"
   },
   {
     "id": "holdout_2026:vestwi01:2026",
@@ -10129,7 +10425,9 @@
       "war_3yr_avg": 1.3867,
       "war_trend": 0.2533,
       "career_WAR": 3.7
-    }
+    },
+    "bbref_id": "vestwi01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/vestwi01.shtml"
   },
   {
     "id": "holdout_2026:morejad01:2026",
@@ -10197,7 +10495,9 @@
       "war_3yr_avg": 1.15,
       "war_trend": 1.17,
       "career_WAR": 3.24
-    }
+    },
+    "bbref_id": "morejad01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/morejad01.shtml"
   },
   {
     "id": "holdout_2026:milneho01:2026",
@@ -10265,7 +10565,9 @@
       "war_3yr_avg": 0.1833,
       "war_trend": -0.8033,
       "career_WAR": 1.05
-    }
+    },
+    "bbref_id": "milneho01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/milneho01.shtml"
   },
   {
     "id": "holdout_2026:schrejo01:2026",
@@ -10333,7 +10635,9 @@
       "war_3yr_avg": 0.54,
       "war_trend": -0.12,
       "career_WAR": 4.13
-    }
+    },
+    "bbref_id": "schrejo01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/schrejo01.shtml"
   },
   {
     "id": "holdout_2026:vesiaal01:2026",
@@ -10401,7 +10705,9 @@
       "war_3yr_avg": 0.9167,
       "war_trend": 0.1533,
       "career_WAR": 4.26
-    }
+    },
+    "bbref_id": "vesiaal01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/vesiaal01.shtml"
   },
   {
     "id": "holdout_2026:falteba01:2026",
@@ -10469,7 +10775,9 @@
       "war_3yr_avg": 0.7667,
       "war_trend": 0.1933,
       "career_WAR": 3.37
-    }
+    },
+    "bbref_id": "falteba01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/falteba01.shtml"
   },
   {
     "id": "holdout_2026:mcclash01:2026",
@@ -10537,7 +10845,9 @@
       "war_3yr_avg": 2.9133,
       "war_trend": -0.0933,
       "career_WAR": 8.74
-    }
+    },
+    "bbref_id": "mcclash01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mcclash01.shtml"
   },
   {
     "id": "holdout_2026:jaxgr01:2026",
@@ -10605,7 +10915,9 @@
       "war_3yr_avg": 1.3433,
       "war_trend": -0.8933,
       "career_WAR": 3.89
-    }
+    },
+    "bbref_id": "jaxgr01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/jaxgr01.shtml"
   },
   {
     "id": "holdout_2026:bradiky01:2026",
@@ -10673,7 +10985,9 @@
       "war_3yr_avg": 2.3333,
       "war_trend": -1.1733,
       "career_WAR": 7.21
-    }
+    },
+    "bbref_id": "bradiky01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bradiky01.shtml"
   },
   {
     "id": "holdout_2026:bazsh01:2026",
@@ -10741,7 +11055,9 @@
       "war_3yr_avg": 0.9433,
       "war_trend": -0.3733,
       "career_WAR": 3.26
-    }
+    },
+    "bbref_id": "bazsh01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bazsh01.shtml"
   },
   {
     "id": "holdout_2026:sanchcr01:2026",
@@ -10809,7 +11125,9 @@
       "war_3yr_avg": 4.67,
       "war_trend": 3.45,
       "career_WAR": 13.78
-    }
+    },
+    "bbref_id": "sanchcr01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sanchcr01.shtml"
   },
   {
     "id": "holdout_2026:santade01:2026",
@@ -10877,7 +11195,9 @@
       "war_3yr_avg": 1.1667,
       "war_trend": 1.5733,
       "career_WAR": 2.27
-    }
+    },
+    "bbref_id": "santade01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/santade01.shtml"
   },
   {
     "id": "holdout_2026:extra_pfaadbr01:2026",
@@ -10945,7 +11265,9 @@
       "war_3yr_avg": 0.1533,
       "war_trend": 0.3067,
       "career_WAR": 0.46
-    }
+    },
+    "bbref_id": "pfaadbr01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/pfaadbr01.shtml"
   },
   {
     "id": "holdout_2026:hillti01:2026",
@@ -11013,7 +11335,9 @@
       "war_3yr_avg": 0.1367,
       "war_trend": 1.0133,
       "career_WAR": 1.36
-    }
+    },
+    "bbref_id": "hillti01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hillti01.shtml"
   },
   {
     "id": "holdout_2026:kinlety01:2026",
@@ -11081,7 +11405,9 @@
       "war_3yr_avg": 0.31,
       "war_trend": 1.02,
       "career_WAR": 2.93
-    }
+    },
+    "bbref_id": "kinlety01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kinlety01.shtml"
   },
   {
     "id": "holdout_2026:litteza01:2026",
@@ -11149,7 +11475,9 @@
       "war_3yr_avg": 2.3567,
       "war_trend": 0.9133,
       "career_WAR": 8.34
-    }
+    },
+    "bbref_id": "litteza01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/litteza01.shtml"
   },
   {
     "id": "holdout_2026:nelsory01:2026",
@@ -11217,7 +11545,9 @@
       "war_3yr_avg": 1.62,
       "war_trend": 1.67,
       "career_WAR": 5.63
-    }
+    },
+    "bbref_id": "nelsory01",
+    "bbref_url": "https://www.baseball-reference.com/players/n/nelsory01.shtml"
   },
   {
     "id": "holdout_2026:scherma01:2026",
@@ -11285,7 +11615,9 @@
       "war_3yr_avg": 1.2333,
       "war_trend": -0.9133,
       "career_WAR": 74.71
-    }
+    },
+    "bbref_id": "scherma01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/scherma01.shtml"
   },
   {
     "id": "holdout_2026:akinke01:2026",
@@ -11353,7 +11685,9 @@
       "war_3yr_avg": 0.42,
       "war_trend": 0.49,
       "career_WAR": 1.84
-    }
+    },
+    "bbref_id": "akinke01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/akinke01.shtml"
   },
   {
     "id": "holdout_2026:extra_soriajo02:2026",
@@ -11421,7 +11755,9 @@
       "war_3yr_avg": 1.4433,
       "war_trend": 0.5067,
       "career_WAR": 4.33
-    }
+    },
+    "bbref_id": "soriajo02",
+    "bbref_url": "https://www.baseball-reference.com/players/s/soriajo02.shtml"
   },
   {
     "id": "holdout_2026:leitema02:2026",
@@ -11489,7 +11825,9 @@
       "war_3yr_avg": -0.09,
       "war_trend": -0.48,
       "career_WAR": -0.57
-    }
+    },
+    "bbref_id": "leitema02",
+    "bbref_url": "https://www.baseball-reference.com/players/l/leitema02.shtml"
   },
   {
     "id": "holdout_2026:bendean01:2026",
@@ -11557,7 +11895,9 @@
       "war_3yr_avg": 0.9633,
       "war_trend": 0.8467,
       "career_WAR": 4.17
-    }
+    },
+    "bbref_id": "bendean01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bendean01.shtml"
   },
   {
     "id": "holdout_2026:extra_irvinja01:2026",
@@ -11625,7 +11965,9 @@
       "war_3yr_avg": 0.86,
       "war_trend": -1.15,
       "career_WAR": 2.58
-    }
+    },
+    "bbref_id": "irvinja01",
+    "bbref_url": "https://www.baseball-reference.com/players/i/irvinja01.shtml"
   },
   {
     "id": "holdout_2026:junisja01:2026",
@@ -11693,7 +12035,9 @@
       "war_3yr_avg": 1.14,
       "war_trend": -0.29,
       "career_WAR": 9.69
-    }
+    },
+    "bbref_id": "junisja01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/junisja01.shtml"
   },
   {
     "id": "holdout_2026:searsjp01:2026",
@@ -11761,7 +12105,9 @@
       "war_3yr_avg": 2.0533,
       "war_trend": -1.0433,
       "career_WAR": 6.95
-    }
+    },
+    "bbref_id": "searsjp01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/searsjp01.shtml"
   },
   {
     "id": "holdout_2026:ginkeke01:2026",
@@ -11829,7 +12175,9 @@
       "war_3yr_avg": 0.44,
       "war_trend": -1.25,
       "career_WAR": 1.13
-    }
+    },
+    "bbref_id": "ginkeke01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/ginkeke01.shtml"
   },
   {
     "id": "holdout_2026:detmere01:2026",
@@ -11897,7 +12245,9 @@
       "war_3yr_avg": 0.7133,
       "war_trend": 0.3667,
       "career_WAR": 4.32
-    }
+    },
+    "bbref_id": "detmere01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/detmere01.shtml"
   },
   {
     "id": "holdout_2026:ennsdi01:2026",
@@ -11965,7 +12315,9 @@
       "war_3yr_avg": 0.1833,
       "war_trend": 0.2067,
       "career_WAR": 0.55
-    }
+    },
+    "bbref_id": "ennsdi01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/ennsdi01.shtml"
   },
   {
     "id": "holdout_2026:stanery01:2026",
@@ -12033,7 +12385,9 @@
       "war_3yr_avg": -0.3767,
       "war_trend": -0.5633,
       "career_WAR": 2.84
-    }
+    },
+    "bbref_id": "stanery01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/stanery01.shtml"
   },
   {
     "id": "holdout_2026:yarbrry01:2026",
@@ -12101,7 +12455,9 @@
       "war_3yr_avg": 0.9167,
       "war_trend": -0.2267,
       "career_WAR": 5.47
-    }
+    },
+    "bbref_id": "yarbrry01",
+    "bbref_url": "https://www.baseball-reference.com/players/y/yarbrry01.shtml"
   },
   {
     "id": "holdout_2026:wellsty01:2026",
@@ -12169,7 +12525,9 @@
       "war_3yr_avg": 0.6633,
       "war_trend": -0.1033,
       "career_WAR": 3.84
-    }
+    },
+    "bbref_id": "wellsty01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/wellsty01.shtml"
   },
   {
     "id": "holdout_2026:feltnry01:2026",
@@ -12237,7 +12595,9 @@
       "war_3yr_avg": 0.64,
       "war_trend": -0.09,
       "career_WAR": 1.51
-    }
+    },
+    "bbref_id": "feltnry01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/feltnry01.shtml"
   },
   {
     "id": "holdout_2026:extra_millebr04:2026",
@@ -12305,7 +12665,9 @@
       "war_3yr_avg": 1.2667,
       "war_trend": -2.0067,
       "career_WAR": 3.8
-    }
+    },
+    "bbref_id": "millebr04",
+    "bbref_url": "https://www.baseball-reference.com/players/m/millebr04.shtml"
   },
   {
     "id": "holdout_2026:cleavga01:2026",
@@ -12373,7 +12735,9 @@
       "war_3yr_avg": 1.0133,
       "war_trend": 0.9167,
       "career_WAR": 3.15
-    }
+    },
+    "bbref_id": "cleavga01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/cleavga01.shtml"
   },
   {
     "id": "holdout_2026:extra_martiju01:2026",
@@ -12441,7 +12805,9 @@
       "war_3yr_avg": 0.5,
       "war_trend": -0.4,
       "career_WAR": 1.5
-    }
+    },
+    "bbref_id": "martiju01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/martiju01.shtml"
   },
   {
     "id": "holdout_2026:burkebr01:2026",
@@ -12509,7 +12875,9 @@
       "war_3yr_avg": 0.35,
       "war_trend": 0.98,
       "career_WAR": 3.09
-    }
+    },
+    "bbref_id": "burkebr01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/burkebr01.shtml"
   },
   {
     "id": "holdout_2026:okertst01:2026",
@@ -12577,7 +12945,9 @@
       "war_3yr_avg": 0.61,
       "war_trend": 0.85,
       "career_WAR": 3.81
-    }
+    },
+    "bbref_id": "okertst01",
+    "bbref_url": "https://www.baseball-reference.com/players/o/okertst01.shtml"
   },
   {
     "id": "holdout_2026:liberma01:2026",
@@ -12645,7 +13015,9 @@
       "war_3yr_avg": 0.2933,
       "war_trend": 0.6567,
       "career_WAR": 0.4
-    }
+    },
+    "bbref_id": "liberma01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/liberma01.shtml"
   },
   {
     "id": "holdout_2026:bautife01:2026",
@@ -12713,7 +13085,9 @@
       "war_3yr_avg": 2.1533,
       "war_trend": -1.0733,
       "career_WAR": 6.46
-    }
+    },
+    "bbref_id": "bautife01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bautife01.shtml"
   },
   {
     "id": "holdout_2026:mikolmi01:2026",
@@ -12781,7 +13155,9 @@
       "war_3yr_avg": 0.59,
       "war_trend": -0.26,
       "career_WAR": 10.41
-    }
+    },
+    "bbref_id": "mikolmi01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mikolmi01.shtml"
   },
   {
     "id": "holdout_2026:payamjo01:2026",
@@ -12849,7 +13225,9 @@
       "war_3yr_avg": 0.7,
       "war_trend": -1.29,
       "career_WAR": 4.05
-    }
+    },
+    "bbref_id": "payamjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/payamjo01.shtml"
   },
   {
     "id": "holdout_2026:leedy01:2026",
@@ -12917,7 +13295,9 @@
       "war_3yr_avg": 0.7333,
       "war_trend": 0.2267,
       "career_WAR": 3.48
-    }
+    },
+    "bbref_id": "leedy01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/leedy01.shtml"
   },
   {
     "id": "holdout_2026:gillu01:2026",
@@ -12985,7 +13365,9 @@
       "war_3yr_avg": 1.26,
       "war_trend": -0.2,
       "career_WAR": 4.57
-    }
+    },
+    "bbref_id": "gillu01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gillu01.shtml"
   },
   {
     "id": "holdout_2026:speiega01:2026",
@@ -13053,7 +13435,9 @@
       "war_3yr_avg": 0.4967,
       "war_trend": 0.9233,
       "career_WAR": 2.0
-    }
+    },
+    "bbref_id": "speiega01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/speiega01.shtml"
   },
   {
     "id": "holdout_2026:extra_weissry01:2026",
@@ -13121,7 +13505,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "weissry01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/weissry01.shtml"
   },
   {
     "id": "holdout_2026:barlosc01:2026",
@@ -13189,7 +13575,9 @@
       "war_3yr_avg": 0.26,
       "war_trend": 0.43,
       "career_WAR": 7.84
-    }
+    },
+    "bbref_id": "barlosc01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/barlosc01.shtml"
   },
   {
     "id": "holdout_2026:blackpa01:2026",
@@ -13257,7 +13645,9 @@
       "war_3yr_avg": 0.51,
       "war_trend": -1.0,
       "career_WAR": 2.67
-    }
+    },
+    "bbref_id": "blackpa01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/blackpa01.shtml"
   },
   {
     "id": "holdout_2026:foleyja01:2026",
@@ -13325,7 +13715,9 @@
       "war_3yr_avg": 1.0767,
       "war_trend": -0.2167,
       "career_WAR": 3.5
-    }
+    },
+    "bbref_id": "foleyja01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/foleyja01.shtml"
   },
   {
     "id": "holdout_2026:rogerta01:2026",
@@ -13393,7 +13785,9 @@
       "war_3yr_avg": 0.61,
       "war_trend": -0.29,
       "career_WAR": 7.64
-    }
+    },
+    "bbref_id": "rogerta01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rogerta01.shtml"
   },
   {
     "id": "holdout_2026:romanjo03:2026",
@@ -13461,7 +13855,9 @@
       "war_3yr_avg": 0.07,
       "war_trend": -1.73,
       "career_WAR": 6.07
-    }
+    },
+    "bbref_id": "romanjo03",
+    "bbref_url": "https://www.baseball-reference.com/players/r/romanjo03.shtml"
   },
   {
     "id": "holdout_2026:manoaal01:2026",
@@ -13529,7 +13925,9 @@
       "war_3yr_avg": 1.5067,
       "war_trend": -1.8467,
       "career_WAR": 7.4
-    }
+    },
+    "bbref_id": "manoaal01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/manoaal01.shtml"
   },
   {
     "id": "holdout_2026:mearsni01:2026",
@@ -13597,7 +13995,9 @@
       "war_3yr_avg": 0.16,
       "war_trend": 0.37,
       "career_WAR": 0.49
-    }
+    },
+    "bbref_id": "mearsni01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mearsni01.shtml"
   },
   {
     "id": "holdout_2026:perezci01:2026",
@@ -13665,7 +14065,9 @@
       "war_3yr_avg": -0.32,
       "war_trend": -0.26,
       "career_WAR": 0.91
-    }
+    },
+    "bbref_id": "perezci01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/perezci01.shtml"
   },
   {
     "id": "holdout_2026:brubajt01:2026",
@@ -13733,7 +14135,9 @@
       "war_3yr_avg": 0.27,
       "war_trend": 0.03,
       "career_WAR": 0.71
-    }
+    },
+    "bbref_id": "brubajt01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/brubajt01.shtml"
   },
   {
     "id": "holdout_2026:assadja01:2026",
@@ -13801,7 +14205,9 @@
       "war_3yr_avg": 1.37,
       "war_trend": -0.99,
       "career_WAR": 5.08
-    }
+    },
+    "bbref_id": "assadja01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/assadja01.shtml"
   },
   {
     "id": "holdout_2026:fauchca01:2026",
@@ -13869,7 +14275,9 @@
       "war_3yr_avg": 0.3933,
       "war_trend": 0.3667,
       "career_WAR": 0.83
-    }
+    },
+    "bbref_id": "fauchca01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/fauchca01.shtml"
   },
   {
     "id": "holdout_2026:santito01:2026",
@@ -13937,7 +14345,9 @@
       "war_3yr_avg": 1.2533,
       "war_trend": 1.6667,
       "career_WAR": 4.8
-    }
+    },
+    "bbref_id": "santito01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/santito01.shtml"
   },
   {
     "id": "holdout_2026:ashcrgr01:2026",
@@ -14005,7 +14415,9 @@
       "war_3yr_avg": 1.0133,
       "war_trend": -0.8133,
       "career_WAR": 3.83
-    }
+    },
+    "bbref_id": "ashcrgr01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/ashcrgr01.shtml"
   },
   {
     "id": "holdout_2026:mayzati01:2026",
@@ -14073,7 +14485,9 @@
       "war_3yr_avg": 0.37,
       "war_trend": -0.18,
       "career_WAR": 3.12
-    }
+    },
+    "bbref_id": "mayzati01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mayzati01.shtml"
   },
   {
     "id": "holdout_2026:bandaan01:2026",
@@ -14141,7 +14555,9 @@
       "war_3yr_avg": 0.5133,
       "war_trend": 0.3767,
       "career_WAR": 0.85
-    }
+    },
+    "bbref_id": "bandaan01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bandaan01.shtml"
   },
   {
     "id": "holdout_2026:beeksja01:2026",
@@ -14209,7 +14625,9 @@
       "war_3yr_avg": 0.09,
       "war_trend": 0.72,
       "career_WAR": 1.76
-    }
+    },
+    "bbref_id": "beeksja02",
+    "bbref_url": "https://www.baseball-reference.com/players/b/beeksja02.shtml"
   },
   {
     "id": "holdout_2026:canoye01:2026",
@@ -14277,7 +14695,9 @@
       "war_3yr_avg": 1.0133,
       "war_trend": -1.4133,
       "career_WAR": 2.11
-    }
+    },
+    "bbref_id": "canoye01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/canoye01.shtml"
   },
   {
     "id": "holdout_2026:delosen01:2026",
@@ -14345,7 +14765,9 @@
       "war_3yr_avg": 0.47,
       "war_trend": -0.37,
       "career_WAR": 1.39
-    }
+    },
+    "bbref_id": "delosen01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/delosen01.shtml"
   },
   {
     "id": "holdout_2026:holtoty01:2026",
@@ -14413,7 +14835,9 @@
       "war_3yr_avg": 2.2333,
       "war_trend": -1.5433,
       "career_WAR": 6.84
-    }
+    },
+    "bbref_id": "holtoty01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/holtoty01.shtml"
   },
   {
     "id": "holdout_2026:brashma01:2026",
@@ -14481,7 +14905,9 @@
       "war_3yr_avg": 0.8033,
       "war_trend": 0.2567,
       "career_WAR": 2.41
-    }
+    },
+    "bbref_id": "brashma01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/brashma01.shtml"
   },
   {
     "id": "holdout_2026:clarkta01:2026",
@@ -14549,7 +14975,9 @@
       "war_3yr_avg": 0.2333,
       "war_trend": 0.7367,
       "career_WAR": 0.83
-    }
+    },
+    "bbref_id": "clarkta01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/clarkta01.shtml"
   },
   {
     "id": "holdout_2026:hergeji01:2026",
@@ -14617,7 +15045,9 @@
       "war_3yr_avg": 1.0833,
       "war_trend": 1.8767,
       "career_WAR": 5.83
-    }
+    },
+    "bbref_id": "hergeji01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hergeji01.shtml"
   },
   {
     "id": "holdout_2026:oviedjo01:2026",
@@ -14685,7 +15115,9 @@
       "war_3yr_avg": 1.3567,
       "war_trend": -0.5067,
       "career_WAR": 3.04
-    }
+    },
+    "bbref_id": "oviedjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/o/oviedjo01.shtml"
   },
   {
     "id": "holdout_2026:garrebr01:2026",
@@ -14753,7 +15185,9 @@
       "war_3yr_avg": 1.8967,
       "war_trend": -1.7867,
       "career_WAR": 5.64
-    }
+    },
+    "bbref_id": "garrebr01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/garrebr01.shtml"
   },
   {
     "id": "holdout_2026:borucry01:2026",
@@ -14821,7 +15255,9 @@
       "war_3yr_avg": 0.35,
       "war_trend": -0.33,
       "career_WAR": 2.41
-    }
+    },
+    "bbref_id": "borucry01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/borucry01.shtml"
   },
   {
     "id": "holdout_2026:buehlwa01:2026",
@@ -14889,7 +15325,9 @@
       "war_3yr_avg": -0.3067,
       "war_trend": 0.1867,
       "career_WAR": 12.18
-    }
+    },
+    "bbref_id": "buehlwa01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/buehlwa01.shtml"
   },
   {
     "id": "holdout_2026:feddeer01:2026",
@@ -14957,7 +15395,9 @@
       "war_3yr_avg": 1.43,
       "war_trend": -2.09,
       "career_WAR": 5.28
-    }
+    },
+    "bbref_id": "feddeer01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/feddeer01.shtml"
   },
   {
     "id": "holdout_2026:holdeco01:2026",
@@ -15025,7 +15465,9 @@
       "war_3yr_avg": 0.22,
       "war_trend": -0.96,
       "career_WAR": 0.93
-    }
+    },
+    "bbref_id": "holdeco01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/holdeco01.shtml"
   },
   {
     "id": "holdout_2026:kingjo01:2026",
@@ -15093,7 +15535,9 @@
       "war_3yr_avg": 0.38,
       "war_trend": -0.69,
       "career_WAR": 1.05
-    }
+    },
+    "bbref_id": "kingjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kingjo01.shtml"
   },
   {
     "id": "holdout_2026:loaisjo01:2026",
@@ -15161,7 +15605,9 @@
       "war_3yr_avg": 0.3067,
       "war_trend": -0.0767,
       "career_WAR": 4.23
-    }
+    },
+    "bbref_id": "loaisjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/loaisjo01.shtml"
   },
   {
     "id": "holdout_2026:lucchjo01:2026",
@@ -15229,7 +15675,9 @@
       "war_3yr_avg": 0.49,
       "war_trend": -0.09,
       "career_WAR": 4.76
-    }
+    },
+    "bbref_id": "lucchjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lucchjo01.shtml"
   },
   {
     "id": "holdout_2026:rossjo01:2026",
@@ -15297,7 +15745,9 @@
       "war_3yr_avg": 0.43,
       "war_trend": -0.38,
       "career_WAR": 5.02
-    }
+    },
+    "bbref_id": "rossjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rossjo01.shtml"
   },
   {
     "id": "holdout_2026:sewalpa01:2026",
@@ -15365,7 +15815,9 @@
       "war_3yr_avg": 0.4,
       "war_trend": -0.54,
       "career_WAR": 3.14
-    }
+    },
+    "bbref_id": "sewalpa01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sewalpa01.shtml"
   },
   {
     "id": "holdout_2026:urquijo01:2026",
@@ -15433,7 +15885,9 @@
       "war_3yr_avg": 0.3533,
       "war_trend": -0.4333,
       "career_WAR": 4.43
-    }
+    },
+    "bbref_id": "urquijo01",
+    "bbref_url": "https://www.baseball-reference.com/players/u/urquijo01.shtml"
   },
   {
     "id": "holdout_2026:webbja01:2026",
@@ -15501,7 +15955,9 @@
       "war_3yr_avg": 0.7233,
       "war_trend": -0.4333,
       "career_WAR": 3.2
-    }
+    },
+    "bbref_id": "webbja01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/webbja01.shtml"
   },
   {
     "id": "holdout_2026:cruzfe01:2026",
@@ -15569,7 +16025,9 @@
       "war_3yr_avg": 0.3233,
       "war_trend": 0.0467,
       "career_WAR": 1.72
-    }
+    },
+    "bbref_id": "cruzfe01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/cruzfe01.shtml"
   },
   {
     "id": "holdout_2026:hentgsa01:2026",
@@ -15637,7 +16095,9 @@
       "war_3yr_avg": 0.79,
       "war_trend": -0.45,
       "career_WAR": 1.34
-    }
+    },
+    "bbref_id": "hentgsa01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hentgsa01.shtml"
   },
   {
     "id": "holdout_2026:grayjo03:2026",
@@ -15705,7 +16165,9 @@
       "war_3yr_avg": 1.0267,
       "war_trend": -1.5667,
       "career_WAR": 2.92
-    }
+    },
+    "bbref_id": "grayjo03",
+    "bbref_url": "https://www.baseball-reference.com/players/g/grayjo03.shtml"
   },
   {
     "id": "holdout_2026:pearsna01:2026",
@@ -15773,7 +16235,9 @@
       "war_3yr_avg": -0.3033,
       "war_trend": -0.2267,
       "career_WAR": -0.99
-    }
+    },
+    "bbref_id": "pearsna01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/pearsna01.shtml"
   },
   {
     "id": "holdout_2026:weathry01:2026",
@@ -15841,7 +16305,9 @@
       "war_3yr_avg": 0.51,
       "war_trend": -0.03,
       "career_WAR": 1.03
-    }
+    },
+    "bbref_id": "weathry01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/weathry01.shtml"
   },
   {
     "id": "holdout_2026:extra_dejesen01:2026",
@@ -15909,7 +16375,9 @@
       "war_3yr_avg": -0.18,
       "war_trend": 0.0,
       "career_WAR": -0.18
-    }
+    },
+    "bbref_id": "dejesen01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/dejesen01.shtml"
   },
   {
     "id": "holdout_2026:stewabr01:2026",
@@ -15977,7 +16445,9 @@
       "war_3yr_avg": 0.9467,
       "war_trend": 0.3433,
       "career_WAR": 1.19
-    }
+    },
+    "bbref_id": "stewabr01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/stewabr01.shtml"
   },
   {
     "id": "holdout_2026:bakerbr01:2026",
@@ -16045,7 +16515,9 @@
       "war_3yr_avg": 0.24,
       "war_trend": 0.12,
       "career_WAR": 1.8
-    }
+    },
+    "bbref_id": "bakerbr01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bakerbr01.shtml"
   },
   {
     "id": "holdout_2026:montgjo01:2026",
@@ -16113,7 +16585,9 @@
       "war_3yr_avg": 1.4733,
       "war_trend": -2.8533,
       "career_WAR": 11.09
-    }
+    },
+    "bbref_id": "montgjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/montgjo01.shtml"
   },
   {
     "id": "holdout_2026:suterbr01:2026",
@@ -16181,7 +16655,9 @@
       "war_3yr_avg": 0.77,
       "war_trend": -0.51,
       "career_WAR": 6.7
-    }
+    },
+    "bbref_id": "suterbr01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/suterbr01.shtml"
   },
   {
     "id": "holdout_2026:lawreju01:2026",
@@ -16249,7 +16725,9 @@
       "war_3yr_avg": 0.2367,
       "war_trend": 0.8333,
       "career_WAR": -0.13
-    }
+    },
+    "bbref_id": "lawreju01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lawreju01.shtml"
   },
   {
     "id": "holdout_2026:banksta01:2026",
@@ -16317,7 +16795,9 @@
       "war_3yr_avg": 0.8267,
       "war_trend": 0.8133,
       "career_WAR": 2.88
-    }
+    },
+    "bbref_id": "banksta01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/banksta01.shtml"
   },
   {
     "id": "holdout_2026:briesbe01:2026",
@@ -16385,7 +16865,9 @@
       "war_3yr_avg": 0.16,
       "war_trend": -1.01,
       "career_WAR": 1.33
-    }
+    },
+    "bbref_id": "briesbe01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/briesbe01.shtml"
   },
   {
     "id": "holdout_2026:alexaty01:2026",
@@ -16453,7 +16935,9 @@
       "war_3yr_avg": 0.04,
       "war_trend": -0.4,
       "career_WAR": 3.46
-    }
+    },
+    "bbref_id": "alexaty01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/alexaty01.shtml"
   },
   {
     "id": "holdout_2026:sandsco01:2026",
@@ -16521,7 +17005,9 @@
       "war_3yr_avg": 0.6233,
       "war_trend": -0.2233,
       "career_WAR": 1.54
-    }
+    },
+    "bbref_id": "sandsco01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sandsco01.shtml"
   },
   {
     "id": "holdout_2026:zerpaan01:2026",
@@ -16589,7 +17075,9 @@
       "war_3yr_avg": 0.31,
       "war_trend": -0.04,
       "career_WAR": 1.51
-    }
+    },
+    "bbref_id": "zerpaan01",
+    "bbref_url": "https://www.baseball-reference.com/players/z/zerpaan01.shtml"
   },
   {
     "id": "holdout_2026:extra_skenepa01:2026",
@@ -16657,7 +17145,9 @@
       "war_3yr_avg": 6.9,
       "war_trend": 1.12,
       "career_WAR": 13.8
-    }
+    },
+    "bbref_id": "skenepa01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/skenepa01.shtml"
   },
   {
     "id": "holdout_2026:brazohu01:2026",
@@ -16725,7 +17215,9 @@
       "war_3yr_avg": 0.6667,
       "war_trend": -0.0167,
       "career_WAR": 2.66
-    }
+    },
+    "bbref_id": "brazohu01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/brazohu01.shtml"
   },
   {
     "id": "holdout_2026:sulseco01:2026",
@@ -16793,7 +17285,9 @@
       "war_3yr_avg": 0.33,
       "war_trend": 0.29,
       "career_WAR": 2.9
-    }
+    },
+    "bbref_id": "sulseco01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sulseco01.shtml"
   },
   {
     "id": "holdout_2026:lynchda02:2026",
@@ -16861,7 +17355,9 @@
       "war_3yr_avg": 0.87,
       "war_trend": 0.38,
       "career_WAR": 2.97
-    }
+    },
+    "bbref_id": "lynchda02",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lynchda02.shtml"
   },
   {
     "id": "holdout_2026:cannigr01:2026",
@@ -16929,7 +17425,9 @@
       "war_3yr_avg": 1.1467,
       "war_trend": 0.0833,
       "career_WAR": 5.9
-    }
+    },
+    "bbref_id": "cannigr01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/cannigr01.shtml"
   },
   {
     "id": "holdout_2026:festama01:2026",
@@ -16997,7 +17495,9 @@
       "war_3yr_avg": -0.3433,
       "war_trend": 0.1233,
       "career_WAR": -0.8
-    }
+    },
+    "bbref_id": "festama01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/festama01.shtml"
   },
   {
     "id": "holdout_2026:hartky01:2026",
@@ -17065,7 +17565,9 @@
       "war_3yr_avg": -0.645,
       "war_trend": 0.215,
       "career_WAR": -1.29
-    }
+    },
+    "bbref_id": "hartky01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hartky01.shtml"
   },
   {
     "id": "holdout_2026:lovelri01:2026",
@@ -17133,7 +17635,9 @@
       "war_3yr_avg": -0.0433,
       "war_trend": -0.3867,
       "career_WAR": -0.0
-    }
+    },
+    "bbref_id": "lovelri01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lovelri01.shtml"
   },
   {
     "id": "holdout_2026:marquge01:2026",
@@ -17201,7 +17705,9 @@
       "war_3yr_avg": -0.3533,
       "war_trend": -0.8367,
       "career_WAR": 14.78
-    }
+    },
+    "bbref_id": "marquge01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/marquge01.shtml"
   },
   {
     "id": "holdout_2026:topaju01:2026",
@@ -17269,7 +17775,9 @@
       "war_3yr_avg": 0.7033,
       "war_trend": -0.3133,
       "career_WAR": 1.41
-    }
+    },
+    "bbref_id": "topaju01",
+    "bbref_url": "https://www.baseball-reference.com/players/t/topaju01.shtml"
   },
   {
     "id": "holdout_2026:woodfja01:2026",
@@ -17337,7 +17845,9 @@
       "war_3yr_avg": -0.81,
       "war_trend": 0.03,
       "career_WAR": -1.49
-    }
+    },
+    "bbref_id": "woodfja01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/woodfja01.shtml"
   },
   {
     "id": "holdout_2026:meyerma01:2026",
@@ -17405,7 +17915,9 @@
       "war_3yr_avg": -0.11,
       "war_trend": 0.05,
       "career_WAR": -0.33
-    }
+    },
+    "bbref_id": "meyerma01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/meyerma01.shtml"
   },
   {
     "id": "holdout_2026:wesneha01:2026",
@@ -17473,7 +17985,9 @@
       "war_3yr_avg": 0.01,
       "war_trend": 0.25,
       "career_WAR": 1.12
-    }
+    },
+    "bbref_id": "wesneha01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/wesneha01.shtml"
   },
   {
     "id": "holdout_2026:bernabr01:2026",
@@ -17541,7 +18055,9 @@
       "war_3yr_avg": 0.6467,
       "war_trend": -0.3467,
       "career_WAR": 1.76
-    }
+    },
+    "bbref_id": "bernabr01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bernabr01.shtml"
   },
   {
     "id": "holdout_2026:extra_kellyke02:2026",
@@ -17609,7 +18125,9 @@
       "war_3yr_avg": 0.51,
       "war_trend": -1.39,
       "career_WAR": 1.53
-    }
+    },
+    "bbref_id": "kellyke02",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kellyke02.shtml"
   },
   {
     "id": "holdout_2026:youngda02:2026",
@@ -17677,7 +18195,9 @@
       "war_3yr_avg": 0.04,
       "war_trend": -0.05,
       "career_WAR": 0.17
-    }
+    },
+    "bbref_id": "youngda02",
+    "bbref_url": "https://www.baseball-reference.com/players/y/youngda02.shtml"
   },
   {
     "id": "holdout_2026:bazared01:2026",
@@ -17745,7 +18265,9 @@
       "war_3yr_avg": 0.64,
       "war_trend": 1.18,
       "career_WAR": 2.39
-    }
+    },
+    "bbref_id": "bazared01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bazared01.shtml"
   },
   {
     "id": "holdout_2026:birdja01:2026",
@@ -17813,7 +18335,9 @@
       "war_3yr_avg": 0.39,
       "war_trend": -0.45,
       "career_WAR": 1.43
-    }
+    },
+    "bbref_id": "birdja01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/birdja01.shtml"
   },
   {
     "id": "holdout_2026:sousabe01:2026",
@@ -17881,7 +18405,9 @@
       "war_3yr_avg": 0.1533,
       "war_trend": 1.1567,
       "career_WAR": 0.46
-    }
+    },
+    "bbref_id": "sousabe01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sousabe01.shtml"
   },
   {
     "id": "holdout_2026:brogdco01:2026",
@@ -17949,7 +18475,9 @@
       "war_3yr_avg": -0.2367,
       "war_trend": -0.0233,
       "career_WAR": 1.38
-    }
+    },
+    "bbref_id": "brogdco01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/brogdco01.shtml"
   },
   {
     "id": "holdout_2026:garciri01:2026",
@@ -18017,7 +18545,9 @@
       "war_3yr_avg": 0.1567,
       "war_trend": 0.6233,
       "career_WAR": 0.29
-    }
+    },
+    "bbref_id": "garciri01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/garciri01.shtml"
   },
   {
     "id": "holdout_2026:gilbety01:2026",
@@ -18085,7 +18615,9 @@
       "war_3yr_avg": 0.2133,
       "war_trend": 0.3267,
       "career_WAR": 1.56
-    }
+    },
+    "bbref_id": "gilbety01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gilbety01.shtml"
   },
   {
     "id": "holdout_2026:langeal01:2026",
@@ -18153,7 +18685,9 @@
       "war_3yr_avg": 0.1533,
       "war_trend": -0.1233,
       "career_WAR": 1.24
-    }
+    },
+    "bbref_id": "langeal01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/langeal01.shtml"
   },
   {
     "id": "holdout_2026:popza01:2026",
@@ -18221,7 +18755,9 @@
       "war_3yr_avg": -0.7533,
       "war_trend": 0.1633,
       "career_WAR": -1.47
-    }
+    },
+    "bbref_id": "popza01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/popza01.shtml"
   },
   {
     "id": "holdout_2026:suarejo01:2026",
@@ -18289,7 +18825,9 @@
       "war_3yr_avg": -0.3467,
       "war_trend": 0.9167,
       "career_WAR": 0.73
-    }
+    },
+    "bbref_id": "suarejo01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/suarejo01.shtml"
   },
   {
     "id": "holdout_2026:extra_lawerco01:2026",
@@ -18357,7 +18895,9 @@
       "war_3yr_avg": 0.32,
       "war_trend": 0.0,
       "career_WAR": 0.32
-    }
+    },
+    "bbref_id": "lawerco01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lawerco01.shtml"
   },
   {
     "id": "holdout_2026:extra_roach02:2026",
@@ -18425,7 +18965,9 @@
       "war_3yr_avg": 0.15,
       "war_trend": 0.0,
       "career_WAR": 0.15
-    }
+    },
+    "bbref_id": "roach02",
+    "bbref_url": "https://www.baseball-reference.com/players/r/roach02.shtml"
   },
   {
     "id": "holdout_2026:mollsa01:2026",
@@ -18493,7 +19035,9 @@
       "war_3yr_avg": 0.7,
       "war_trend": -1.19,
       "career_WAR": 2.75
-    }
+    },
+    "bbref_id": "mollsa01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mollsa01.shtml"
   },
   {
     "id": "holdout_2026:cavalca01:2026",
@@ -18561,7 +19105,9 @@
       "war_3yr_avg": -0.015,
       "war_trend": 0.285,
       "career_WAR": -0.03
-    }
+    },
+    "bbref_id": "cavalca01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/cavalca01.shtml"
   },
   {
     "id": "holdout_2026:bruihju01:2026",
@@ -18629,7 +19175,9 @@
       "war_3yr_avg": -0.23,
       "war_trend": 0.01,
       "career_WAR": -0.34
-    }
+    },
+    "bbref_id": "bruihju01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bruihju01.shtml"
   },
   {
     "id": "holdout_2026:extra_hagenju01:2026",
@@ -18697,7 +19245,9 @@
       "war_3yr_avg": 0.03,
       "war_trend": 0.0,
       "career_WAR": 0.03
-    }
+    },
+    "bbref_id": "hagenju01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hagenju01.shtml"
   },
   {
     "id": "holdout_2026:extra_munozro01:2026",
@@ -18765,7 +19315,9 @@
       "war_3yr_avg": -0.675,
       "war_trend": 0.475,
       "career_WAR": -1.35
-    }
+    },
+    "bbref_id": "munozro01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/munozro01.shtml"
   },
   {
     "id": "holdout_2026:gagema01:2026",
@@ -18833,7 +19385,9 @@
       "war_3yr_avg": 0.2967,
       "war_trend": 0.1033,
       "career_WAR": 0.89
-    }
+    },
+    "bbref_id": "gagema01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gagema01.shtml"
   },
   {
     "id": "holdout_2026:kiliaca01:2026",
@@ -18901,7 +19455,9 @@
       "war_3yr_avg": -0.36,
       "war_trend": 0.35,
       "career_WAR": -1.08
-    }
+    },
+    "bbref_id": "kiliaca01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kiliaca01.shtml"
   },
   {
     "id": "holdout_2026:extra_medinlu02:2026",
@@ -18969,7 +19525,9 @@
       "war_3yr_avg": 0.255,
       "war_trend": 0.075,
       "career_WAR": 0.51
-    }
+    },
+    "bbref_id": "medinlu02",
+    "bbref_url": "https://www.baseball-reference.com/players/m/medinlu02.shtml"
   },
   {
     "id": "holdout_2026:extra_woobr01:2026",
@@ -19037,7 +19595,9 @@
       "war_3yr_avg": 2.4167,
       "war_trend": 1.9233,
       "career_WAR": 7.25
-    }
+    },
+    "bbref_id": "woobr01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/woobr01.shtml"
   },
   {
     "id": "holdout_2026:extra_warrewi01:2026",
@@ -19105,7 +19665,9 @@
       "war_3yr_avg": -0.275,
       "war_trend": 0.895,
       "career_WAR": -0.55
-    }
+    },
+    "bbref_id": "warrewi01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/warrewi01.shtml"
   },
   {
     "id": "holdout_2026:extra_smithsh02:2026",
@@ -19173,7 +19735,9 @@
       "war_3yr_avg": 2.39,
       "war_trend": 0.0,
       "career_WAR": 2.39
-    }
+    },
+    "bbref_id": "smithsh02",
+    "bbref_url": "https://www.baseball-reference.com/players/s/smithsh02.shtml"
   },
   {
     "id": "holdout_2026:ramiryo01:2026",
@@ -19241,7 +19805,9 @@
       "war_3yr_avg": -0.5233,
       "war_trend": -0.0667,
       "career_WAR": -0.59
-    }
+    },
+    "bbref_id": "ramiryo01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/ramiryo01.shtml"
   },
   {
     "id": "holdout_2026:waldike01:2026",
@@ -19309,7 +19875,9 @@
       "war_3yr_avg": 0.185,
       "war_trend": 0.055,
       "career_WAR": 0.37
-    }
+    },
+    "bbref_id": "waldike01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/waldike01.shtml"
   },
   {
     "id": "holdout_2026:extra_smithca06:2026",
@@ -19377,7 +19945,9 @@
       "war_3yr_avg": 1.61,
       "war_trend": -0.78,
       "career_WAR": 3.22
-    }
+    },
+    "bbref_id": "smithca06",
+    "bbref_url": "https://www.baseball-reference.com/players/s/smithca06.shtml"
   },
   {
     "id": "holdout_2026:extra_williga01:2026",
@@ -19445,7 +20015,9 @@
       "war_3yr_avg": 1.8133,
       "war_trend": 1.7367,
       "career_WAR": 5.44
-    }
+    },
+    "bbref_id": "williga01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/williga01.shtml"
   },
   {
     "id": "holdout_2026:varlalo01:2026",
@@ -19513,7 +20085,9 @@
       "war_3yr_avg": 0.32,
       "war_trend": 1.42,
       "career_WAR": 1.36
-    }
+    },
+    "bbref_id": "varlalo01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/varlalo01.shtml"
   },
   {
     "id": "holdout_2026:extra_hortoca01:2026",
@@ -19581,7 +20155,9 @@
       "war_3yr_avg": 2.09,
       "war_trend": 0.0,
       "career_WAR": 2.09
-    }
+    },
+    "bbref_id": "hortoca01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hortoca01.shtml"
   },
   {
     "id": "holdout_2026:littlbr02:2026",
@@ -19649,7 +20225,9 @@
       "war_3yr_avg": 0.3533,
       "war_trend": 0.8067,
       "career_WAR": 1.06
-    }
+    },
+    "bbref_id": "littlbr02",
+    "bbref_url": "https://www.baseball-reference.com/players/l/littlbr02.shtml"
   },
   {
     "id": "holdout_2026:elderbr01:2026",
@@ -19717,7 +20295,9 @@
       "war_3yr_avg": 0.5033,
       "war_trend": -1.0233,
       "career_WAR": 2.45
-    }
+    },
+    "bbref_id": "elderbr01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/elderbr01.shtml"
   },
   {
     "id": "holdout_2026:extra_dreyeja01:2026",
@@ -19785,7 +20365,9 @@
       "war_3yr_avg": 1.28,
       "war_trend": 0.0,
       "career_WAR": 1.28
-    }
+    },
+    "bbref_id": "dreyeja01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/dreyeja01.shtml"
   },
   {
     "id": "holdout_2026:extra_joycebe01:2026",
@@ -19853,7 +20435,9 @@
       "war_3yr_avg": 0.45,
       "war_trend": -0.76,
       "career_WAR": 1.35
-    }
+    },
+    "bbref_id": "joycebe01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/joycebe01.shtml"
   },
   {
     "id": "holdout_2026:extra_milleer01:2026",
@@ -19921,7 +20505,9 @@
       "war_3yr_avg": 1.015,
       "war_trend": 0.595,
       "career_WAR": 2.03
-    }
+    },
+    "bbref_id": "milleer01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/milleer01.shtml"
   },
   {
     "id": "holdout_2026:extra_rodrigr01:2026",
@@ -19989,7 +20575,9 @@
       "war_3yr_avg": 1.26,
       "war_trend": 0.36,
       "career_WAR": 2.52
-    }
+    },
+    "bbref_id": "rodrigr01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rodrigr01.shtml"
   },
   {
     "id": "holdout_2026:extra_sheehem01:2026",
@@ -20057,7 +20645,9 @@
       "war_3yr_avg": 0.68,
       "war_trend": 0.41,
       "career_WAR": 1.36
-    }
+    },
+    "bbref_id": "sheehem01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sheehem01.shtml"
   },
   {
     "id": "holdout_2026:extra_walkery01:2026",
@@ -20125,7 +20715,9 @@
       "war_3yr_avg": 1.28,
       "war_trend": -1.16,
       "career_WAR": 3.84
-    }
+    },
+    "bbref_id": "walkery01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/walkery01.shtml"
   },
   {
     "id": "holdout_2026:nanceto01:2026",
@@ -20193,7 +20785,9 @@
       "war_3yr_avg": 0.2433,
       "war_trend": 0.3467,
       "career_WAR": 0.08
-    }
+    },
+    "bbref_id": "nanceto01",
+    "bbref_url": "https://www.baseball-reference.com/players/n/nanceto01.shtml"
   },
   {
     "id": "holdout_2026:estraje01:2026",
@@ -20261,7 +20855,9 @@
       "war_3yr_avg": 0.7267,
       "war_trend": 0.3833,
       "career_WAR": 2.26
-    }
+    },
+    "bbref_id": "estraje01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/estraje01.shtml"
   },
   {
     "id": "holdout_2026:gaddihu01:2026",
@@ -20329,7 +20925,9 @@
       "war_3yr_avg": 1.2833,
       "war_trend": -0.2033,
       "career_WAR": 3.18
-    }
+    },
+    "bbref_id": "gaddihu01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gaddihu01.shtml"
   },
   {
     "id": "holdout_2026:extra_vasqura02:2026",
@@ -20397,7 +20995,9 @@
       "war_3yr_avg": 1.2267,
       "war_trend": 0.9333,
       "career_WAR": 3.68
-    }
+    },
+    "bbref_id": "vasqura02",
+    "bbref_url": "https://www.baseball-reference.com/players/v/vasqura02.shtml"
   },
   {
     "id": "holdout_2026:extra_palenda01:2026",
@@ -20465,7 +21065,9 @@
       "war_3yr_avg": 0.1933,
       "war_trend": 0.4367,
       "career_WAR": 0.58
-    }
+    },
+    "bbref_id": "palenda01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/palenda01.shtml"
   },
   {
     "id": "holdout_2026:extra_bidoos01:2026",
@@ -20533,7 +21135,9 @@
       "war_3yr_avg": 0.3167,
       "war_trend": -0.7367,
       "career_WAR": 0.95
-    }
+    },
+    "bbref_id": "bidoos01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bidoos01.shtml"
   },
   {
     "id": "holdout_2026:marinro01:2026",
@@ -20601,7 +21205,9 @@
       "war_3yr_avg": 0.2867,
       "war_trend": 0.0433,
       "career_WAR": 2.07
-    }
+    },
+    "bbref_id": "marinro01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/marinro01.shtml"
   },
   {
     "id": "holdout_2026:weissgr01:2026",
@@ -20669,7 +21275,9 @@
       "war_3yr_avg": 0.5633,
       "war_trend": 0.4467,
       "career_WAR": 1.42
-    }
+    },
+    "bbref_id": "weissgr01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/weissgr01.shtml"
   },
   {
     "id": "holdout_2026:extra_mlodzca01:2026",
@@ -20737,7 +21345,9 @@
       "war_3yr_avg": 0.9833,
       "war_trend": 0.4467,
       "career_WAR": 2.95
-    }
+    },
+    "bbref_id": "mlodzca01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mlodzca01.shtml"
   },
   {
     "id": "holdout_2026:extra_myersto01:2026",
@@ -20805,7 +21415,9 @@
       "war_3yr_avg": 1.625,
       "war_trend": -1.015,
       "career_WAR": 3.25
-    }
+    },
+    "bbref_id": "myersto01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/myersto01.shtml"
   },
   {
     "id": "holdout_2026:extra_kerkeor01:2026",
@@ -20873,7 +21485,9 @@
       "war_3yr_avg": 0.88,
       "war_trend": 0.05,
       "career_WAR": 2.64
-    }
+    },
+    "bbref_id": "kerkeor01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kerkeor01.shtml"
   },
   {
     "id": "holdout_2026:extra_erceglu01:2026",
@@ -20941,7 +21555,9 @@
       "war_3yr_avg": 0.8933,
       "war_trend": 0.5667,
       "career_WAR": 2.68
-    }
+    },
+    "bbref_id": "erceglu01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/erceglu01.shtml"
   },
   {
     "id": "holdout_2026:blancro01:2026",
@@ -21009,7 +21625,9 @@
       "war_3yr_avg": 1.85,
       "war_trend": -1.21,
       "career_WAR": 5.39
-    }
+    },
+    "bbref_id": "blancro01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/blancro01.shtml"
   },
   {
     "id": "holdout_2026:extra_bradlta01:2026",
@@ -21077,7 +21695,9 @@
       "war_3yr_avg": 0.27,
       "war_trend": -0.81,
       "career_WAR": 0.81
-    }
+    },
+    "bbref_id": "bradlta01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bradlta01.shtml"
   },
   {
     "id": "holdout_2026:extra_camerno01:2026",
@@ -21145,7 +21765,9 @@
       "war_3yr_avg": 3.78,
       "war_trend": 0.0,
       "career_WAR": 3.78
-    }
+    },
+    "bbref_id": "camerno01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/camerno01.shtml"
   },
   {
     "id": "holdout_2026:extra_jonesja09:2026",
@@ -21213,7 +21835,9 @@
       "war_3yr_avg": 1.64,
       "war_trend": 0.0,
       "career_WAR": 1.64
-    }
+    },
+    "bbref_id": "jonesja09",
+    "bbref_url": "https://www.baseball-reference.com/players/j/jonesja09.shtml"
   },
   {
     "id": "holdout_2026:extra_schlica01:2026",
@@ -21281,7 +21905,9 @@
       "war_3yr_avg": 2.05,
       "war_trend": 0.0,
       "career_WAR": 2.05
-    }
+    },
+    "bbref_id": "schlica01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/schlica01.shtml"
   },
   {
     "id": "holdout_2026:extra_herriti01:2026",
@@ -21349,7 +21975,9 @@
       "war_3yr_avg": 0.4433,
       "war_trend": -0.6833,
       "career_WAR": 1.33
-    }
+    },
+    "bbref_id": "herriti01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/herriti01.shtml"
   },
   {
     "id": "holdout_2026:extra_brownbe02:2026",
@@ -21417,7 +22045,9 @@
       "war_3yr_avg": -0.33,
       "war_trend": -1.21,
       "career_WAR": -0.66
-    }
+    },
+    "bbref_id": "brownbe02",
+    "bbref_url": "https://www.baseball-reference.com/players/b/brownbe02.shtml"
   },
   {
     "id": "holdout_2026:extra_garciro04:2026",
@@ -21485,7 +22115,9 @@
       "war_3yr_avg": 0.25,
       "war_trend": 0.22,
       "career_WAR": 0.75
-    }
+    },
+    "bbref_id": "garciro04",
+    "bbref_url": "https://www.baseball-reference.com/players/g/garciro04.shtml"
   },
   {
     "id": "holdout_2026:buttojo01:2026",
@@ -21553,7 +22185,9 @@
       "war_3yr_avg": 1.18,
       "war_trend": -0.65,
       "career_WAR": 3.25
-    }
+    },
+    "bbref_id": "buttojo01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/buttojo01.shtml"
   },
   {
     "id": "holdout_2026:criswco01:2026",
@@ -21621,7 +22255,9 @@
       "war_3yr_avg": 0.01,
       "war_trend": -0.11,
       "career_WAR": -0.02
-    }
+    },
+    "bbref_id": "criswco01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/criswco01.shtml"
   },
   {
     "id": "holdout_2026:extra_abbotan01:2026",
@@ -21689,7 +22325,9 @@
       "war_3yr_avg": 3.8133,
       "war_trend": 1.5867,
       "career_WAR": 11.44
-    }
+    },
+    "bbref_id": "abbotan01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/abbotan01.shtml"
   },
   {
     "id": "holdout_2026:extra_bachmsa01:2026",
@@ -21757,7 +22395,9 @@
       "war_3yr_avg": 0.08,
       "war_trend": -0.35,
       "career_WAR": 0.16
-    }
+    },
+    "bbref_id": "bachmsa01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bachmsa01.shtml"
   },
   {
     "id": "holdout_2026:extra_caspabe01:2026",
@@ -21825,7 +22465,9 @@
       "war_3yr_avg": -0.055,
       "war_trend": -0.215,
       "career_WAR": -0.11
-    }
+    },
+    "bbref_id": "caspabe01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/caspabe01.shtml"
   },
   {
     "id": "holdout_2026:extra_holmegr01:2026",
@@ -21893,7 +22535,9 @@
       "war_3yr_avg": 1.275,
       "war_trend": 0.145,
       "career_WAR": 2.55
-    }
+    },
+    "bbref_id": "holmegr01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/holmegr01.shtml"
   },
   {
     "id": "holdout_2026:extra_kochaja01:2026",
@@ -21961,7 +22605,9 @@
       "war_3yr_avg": -0.445,
       "war_trend": -1.195,
       "career_WAR": -0.89
-    }
+    },
+    "bbref_id": "kochaja01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kochaja01.shtml"
   },
   {
     "id": "holdout_2026:extra_millebo06:2026",
@@ -22029,7 +22675,9 @@
       "war_3yr_avg": -0.08,
       "war_trend": -0.25,
       "career_WAR": -0.24
-    }
+    },
+    "bbref_id": "millebo06",
+    "bbref_url": "https://www.baseball-reference.com/players/m/millebo06.shtml"
   },
   {
     "id": "holdout_2026:extra_rouppla01:2026",
@@ -22097,7 +22745,9 @@
       "war_3yr_avg": 0.74,
       "war_trend": 0.1,
       "career_WAR": 1.48
-    }
+    },
+    "bbref_id": "rouppla01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rouppla01.shtml"
   },
   {
     "id": "holdout_2026:extra_sasakro01:2026",
@@ -22165,7 +22815,9 @@
       "war_3yr_avg": 0.22,
       "war_trend": 0.0,
       "career_WAR": 0.22
-    }
+    },
+    "bbref_id": "sasakro01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sasakro01.shtml"
   },
   {
     "id": "holdout_2026:extra_smithaj01:2026",
@@ -22233,7 +22885,9 @@
       "war_3yr_avg": 0.2767,
       "war_trend": 0.1433,
       "career_WAR": 0.83
-    }
+    },
+    "bbref_id": "smithaj01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/smithaj01.shtml"
   },
   {
     "id": "holdout_2026:extra_willibr02:2026",
@@ -22301,7 +22955,9 @@
       "war_3yr_avg": 0.935,
       "war_trend": -0.685,
       "career_WAR": 1.87
-    }
+    },
+    "bbref_id": "willibr02",
+    "bbref_url": "https://www.baseball-reference.com/players/w/willibr02.shtml"
   },
   {
     "id": "holdout_2026:extra_winnke01:2026",
@@ -22369,7 +23025,9 @@
       "war_3yr_avg": -0.2433,
       "war_trend": 0.2833,
       "career_WAR": -0.73
-    }
+    },
+    "bbref_id": "winnke01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/winnke01.shtml"
   },
   {
     "id": "holdout_2026:extra_wolfrgr01:2026",
@@ -22437,7 +23095,9 @@
       "war_3yr_avg": -0.39,
       "war_trend": 0.0,
       "career_WAR": -0.39
-    }
+    },
+    "bbref_id": "wolfrgr01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/wolfrgr01.shtml"
   },
   {
     "id": "holdout_2026:nardian01:2026",
@@ -22505,7 +23165,9 @@
       "war_3yr_avg": 0.5233,
       "war_trend": -0.5233,
       "career_WAR": 1.57
-    }
+    },
+    "bbref_id": "nardian01",
+    "bbref_url": "https://www.baseball-reference.com/players/n/nardian01.shtml"
   },
   {
     "id": "holdout_2026:sanmare01:2026",
@@ -22573,7 +23235,9 @@
       "war_3yr_avg": -0.3233,
       "war_trend": 0.3333,
       "career_WAR": -0.37
-    }
+    },
+    "bbref_id": "sanmare01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sanmare01.shtml"
   },
   {
     "id": "holdout_2026:seaboco01:2026",
@@ -22641,7 +23305,9 @@
       "war_3yr_avg": -0.7533,
       "war_trend": 0.7933,
       "career_WAR": -2.26
-    }
+    },
+    "bbref_id": "seaboco01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/seaboco01.shtml"
   },
   {
     "id": "holdout_2026:silsech01:2026",
@@ -22709,7 +23375,9 @@
       "war_3yr_avg": 0.3433,
       "war_trend": 0.0567,
       "career_WAR": 0.58
-    }
+    },
+    "bbref_id": "silsech01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/silsech01.shtml"
   },
   {
     "id": "holdout_2026:extra_kingbr02:2026",
@@ -22777,7 +23445,9 @@
       "war_3yr_avg": 1.12,
       "war_trend": 0.48,
       "career_WAR": 2.24
-    }
+    },
+    "bbref_id": "kingbr02",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kingbr02.shtml"
   },
   {
     "id": "holdout_2026:extra_perezeu02:2026",
@@ -22845,7 +23515,9 @@
       "war_3yr_avg": 1.905,
       "war_trend": -0.815,
       "career_WAR": 3.81
-    }
+    },
+    "bbref_id": "perezeu02",
+    "bbref_url": "https://www.baseball-reference.com/players/p/perezeu02.shtml"
   },
   {
     "id": "holdout_2026:martida03:2026",
@@ -22913,7 +23585,9 @@
       "war_3yr_avg": 0.8367,
       "war_trend": 0.7633,
       "career_WAR": 2.51
-    }
+    },
+    "bbref_id": "martida03",
+    "bbref_url": "https://www.baseball-reference.com/players/m/martida03.shtml"
   },
   {
     "id": "holdout_2026:extra_uribeab01:2026",
@@ -22981,7 +23655,9 @@
       "war_3yr_avg": 1.09,
       "war_trend": 1.65,
       "career_WAR": 3.27
-    }
+    },
+    "bbref_id": "uribeab01",
+    "bbref_url": "https://www.baseball-reference.com/players/u/uribeab01.shtml"
   },
   {
     "id": "holdout_2026:extra_waldrhu01:2026",
@@ -23049,7 +23725,9 @@
       "war_3yr_avg": 0.385,
       "war_trend": 0.985,
       "career_WAR": 0.77
-    }
+    },
+    "bbref_id": "waldrhu01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/waldrhu01.shtml"
   },
   {
     "id": "holdout_2026:junkja01:2026",
@@ -23117,7 +23795,9 @@
       "war_3yr_avg": 0.2733,
       "war_trend": 0.7067,
       "career_WAR": 0.7
-    }
+    },
+    "bbref_id": "junkja01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/junkja01.shtml"
   },
   {
     "id": "holdout_2026:extra_leasujo01:2026",
@@ -23185,7 +23865,9 @@
       "war_3yr_avg": 0.185,
       "war_trend": 0.555,
       "career_WAR": 0.37
-    }
+    },
+    "bbref_id": "leasujo01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/leasujo01.shtml"
   },
   {
     "id": "holdout_2026:extra_murphch01:2026",
@@ -23253,7 +23935,9 @@
       "war_3yr_avg": 0.3,
       "war_trend": 0.2,
       "career_WAR": 0.6
-    }
+    },
+    "bbref_id": "murphch01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/murphch01.shtml"
   },
   {
     "id": "holdout_2026:extra_fluhama01:2026",
@@ -23321,7 +24005,9 @@
       "war_3yr_avg": 0.15,
       "war_trend": 0.0,
       "career_WAR": 0.15
-    }
+    },
+    "bbref_id": "fluhama01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/fluhama01.shtml"
   },
   {
     "id": "holdout_2026:extra_waldrma01:2026",
@@ -23389,7 +24075,9 @@
       "war_3yr_avg": 0.33,
       "war_trend": -0.41,
       "career_WAR": 0.99
-    }
+    },
+    "bbref_id": "waldrma01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/waldrma01.shtml"
   },
   {
     "id": "holdout_2026:extra_cantijo01:2026",
@@ -23457,7 +24145,9 @@
       "war_3yr_avg": 0.615,
       "war_trend": 0.725,
       "career_WAR": 1.23
-    }
+    },
+    "bbref_id": "cantijo01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/cantijo01.shtml"
   },
   {
     "id": "holdout_2026:extra_fishebr02:2026",
@@ -23525,7 +24215,9 @@
       "war_3yr_avg": 1.42,
       "war_trend": 0.0,
       "career_WAR": 1.42
-    }
+    },
+    "bbref_id": "fishebr02",
+    "bbref_url": "https://www.baseball-reference.com/players/f/fishebr02.shtml"
   },
   {
     "id": "holdout_2026:extra_patrich01:2026",
@@ -23593,7 +24285,9 @@
       "war_3yr_avg": 1.97,
       "war_trend": 0.0,
       "career_WAR": 1.97
-    }
+    },
+    "bbref_id": "patrich01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/patrich01.shtml"
   },
   {
     "id": "holdout_2026:woodssi01:2026",
@@ -23661,7 +24355,9 @@
       "war_3yr_avg": 1.34,
       "war_trend": 0.76,
       "career_WAR": 3.96
-    }
+    },
+    "bbref_id": "woodssi01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/woodssi01.shtml"
   },
   {
     "id": "holdout_2026:extra_hurtebr01:2026",
@@ -23729,7 +24425,9 @@
       "war_3yr_avg": 0.99,
       "war_trend": -0.34,
       "career_WAR": 1.98
-    }
+    },
+    "bbref_id": "hurtebr01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hurtebr01.shtml"
   },
   {
     "id": "holdout_2026:extra_ceccosl01:2026",
@@ -23797,7 +24495,9 @@
       "war_3yr_avg": -0.0267,
       "war_trend": 0.7567,
       "career_WAR": -0.08
-    }
+    },
+    "bbref_id": "ceccosl01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/ceccosl01.shtml"
   },
   {
     "id": "holdout_2026:extra_leahyky01:2026",
@@ -23865,7 +24565,9 @@
       "war_3yr_avg": 0.4767,
       "war_trend": 1.0433,
       "career_WAR": 1.43
-    }
+    },
+    "bbref_id": "leahyky01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/leahyky01.shtml"
   },
   {
     "id": "holdout_2026:koenija01:2026",
@@ -23933,7 +24635,9 @@
       "war_3yr_avg": 0.9867,
       "war_trend": 0.6233,
       "career_WAR": 2.96
-    }
+    },
+    "bbref_id": "koenija01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/koenija01.shtml"
   },
   {
     "id": "holdout_2026:extra_ashcrbr01:2026",
@@ -24001,7 +24705,9 @@
       "war_3yr_avg": 1.99,
       "war_trend": 0.0,
       "career_WAR": 1.99
-    }
+    },
+    "bbref_id": "ashcrbr01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/ashcrbr01.shtml"
   },
   {
     "id": "holdout_2026:obrieri01:2026",
@@ -24069,7 +24775,9 @@
       "war_3yr_avg": 0.37,
       "war_trend": 1.15,
       "career_WAR": 1.01
-    }
+    },
+    "bbref_id": "obrieri01",
+    "bbref_url": "https://www.baseball-reference.com/players/o/obrieri01.shtml"
   },
   {
     "id": "holdout_2026:extra_fundeko01:2026",
@@ -24137,7 +24845,9 @@
       "war_3yr_avg": 0.3333,
       "war_trend": 0.4367,
       "career_WAR": 1.0
-    }
+    },
+    "bbref_id": "fundeko01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/fundeko01.shtml"
   },
   {
     "id": "holdout_2026:mattsis01:2026",
@@ -24205,7 +24915,9 @@
       "war_3yr_avg": 0.5133,
       "war_trend": 1.0167,
       "career_WAR": 1.54
-    }
+    },
+    "bbref_id": "mattsis01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mattsis01.shtml"
   },
   {
     "id": "holdout_2026:extra_leiteja01:2026",
@@ -24273,7 +24985,9 @@
       "war_3yr_avg": -0.615,
       "war_trend": 1.035,
       "career_WAR": -1.23
-    }
+    },
+    "bbref_id": "leiteja01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/leiteja01.shtml"
   },
   {
     "id": "holdout_2026:extra_phillty01:2026",
@@ -24341,7 +25055,9 @@
       "war_3yr_avg": 0.56,
       "war_trend": 1.13,
       "career_WAR": 1.12
-    }
+    },
+    "bbref_id": "phillty01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/phillty01.shtml"
   },
   {
     "id": "holdout_2026:rodrima01:2026",
@@ -24409,7 +25125,9 @@
       "war_3yr_avg": 0.73,
       "war_trend": 0.11,
       "career_WAR": 1.32
-    }
+    },
+    "bbref_id": "rodrima01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rodrima01.shtml"
   },
   {
     "id": "holdout_2026:latzja01:2026",
@@ -24477,7 +25195,9 @@
       "war_3yr_avg": 0.6033,
       "war_trend": 0.8167,
       "career_WAR": 1.77
-    }
+    },
+    "bbref_id": "latzja01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/latzja01.shtml"
   },
   {
     "id": "holdout_2026:extra_soriage01:2026",
@@ -24545,7 +25265,9 @@
       "war_3yr_avg": -0.3833,
       "war_trend": -0.6967,
       "career_WAR": -1.15
-    }
+    },
+    "bbref_id": "soriage01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/soriage01.shtml"
   },
   {
     "id": "holdout_2026:extra_hancoem01:2026",
@@ -24613,7 +25335,9 @@
       "war_3yr_avg": -0.19,
       "war_trend": 0.06,
       "career_WAR": -0.57
-    }
+    },
+    "bbref_id": "hancoem01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hancoem01.shtml"
   },
   {
     "id": "holdout_2026:extra_kolekst01:2026",
@@ -24681,7 +25405,9 @@
       "war_3yr_avg": 0.855,
       "war_trend": 1.065,
       "career_WAR": 1.71
-    }
+    },
+    "bbref_id": "kolekst01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kolekst01.shtml"
   },
   {
     "id": "holdout_2026:extra_burkese01:2026",
@@ -24749,7 +25475,9 @@
       "war_3yr_avg": 0.935,
       "war_trend": 0.015,
       "career_WAR": 1.87
-    }
+    },
+    "bbref_id": "burkese01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/burkese01.shtml"
   },
   {
     "id": "holdout_2026:extra_bradfco01:2026",
@@ -24817,7 +25545,9 @@
       "war_3yr_avg": 0.41,
       "war_trend": 0.46,
       "career_WAR": 0.82
-    }
+    },
+    "bbref_id": "bradfco01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bradfco01.shtml"
   },
   {
     "id": "holdout_2026:extra_montgma01:2026",
@@ -24885,7 +25615,9 @@
       "war_3yr_avg": -0.27,
       "war_trend": -0.62,
       "career_WAR": -0.54
-    }
+    },
+    "bbref_id": "montgma01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/montgma01.shtml"
   },
   {
     "id": "holdout_2026:extra_andergr01:2026",
@@ -24953,7 +25685,9 @@
       "war_3yr_avg": -0.3767,
       "war_trend": 0.6567,
       "career_WAR": -1.13
-    }
+    },
+    "bbref_id": "andergr01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/andergr01.shtml"
   },
   {
     "id": "holdout_2026:extra_headrbr01:2026",
@@ -25021,7 +25755,9 @@
       "war_3yr_avg": 0.04,
       "war_trend": 0.3,
       "career_WAR": 0.12
-    }
+    },
+    "bbref_id": "headrbr01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/headrbr01.shtml"
   },
   {
     "id": "holdout_2026:extra_petermi01:2026",
@@ -25089,7 +25825,9 @@
       "war_3yr_avg": -0.075,
       "war_trend": 0.185,
       "career_WAR": -0.15
-    }
+    },
+    "bbref_id": "petermi01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/petermi01.shtml"
   },
   {
     "id": "holdout_2026:extra_nunezde01:2026",
@@ -25157,7 +25895,9 @@
       "war_3yr_avg": 0.41,
       "war_trend": -0.39,
       "career_WAR": 0.82
-    }
+    },
+    "bbref_id": "nunezde01",
+    "bbref_url": "https://www.baseball-reference.com/players/n/nunezde01.shtml"
   },
   {
     "id": "holdout_2026:extra_sabroer01:2026",
@@ -25225,7 +25965,9 @@
       "war_3yr_avg": 0.685,
       "war_trend": 0.085,
       "career_WAR": 1.37
-    }
+    },
+    "bbref_id": "sabroer01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sabroer01.shtml"
   },
   {
     "id": "holdout_2026:extra_bachala01:2026",
@@ -25293,7 +26035,9 @@
       "war_3yr_avg": 0.325,
       "war_trend": 0.295,
       "career_WAR": 0.65
-    }
+    },
+    "bbref_id": "bachala01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bachala01.shtml"
   },
   {
     "id": "holdout_2026:extra_britojh01:2026",
@@ -25361,7 +26105,9 @@
       "war_3yr_avg": 0.435,
       "war_trend": -0.245,
       "career_WAR": 0.87
-    }
+    },
+    "bbref_id": "britojh01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/britojh01.shtml"
   },
   {
     "id": "holdout_2026:extra_mcleano01:2026",
@@ -25429,7 +26175,9 @@
       "war_3yr_avg": 1.81,
       "war_trend": 0.0,
       "career_WAR": 1.81
-    }
+    },
+    "bbref_id": "mcleano01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mcleano01.shtml"
   },
   {
     "id": "holdout_2026:extra_slateju01:2026",
@@ -25497,7 +26245,9 @@
       "war_3yr_avg": 0.295,
       "war_trend": -0.525,
       "career_WAR": 0.59
-    }
+    },
+    "bbref_id": "slateju01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/slateju01.shtml"
   },
   {
     "id": "holdout_2026:extra_blubaaj01:2026",
@@ -25565,7 +26315,9 @@
       "war_3yr_avg": 0.7,
       "war_trend": 0.0,
       "career_WAR": 0.7
-    }
+    },
+    "bbref_id": "blubaaj01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/blubaaj01.shtml"
   },
   {
     "id": "holdout_2026:extra_vargaca01:2026",
@@ -25633,7 +26385,9 @@
       "war_3yr_avg": -0.005,
       "war_trend": -0.005,
       "career_WAR": -0.01
-    }
+    },
+    "bbref_id": "vargaca01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/vargaca01.shtml"
   },
   {
     "id": "holdout_2026:extra_fuentdi01:2026",
@@ -25701,7 +26455,9 @@
       "war_3yr_avg": -0.92,
       "war_trend": 0.0,
       "career_WAR": -0.92
-    }
+    },
+    "bbref_id": "fuentdi01",
+    "bbref_url": "https://www.baseball-reference.com/players/f/fuentdi01.shtml"
   },
   {
     "id": "holdout_2026:extra_henried01:2026",
@@ -25769,7 +26525,9 @@
       "war_3yr_avg": 0.275,
       "war_trend": 0.185,
       "career_WAR": 0.55
-    }
+    },
+    "bbref_id": "henried01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/henried01.shtml"
   },
   {
     "id": "holdout_2026:extra_johnsry01:2026",
@@ -25837,7 +26595,9 @@
       "war_3yr_avg": -0.79,
       "war_trend": 0.0,
       "career_WAR": -0.79
-    }
+    },
+    "bbref_id": "johnsry01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/johnsry01.shtml"
   },
   {
     "id": "holdout_2026:extra_kleinwi01:2026",
@@ -25905,7 +26665,9 @@
       "war_3yr_avg": -0.095,
       "war_trend": 0.255,
       "career_WAR": -0.19
-    }
+    },
+    "bbref_id": "kleinwi01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kleinwi01.shtml"
   },
   {
     "id": "holdout_2026:extra_knackla01:2026",
@@ -25973,7 +26735,9 @@
       "war_3yr_avg": 0.445,
       "war_trend": -0.575,
       "career_WAR": 0.89
-    }
+    },
+    "bbref_id": "knackla01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/knackla01.shtml"
   },
   {
     "id": "holdout_2026:extra_lowderh01:2026",
@@ -26041,7 +26805,9 @@
       "war_3yr_avg": 1.92,
       "war_trend": 0.0,
       "career_WAR": 1.92
-    }
+    },
+    "bbref_id": "lowderh01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lowderh01.shtml"
   },
   {
     "id": "holdout_2026:extra_vodnivi01:2026",
@@ -26109,7 +26875,9 @@
       "war_3yr_avg": 0.8267,
       "war_trend": 0.9533,
       "career_WAR": 2.48
-    }
+    },
+    "bbref_id": "vodnivi01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/vodnivi01.shtml"
   },
   {
     "id": "holdout_2026:extra_wroblju01:2026",
@@ -26177,7 +26945,9 @@
       "war_3yr_avg": -0.185,
       "war_trend": 0.135,
       "career_WAR": -0.37
-    }
+    },
+    "bbref_id": "wroblju01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/wroblju01.shtml"
   },
   {
     "id": "holdout_2026:moranjo01:2026",
@@ -26245,7 +27015,9 @@
       "war_3yr_avg": 0.1733,
       "war_trend": -0.2433,
       "career_WAR": 0.3
-    }
+    },
+    "bbref_id": "moranjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/moranjo01.shtml"
   },
   {
     "id": "holdout_2026:extra_earlyco01:2026",
@@ -26313,7 +27085,9 @@
       "war_3yr_avg": 0.58,
       "war_trend": 0.0,
       "career_WAR": 0.58
-    }
+    },
+    "bbref_id": "earlyco01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/earlyco01.shtml"
   },
   {
     "id": "holdout_2026:extra_rockeku01:2026",
@@ -26381,7 +27155,9 @@
       "war_3yr_avg": -0.525,
       "war_trend": -0.515,
       "career_WAR": -1.05
-    }
+    },
+    "bbref_id": "rockeku01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rockeku01.shtml"
   },
   {
     "id": "holdout_2026:extra_yesavtr01:2026",
@@ -26449,7 +27225,9 @@
       "war_3yr_avg": 0.31,
       "war_trend": 0.0,
       "career_WAR": 0.31
-    }
+    },
+    "bbref_id": "yesavtr01",
+    "bbref_url": "https://www.baseball-reference.com/players/y/yesavtr01.shtml"
   },
   {
     "id": "holdout_2026:extra_messipa01:2026",
@@ -26517,7 +27295,9 @@
       "war_3yr_avg": 1.17,
       "war_trend": 0.0,
       "career_WAR": 1.17
-    }
+    },
+    "bbref_id": "messipa01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/messipa01.shtml"
   },
   {
     "id": "holdout_2026:extra_misioja01:2026",
@@ -26585,7 +27365,9 @@
       "war_3yr_avg": 0.51,
       "war_trend": 0.0,
       "career_WAR": 0.51
-    }
+    },
+    "bbref_id": "misioja01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/misioja01.shtml"
   },
   {
     "id": "holdout_2026:extra_englema01:2026",
@@ -26653,7 +27435,9 @@
       "war_3yr_avg": -0.2033,
       "war_trend": 0.4633,
       "career_WAR": -0.61
-    }
+    },
+    "bbref_id": "englema01",
+    "bbref_url": "https://www.baseball-reference.com/players/e/englema01.shtml"
   },
   {
     "id": "holdout_2026:extra_morgada01:2026",
@@ -26721,7 +27505,9 @@
       "war_3yr_avg": 1.14,
       "war_trend": 0.0,
       "career_WAR": 1.14
-    }
+    },
+    "bbref_id": "morgada01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/morgada01.shtml"
   },
   {
     "id": "holdout_2026:extra_winnco01:2026",
@@ -26789,7 +27575,9 @@
       "war_3yr_avg": 0.305,
       "war_trend": 0.765,
       "career_WAR": 0.61
-    }
+    },
+    "bbref_id": "winnco01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/winnco01.shtml"
   },
   {
     "id": "holdout_2026:halldl01:2026",
@@ -26857,7 +27645,9 @@
       "war_3yr_avg": 0.22,
       "war_trend": 0.4,
       "career_WAR": 0.45
-    }
+    },
+    "bbref_id": "halldl01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/halldl01.shtml"
   },
   {
     "id": "holdout_2026:extra_legumca01:2026",
@@ -26925,7 +27715,9 @@
       "war_3yr_avg": -0.47,
       "war_trend": -0.44,
       "career_WAR": -1.41
-    }
+    },
+    "bbref_id": "legumca01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/legumca01.shtml"
   },
   {
     "id": "holdout_2026:extra_taylogr02:2026",
@@ -26993,7 +27785,9 @@
       "war_3yr_avg": 0.06,
       "war_trend": 0.0,
       "career_WAR": 0.06
-    }
+    },
+    "bbref_id": "taylogr02",
+    "bbref_url": "https://www.baseball-reference.com/players/t/taylogr02.shtml"
   },
   {
     "id": "holdout_2026:extra_dobbihu01:2026",
@@ -27061,7 +27855,9 @@
       "war_3yr_avg": 0.36,
       "war_trend": 0.0,
       "career_WAR": 0.36
-    }
+    },
+    "bbref_id": "dobbihu01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/dobbihu01.shtml"
   },
   {
     "id": "holdout_2026:extra_roycrch01:2026",
@@ -27129,7 +27925,9 @@
       "war_3yr_avg": -0.485,
       "war_trend": -0.415,
       "career_WAR": -0.97
-    }
+    },
+    "bbref_id": "roycrch01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/roycrch01.shtml"
   },
   {
     "id": "holdout_2026:extra_wicksjo01:2026",
@@ -27197,7 +27995,9 @@
       "war_3yr_avg": -0.1733,
       "war_trend": -0.1967,
       "career_WAR": -0.52
-    }
+    },
+    "bbref_id": "wicksjo01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/wicksjo01.shtml"
   },
   {
     "id": "holdout_2026:extra_tengka01:2026",
@@ -27265,7 +28065,9 @@
       "war_3yr_avg": -0.405,
       "war_trend": -0.135,
       "career_WAR": -0.81
-    }
+    },
+    "bbref_id": "tengka01",
+    "bbref_url": "https://www.baseball-reference.com/players/t/tengka01.shtml"
   },
   {
     "id": "holdout_2026:extra_harriky01:2026",
@@ -27333,7 +28135,9 @@
       "war_3yr_avg": 0.4833,
       "war_trend": 0.0467,
       "career_WAR": 1.45
-    }
+    },
+    "bbref_id": "harriky01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/harriky01.shtml"
   },
   {
     "id": "holdout_2026:extra_hiralya01:2026",
@@ -27401,7 +28205,9 @@
       "war_3yr_avg": -0.2,
       "war_trend": 0.0,
       "career_WAR": -0.2
-    }
+    },
+    "bbref_id": "hiralya01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hiralya01.shtml"
   },
   {
     "id": "holdout_2026:extra_orzeer01:2026",
@@ -27469,7 +28275,9 @@
       "war_3yr_avg": 0.225,
       "war_trend": 0.415,
       "career_WAR": 0.45
-    }
+    },
+    "bbref_id": "orzeer01",
+    "bbref_url": "https://www.baseball-reference.com/players/o/orzeer01.shtml"
   },
   {
     "id": "holdout_2026:extra_svansma01:2026",
@@ -27537,7 +28345,9 @@
       "war_3yr_avg": 1.72,
       "war_trend": 0.0,
       "career_WAR": 1.72
-    }
+    },
+    "bbref_id": "svansma01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/svansma01.shtml"
   },
   {
     "id": "holdout_2026:extra_meltotr01:2026",
@@ -27605,7 +28415,9 @@
       "war_3yr_avg": 0.96,
       "war_trend": 0.0,
       "career_WAR": 0.96
-    }
+    },
+    "bbref_id": "meltotr01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/meltotr01.shtml"
   },
   {
     "id": "holdout_2026:extra_varlagu01:2026",
@@ -27673,7 +28485,9 @@
       "war_3yr_avg": -0.01,
       "war_trend": 0.35,
       "career_WAR": -0.02
-    }
+    },
+    "bbref_id": "varlagu01",
+    "bbref_url": "https://www.baseball-reference.com/players/v/varlagu01.shtml"
   },
   {
     "id": "holdout_2026:extra_beetecl01:2026",
@@ -27741,7 +28555,9 @@
       "war_3yr_avg": 0.16,
       "war_trend": 0.15,
       "career_WAR": 0.32
-    }
+    },
+    "bbref_id": "beetecl01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/beetecl01.shtml"
   },
   {
     "id": "holdout_2026:extra_lordbr02:2026",
@@ -27809,7 +28625,9 @@
       "war_3yr_avg": 1.63,
       "war_trend": 0.0,
       "career_WAR": 1.63
-    }
+    },
+    "bbref_id": "lordbr02",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lordbr02.shtml"
   },
   {
     "id": "holdout_2026:extra_morilju02:2026",
@@ -27877,7 +28695,9 @@
       "war_3yr_avg": 0.15,
       "war_trend": 0.0,
       "career_WAR": 0.15
-    }
+    },
+    "bbref_id": "morilju02",
+    "bbref_url": "https://www.baseball-reference.com/players/m/morilju02.shtml"
   },
   {
     "id": "holdout_2026:extra_backhky01:2026",
@@ -27945,7 +28765,9 @@
       "war_3yr_avg": -0.09,
       "war_trend": 0.0,
       "career_WAR": -0.09
-    }
+    },
+    "bbref_id": "backhky01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/backhky01.shtml"
   },
   {
     "id": "holdout_2026:extra_bowlajo01:2026",
@@ -28013,7 +28835,9 @@
       "war_3yr_avg": 0.0067,
       "war_trend": 0.1433,
       "career_WAR": 0.02
-    }
+    },
+    "bbref_id": "bowlajo01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/bowlajo01.shtml"
   },
   {
     "id": "holdout_2026:extra_burnsch01:2026",
@@ -28081,7 +28905,9 @@
       "war_3yr_avg": 0.23,
       "war_trend": 0.0,
       "career_WAR": 0.23
-    }
+    },
+    "bbref_id": "burnsch01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/burnsch01.shtml"
   },
   {
     "id": "holdout_2026:extra_criswje01:2026",
@@ -28149,7 +28975,9 @@
       "war_3yr_avg": 0.61,
       "war_trend": 0.0,
       "career_WAR": 0.61
-    }
+    },
+    "bbref_id": "criswje01",
+    "bbref_url": "https://www.baseball-reference.com/players/c/criswje01.shtml"
   },
   {
     "id": "holdout_2026:extra_ginnjt01:2026",
@@ -28217,7 +29045,9 @@
       "war_3yr_avg": 0.695,
       "war_trend": 0.165,
       "career_WAR": 1.39
-    }
+    },
+    "bbref_id": "ginnjt01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/ginnjt01.shtml"
   },
   {
     "id": "holdout_2026:extra_harriho03:2026",
@@ -28285,7 +29115,9 @@
       "war_3yr_avg": 0.8767,
       "war_trend": 0.6033,
       "career_WAR": 2.63
-    }
+    },
+    "bbref_id": "harriho03",
+    "bbref_url": "https://www.baseball-reference.com/players/h/harriho03.shtml"
   },
   {
     "id": "holdout_2026:extra_lazarma01:2026",
@@ -28353,7 +29185,9 @@
       "war_3yr_avg": 0.19,
       "war_trend": 0.11,
       "career_WAR": 0.38
-    }
+    },
+    "bbref_id": "lazarma01",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lazarma01.shtml"
   },
   {
     "id": "holdout_2026:extra_peguejo01:2026",
@@ -28421,7 +29255,9 @@
       "war_3yr_avg": 0.8,
       "war_trend": 0.0,
       "career_WAR": 0.8
-    }
+    },
+    "bbref_id": "peguejo01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/peguejo01.shtml"
   },
   {
     "id": "holdout_2026:kellymi03:2026",
@@ -28489,7 +29325,9 @@
       "war_3yr_avg": 0.6067,
       "war_trend": 0.3233,
       "career_WAR": 1.9
-    }
+    },
+    "bbref_id": "kellymi03",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kellymi03.shtml"
   },
   {
     "id": "holdout_2026:extra_mcgremi01:2026",
@@ -28557,7 +29395,9 @@
       "war_3yr_avg": 0.755,
       "war_trend": -0.165,
       "career_WAR": 1.51
-    }
+    },
+    "bbref_id": "mcgremi01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mcgremi01.shtml"
   },
   {
     "id": "holdout_2026:extra_jobeja01:2026",
@@ -28625,7 +29465,9 @@
       "war_3yr_avg": 0.28,
       "war_trend": 0.15,
       "career_WAR": 0.56
-    }
+    },
+    "bbref_id": "jobeja01",
+    "bbref_url": "https://www.baseball-reference.com/players/j/jobeja01.shtml"
   },
   {
     "id": "holdout_2026:extra_boylejo01:2026",
@@ -28693,7 +29535,9 @@
       "war_3yr_avg": -0.0133,
       "war_trend": -0.1867,
       "career_WAR": -0.04
-    }
+    },
+    "bbref_id": "boylejo01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/boylejo01.shtml"
   },
   {
     "id": "holdout_2026:extra_herzdj01:2026",
@@ -28761,7 +29605,9 @@
       "war_3yr_avg": 0.84,
       "war_trend": 0.0,
       "career_WAR": 0.84
-    }
+    },
+    "bbref_id": "herzdj01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/herzdj01.shtml"
   },
   {
     "id": "holdout_2026:extra_seymoia01:2026",
@@ -28829,7 +29675,9 @@
       "war_3yr_avg": -0.1,
       "war_trend": 0.0,
       "career_WAR": -0.1
-    }
+    },
+    "bbref_id": "seymoia01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/seymoia01.shtml"
   },
   {
     "id": "holdout_2026:extra_henryco01:2026",
@@ -28897,7 +29745,9 @@
       "war_3yr_avg": 0.32,
       "war_trend": 0.0,
       "career_WAR": 0.32
-    }
+    },
+    "bbref_id": "henryco01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/henryco01.shtml"
   },
   {
     "id": "holdout_2026:extra_walstbl01:2026",
@@ -28965,7 +29815,9 @@
       "war_3yr_avg": -0.08,
       "war_trend": 0.0,
       "career_WAR": -0.08
-    }
+    },
+    "bbref_id": "walstbl01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/walstbl01.shtml"
   },
   {
     "id": "holdout_2026:extra_adamstr01:2026",
@@ -29033,7 +29885,9 @@
       "war_3yr_avg": -0.85,
       "war_trend": 0.0,
       "career_WAR": -0.85
-    }
+    },
+    "bbref_id": "adamstr01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/adamstr01.shtml"
   },
   {
     "id": "holdout_2026:extra_gomezyo01:2026",
@@ -29101,7 +29955,9 @@
       "war_3yr_avg": 0.06,
       "war_trend": -0.04,
       "career_WAR": 0.18
-    }
+    },
+    "bbref_id": "gomezyo01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/gomezyo01.shtml"
   },
   {
     "id": "holdout_2026:extra_sproabr01:2026",
@@ -29169,7 +30025,9 @@
       "war_3yr_avg": 0.15,
       "war_trend": 0.0,
       "career_WAR": 0.15
-    }
+    },
+    "bbref_id": "sproabr01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sproabr01.shtml"
   },
   {
     "id": "holdout_2026:extra_barcohu01:2026",
@@ -29237,7 +30095,9 @@
       "war_3yr_avg": 0.17,
       "war_trend": 0.0,
       "career_WAR": 0.17
-    }
+    },
+    "bbref_id": "barcohu01",
+    "bbref_url": "https://www.baseball-reference.com/players/b/barcohu01.shtml"
   },
   {
     "id": "holdout_2026:extra_rodribr01:2026",
@@ -29305,7 +30165,9 @@
       "war_3yr_avg": 0.34,
       "war_trend": 0.0,
       "career_WAR": 0.34
-    }
+    },
+    "bbref_id": "rodribr01",
+    "bbref_url": "https://www.baseball-reference.com/players/r/rodribr01.shtml"
   },
   {
     "id": "holdout_2026:extra_abelmi01:2026",
@@ -29373,7 +30235,9 @@
       "war_3yr_avg": -0.18,
       "war_trend": 0.0,
       "career_WAR": -0.18
-    }
+    },
+    "bbref_id": "abelmi01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/abelmi01.shtml"
   },
   {
     "id": "holdout_2026:extra_agnosza01:2026",
@@ -29441,7 +30305,9 @@
       "war_3yr_avg": -0.4,
       "war_trend": 0.0,
       "career_WAR": -0.4
-    }
+    },
+    "bbref_id": "agnosza01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/agnosza01.shtml"
   },
   {
     "id": "holdout_2026:extra_dollach01:2026",
@@ -29509,7 +30375,9 @@
       "war_3yr_avg": -0.39,
       "war_trend": 0.0,
       "career_WAR": -0.39
-    }
+    },
+    "bbref_id": "dollach01",
+    "bbref_url": "https://www.baseball-reference.com/players/d/dollach01.shtml"
   },
   {
     "id": "holdout_2026:extra_hillja01:2026",
@@ -29577,7 +30445,9 @@
       "war_3yr_avg": 0.245,
       "war_trend": 0.235,
       "career_WAR": 0.49
-    }
+    },
+    "bbref_id": "hillja01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hillja01.shtml"
   },
   {
     "id": "holdout_2026:extra_mejiaju01:2026",
@@ -29645,7 +30515,9 @@
       "war_3yr_avg": 0.58,
       "war_trend": 0.0,
       "career_WAR": 0.58
-    }
+    },
+    "bbref_id": "mejiaju01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/mejiaju01.shtml"
   },
   {
     "id": "holdout_2026:extra_poulipj01:2026",
@@ -29713,7 +30585,9 @@
       "war_3yr_avg": 0.43,
       "war_trend": 0.0,
       "career_WAR": 0.43
-    }
+    },
+    "bbref_id": "poulipj01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/poulipj01.shtml"
   },
   {
     "id": "holdout_2026:extra_kentza01:2026",
@@ -29781,7 +30655,9 @@
       "war_3yr_avg": 0.02,
       "war_trend": 0.0,
       "career_WAR": 0.02
-    }
+    },
+    "bbref_id": "kentza01",
+    "bbref_url": "https://www.baseball-reference.com/players/k/kentza01.shtml"
   },
   {
     "id": "holdout_2026:extra_hoffman01:2026",
@@ -29849,7 +30725,9 @@
       "war_3yr_avg": -0.53,
       "war_trend": 0.0,
       "career_WAR": -0.53
-    }
+    },
+    "bbref_id": "hoffman01",
+    "bbref_url": "https://www.baseball-reference.com/players/h/hoffman01.shtml"
   },
   {
     "id": "holdout_2026:extra_schulpa01:2026",
@@ -29917,7 +30795,9 @@
       "war_3yr_avg": -0.14,
       "war_trend": 0.0,
       "career_WAR": -0.14
-    }
+    },
+    "bbref_id": "schulpa01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/schulpa01.shtml"
   },
   {
     "id": "holdout_2026:extra_yohocr01:2026",
@@ -29985,7 +30865,9 @@
       "war_3yr_avg": -0.16,
       "war_trend": 0.0,
       "career_WAR": -0.16
-    }
+    },
+    "bbref_id": "yohocr01",
+    "bbref_url": "https://www.baseball-reference.com/players/y/yohocr01.shtml"
   },
   {
     "id": "holdout_2026:extra_granian01:2026",
@@ -30053,7 +30935,9 @@
       "war_3yr_avg": 0.1,
       "war_trend": 0.0,
       "career_WAR": 0.1
-    }
+    },
+    "bbref_id": "granian01",
+    "bbref_url": "https://www.baseball-reference.com/players/g/granian01.shtml"
   },
   {
     "id": "holdout_2026:extra_phillco01:2026",
@@ -30121,7 +31005,9 @@
       "war_3yr_avg": 0.27,
       "war_trend": 0.39,
       "career_WAR": 0.54
-    }
+    },
+    "bbref_id": "phillco01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/phillco01.shtml"
   },
   {
     "id": "holdout_2026:extra_alvarel01:2026",
@@ -30189,7 +31075,9 @@
       "war_3yr_avg": 0.82,
       "war_trend": 0.0,
       "career_WAR": 0.82
-    }
+    },
+    "bbref_id": "alvarel01",
+    "bbref_url": "https://www.baseball-reference.com/players/a/alvarel01.shtml"
   },
   {
     "id": "holdout_2026:extra_francjo02:2026",
@@ -30257,7 +31145,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "francjo02",
+    "bbref_url": "https://www.baseball-reference.com/players/f/francjo02.shtml"
   },
   {
     "id": "holdout_2026:extra_lopezja04:2026",
@@ -30325,7 +31215,9 @@
       "war_3yr_avg": 0.4633,
       "war_trend": 0.9367,
       "career_WAR": 1.39
-    }
+    },
+    "bbref_id": "lopezja04",
+    "bbref_url": "https://www.baseball-reference.com/players/l/lopezja04.shtml"
   },
   {
     "id": "holdout_2026:extra_milessp01:2026",
@@ -30393,7 +31285,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "milessp01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/milessp01.shtml"
   },
   {
     "id": "holdout_2026:extra_morallu01:2026",
@@ -30461,7 +31355,9 @@
       "war_3yr_avg": 1.49,
       "war_trend": 0.0,
       "career_WAR": 1.49
-    }
+    },
+    "bbref_id": "morallu01",
+    "bbref_url": "https://www.baseball-reference.com/players/m/morallu01.shtml"
   },
   {
     "id": "holdout_2026:extra_nunezan01:2026",
@@ -30529,7 +31425,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "nunezan01",
+    "bbref_url": "https://www.baseball-reference.com/players/n/nunezan01.shtml"
   },
   {
     "id": "holdout_2026:extra_paezje01:2026",
@@ -30597,7 +31495,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "paezje01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/paezje01.shtml"
   },
   {
     "id": "holdout_2026:extra_paintan01:2026",
@@ -30665,7 +31565,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "paintan01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/paintan01.shtml"
   },
   {
     "id": "holdout_2026:extra_pallepe01:2026",
@@ -30733,7 +31635,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "pallepe01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/pallepe01.shtml"
   },
   {
     "id": "holdout_2026:extra_pushama01:2026",
@@ -30801,7 +31705,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "pushama01",
+    "bbref_url": "https://www.baseball-reference.com/players/p/pushama01.shtml"
   },
   {
     "id": "holdout_2026:extra_sternju01:2026",
@@ -30869,7 +31775,9 @@
       "war_3yr_avg": 0.885,
       "war_trend": 0.865,
       "career_WAR": 1.77
-    }
+    },
+    "bbref_id": "sternju01",
+    "bbref_url": "https://www.baseball-reference.com/players/s/sternju01.shtml"
   },
   {
     "id": "holdout_2026:extra_urenawa01:2026",
@@ -30937,7 +31845,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "urenawa01",
+    "bbref_url": "https://www.baseball-reference.com/players/u/urenawa01.shtml"
   },
   {
     "id": "holdout_2026:extra_watsory01:2026",
@@ -31005,7 +31915,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "watsory01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/watsory01.shtml"
   },
   {
     "id": "holdout_2026:extra_winquca01:2026",
@@ -31073,7 +31985,9 @@
       "war_3yr_avg": null,
       "war_trend": null,
       "career_WAR": null
-    }
+    },
+    "bbref_id": "winquca01",
+    "bbref_url": "https://www.baseball-reference.com/players/w/winquca01.shtml"
   },
   {
     "id": "holdout_2026:extra_zeferry01:2026",
@@ -31141,6 +32055,8 @@
       "war_3yr_avg": 0.465,
       "war_trend": -0.015,
       "career_WAR": 0.93
-    }
+    },
+    "bbref_id": "zeferry01",
+    "bbref_url": "https://www.baseball-reference.com/players/z/zeferry01.shtml"
   }
 ]

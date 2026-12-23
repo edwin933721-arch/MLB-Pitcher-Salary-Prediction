@@ -319,6 +319,48 @@ export const TRANSLATIONS = {
     },
     footer: "How much is he worth? · Built from Predicting_Salary.ipynb · Automated daily stats via GitHub Actions + MLB Stats API",
     footerFeedback: "Send Feedback",
+    statsGuideBtn: "? Stats Guide",
+    extLinksLabel: "External profiles:",
+    brefLabel: "Baseball-Reference ↗",
+    fangraphsLabel: "FanGraphs ↗",
+    savantLabel: "Baseball Savant ↗",
+    glossary: {
+      title: "Baseball & Model Stats Guide",
+      subtitle: "Plain-language explanations for every stat and metric on this site — no baseball analytics background needed.",
+      groups: [
+        {
+          heading: "Pitching Metrics",
+          items: [
+            ["ERA (Earned Run Average)", "Average earned runs a pitcher allows per 9 innings. Lower is better (elite ≈ under 3.00, league average ≈ 4.10)."],
+            ["IP (Innings Pitched)", "Total innings thrown in the prior season. Shows durability and workload (starters ≈ 150–200 IP, relievers ≈ 50–75 IP)."],
+            ["WHIP", "(Walks + Hits) divided by Innings Pitched. Measures how many baserunners a pitcher allows per inning (elite ≈ under 1.05)."],
+            ["K/9 (Strikeouts per 9)", "Average strikeouts per 9 innings. Higher means stronger bat-missing dominance (elite ≈ 10.0+)."],
+            ["bWAR (Baseball-Reference WAR)", "Wins Above Replacement — estimates how many extra wins a pitcher added compared to a freely available AAA call-up (0–1 = depth, 2 = solid, 4+ = All-Star, 6+ = Cy Young contender)."],
+          ],
+        },
+        {
+          heading: "Hitting & Defense Metrics",
+          items: [
+            ["OPS (On-Base + Slugging)", "Adds getting on base (OBP) and hitting for power (SLG). Quick overall batting score (average ≈ .720, All-Star ≈ .850+, MVP ≈ .950+)."],
+            ["AVG (Batting Average)", "Hits divided by At Bats. Classic contact hitting stat (average ≈ .245, strong ≈ .285+)."],
+            ["HR / RBI / SB", "Home Runs, Runs Batted In, and Stolen Bases from the prior season."],
+            ["est. WAR", "Estimated Position Player Wins Above Replacement computed from hitting (wOBA), baserunning, Statcast fielding runs (FRV), and positional adjustment."],
+            ["OAA & FRV (≈ DRS)", "Statcast Outs Above Average and Fielding Run Value — modern measures of defensive outs/runs saved compared to an average fielder (0 = average, +5 = very good, +10 = Gold Glove caliber)."],
+          ],
+        },
+        {
+          heading: "Salary & Model Terms",
+          items: [
+            ["Actual / Prev", "For 2026 Holdout & Archive, the player's actual MLB contract salary. For 2027 Projections, their latest known prior salary."],
+            ["Diff (Pred − Act)", "Predicted salary minus Actual (or latest prior) salary. Green (+) means the model estimates higher value (potentially undervalued); red (−) means actual salary exceeds the estimate."],
+            ["Cost / WAR", "Annual salary divided by prior-season WAR — shows roughly how much a team paid per win produced."],
+            ["RMSE Range (±$3.07M / ±$3.39M)", "Typical prediction error band on the 2026 holdout test set. Values are rounded to $0.1M so the site never implies false dollar-level precision."],
+            ["2TM / 3TM & Unknown Role", "2TM/3TM = traded mid-season (combined stats across 2 or 3 teams). Unknown Role / — = did not appear in MLB during the prior season (e.g., injury, rookie, or returnee)."],
+            ["Log R² & Dollar R²", "Share of salary variance explained by the model on unseen 2026 players (0 = guessing the average, 1.0 = perfect). Higher is better."],
+          ],
+        },
+      ],
+    },
     modePitchers: "Pitchers ({n})",
     modePosition: "Position Players ({n})",
     posUI: {
@@ -683,6 +725,48 @@ export const TRANSLATIONS = {
     },
     footer: "How much is he worth? · 建置自 Predicting_Salary.ipynb · 透過 GitHub Actions + MLB Stats API 每日自動更新數據",
     footerFeedback: "意見回饋",
+    statsGuideBtn: "? 指標說明",
+    extLinksLabel: "外部球員頁面：",
+    brefLabel: "Baseball-Reference ↗",
+    fangraphsLabel: "FanGraphs ↗",
+    savantLabel: "Baseball Savant ↗",
+    glossary: {
+      title: "棒球與模型指標說明",
+      subtitle: "用白話文解釋網站上每一項棒球與模型數據 — 沒看過進階數據也能輕鬆看懂！",
+      groups: [
+        {
+          heading: "投球指標",
+          items: [
+            ["ERA（防禦率）", "投手每投 9 局平均失掉的自責分。越低越好（頂尖約 < 3.00，聯盟平均約 4.10）。"],
+            ["IP（投球局數）", "前一季累計投球局數，反映耐戰度與工作量（先發約 150–200 局，後援約 50–75 局）。"],
+            ["WHIP（每局被上壘率）", "（保送＋安打）÷ 投球局數，代表每局讓幾位打者上壘。越低越好（頂尖約 < 1.05）。"],
+            ["K/9（每 9 局三振數）", "每投 9 局平均送出的三振數，越高代表壓制力越強（頂尖約 10.0+）。"],
+            ["bWAR（Baseball-Reference 勝場貢獻值）", "相較於替代等級球員多幫球隊贏了幾場球（0–1 = 替補、2 = 穩定主力、4+ = 明星級、6+ = 賽揚熱門）。"],
+          ],
+        },
+        {
+          heading: "打擊與守備指標",
+          items: [
+            ["OPS（整體攻擊指數）", "上壘率 (OBP) ＋ 長打率 (SLG)，最直覺的綜合打擊指標（平均約 .720、明星級 .850+、MVP 級 .950+）。"],
+            ["AVG（打擊率）", "安打 ÷ 打數，代表擊出安打的頻率（平均約 .245、優秀 .285+）。"],
+            ["HR / RBI / SB", "前一季的全壘打數、打點與盜壘成功數。"],
+            ["est. WAR（估算勝場貢獻值）", "依官方打擊數據 (wOBA)、跑壘、Statcast 守備失分拯救 (FRV) 與守位調整公式估算的野手 WAR。"],
+            ["OAA 與 FRV（≈ DRS）", "Statcast 守備進階數據：比平均守備員多抓到的出局數 (OAA) 與省下的分數 (FRV)（0 = 平均、+5 = 優秀、+10 = 金手套等級）。"],
+          ],
+        },
+        {
+          heading: "薪資與模型名詞",
+          items: [
+            ["實際 / 前薪", "在 2026 測試集與歷史資料顯示實際年薪；在 2027 預測則顯示最新已知的前一年薪資。"],
+            ["差額（預測 − 實際）", "預測薪資減去實際（或前一年）薪資。綠字 (+) 代表模型估值較高（可能被低估／高 CP 值）；紅字 (−) 代表實際薪資高於模型估值。"],
+            ["每 WAR 成本 (Cost / WAR)", "年薪 ÷ 前一季 WAR，代表球隊平均每買下 1 勝花了多少錢。"],
+            ["RMSE 誤差區間（±$3.07M / ±$3.39M）", "模型在 2026 樣本外測試集的典型誤差範圍。因此預測值四捨五入到 $0.1M，避免假裝精準到個位數美元。"],
+            ["2TM / 3TM 與未知定位", "2TM/3TM = 季中轉隊（合併 2 或 3 支球隊的總數據）。未知定位 / — = 前一年沒有 MLB 出賽紀錄（如傷癒復出、菜鳥或回歸球員）。"],
+            ["Log R² 與金額 R²", "模型能解釋多少薪資變異（0 = 只猜平均值、1.0 = 完美預測），越高越準。"],
+          ],
+        },
+      ],
+    },
     modePitchers: "投手 ({n})",
     modePosition: "野手 / 打者 ({n})",
     posUI: {
@@ -1047,6 +1131,48 @@ export const TRANSLATIONS = {
     },
     footer: "How much is he worth? · Predicting_Salary.ipynb より構築 · GitHub Actions + MLB Stats API で毎日自動更新",
     footerFeedback: "フィードバックを送る",
+    statsGuideBtn: "? 指標ガイド",
+    extLinksLabel: "外部プロフィール：",
+    brefLabel: "Baseball-Reference ↗",
+    fangraphsLabel: "FanGraphs ↗",
+    savantLabel: "Baseball Savant ↗",
+    glossary: {
+      title: "野球・モデル指標ガイド",
+      subtitle: "サイト内の各指標をわかりやすく解説します。データ分析の専門知識がなくても気軽にご覧いただけます。",
+      groups: [
+        {
+          heading: "投手指標",
+          items: [
+            ["ERA（防御率）", "9 イニングあたりの平均自責点。低いほど優秀（一流 ≈ 3.00 未満、平均 ≈ 4.10）。"],
+            ["IP（投球回）", "前年の合計投球回。耐久性と起用量の目安（先発 ≈ 150–200 回、リリーフ ≈ 50–75 回）。"],
+            ["WHIP", "（与四球＋被安打）÷ 投球回。1 回あたり何人出塁させたかを示します（一流 ≈ 1.05 未満）。"],
+            ["K/9（奪三振率）", "9 イニングあたりの奪三振数。高いほど三振を奪う力が高い（一流 ≈ 10.0+）。"],
+            ["bWAR（Baseball-Reference WAR）", "代替可能選手と比較してどれだけ勝利を増やしたか（0–1 = 控え、2 = 主力、4+ = 球宴級、6+ = サイ・ヤング賞候補）。"],
+          ],
+        },
+        {
+          heading: "打撃・守備指標",
+          items: [
+            ["OPS", "出塁率 (OBP) ＋ 長打率 (SLG)。打撃力を直感的に示す指標（平均 ≈ .720、球宴級 ≈ .850+、MVP 級 ≈ .950+）。"],
+            ["AVG（打率）", "安打 ÷ 打数（平均 ≈ .245、優秀 ≈ .285+）。"],
+            ["HR / RBI / SB", "前年の本塁打・打点・盗塁数。"],
+            ["est. WAR（推定 WAR）", "公式打撃データ (wOBA)・走塁・Statcast 守備得点 (FRV)・守備位置補正から算出した野手 WAR 推定値。"],
+            ["OAA & FRV（≈ DRS）", "Statcast の守備指標。平均的な野手よりどれだけアウト／失点を防いだか（0 = 平均、+5 = 優秀、+10 = ゴールドグラブ級）。"],
+          ],
+        },
+        {
+          heading: "年俸・モデル用語",
+          items: [
+            ["実年俸 / 前年", "2026 検証・歴代データは実年俸、2027 予測では直近の判明済年俸を表示します。"],
+            ["差額（予測 − 実年俸）", "予測年俸から実年俸（または前年年俸）を引いた値。緑 (+) はモデル評価が高い（割安）、赤 (−) は実年俸が予測を上回ることを示します。"],
+            ["1 WAR 単価", "年俸 ÷ 前年 WAR。1 勝あたりの平均支払額の目安です。"],
+            ["RMSE 誤差範囲（±$3.07M / ±$3.39M）", "2026 検証データでの典型的な予測誤差幅。過度な精度の誤解を避けるため、予測額は $0.1M 単位に丸めています。"],
+            ["2TM / 3TM・不明", "2TM/3TM = シーズン途中移籍（2〜3 球団の合算成績）。不明 / — = 前年 MLB 登板なし（故障・ルーキー・復帰など）。"],
+            ["Log R² / 金額 R²", "未知の 2026 年選手の年俸変動をどれだけ説明できたか（0 = 平均予測、1.0 = 完全予測）。"],
+          ],
+        },
+      ],
+    },
     modePitchers: "投手 ({n})",
     modePosition: "野手 ({n})",
     posUI: {

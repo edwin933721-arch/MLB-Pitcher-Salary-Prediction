@@ -220,6 +220,18 @@ export default function App() {
 
   const [robDim, setRobDim] = useState("Salary Bracket");
   const [showGuideBanner, setShowGuideBanner] = useState(true);
+  const [showGlossary, setShowGlossary] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelected(null);
+        setShowGlossary(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const [fbName, setFbName] = useState("");
   const [fbContact, setFbContact] = useState("");
@@ -399,6 +411,7 @@ export default function App() {
       log_salary: Number(Math.log(Math.max(player.predicted_salary_usd || 1, 1)).toFixed(4)),
       model_mode: health?.model_mode || "trained_joblib",
     });
+    setSelected(null);
     setTab("calculator");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -606,6 +619,13 @@ export default function App() {
               {fmtTemplate(t.modePosition, { n: posUnique.toLocaleString() })}
             </button>
           </div>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => setShowGlossary(true)}
+          >
+            {t.statsGuideBtn}
+          </button>
         </div>
       )}
 
@@ -658,131 +678,6 @@ export default function App() {
               <div className="kpi-sub">{t.kpi.rfXgbSplit}</div>
             </div>
           </div>
-
-          {selected && (
-            <div className="detail-drawer">
-              <div className="detail-head">
-                <div>
-                  <h2 style={{ marginBottom: "0.2rem" }}>
-                    {selected.name} <span className="pill">{selected.team}</span>
-                  </h2>
-                  <p className="subtitle">
-                    {playerMode === "pitcher" ? roleLabel(selected.role) : selected.pos_group} ·{" "}
-                    {tierLabel(selected.experience)} ·{" "}
-                    {fmtTemplate(t.kpi.ageLabel, { age: selected.age ?? "—" })} ·{" "}
-                    {fmtTemplate(t.kpi.priorSeasonsLabel, { n: selected.prior_seasons })}
-                  </p>
-                </div>
-                <div className="btn-row">
-                  <button className="btn" onClick={() => loadPlayerIntoCalculator(selected)}>
-                    {t.drawer.runWhatIf}
-                  </button>
-                  <button className="btn-ghost" onClick={() => setSelected(null)}>
-                    {t.drawer.close}
-                  </button>
-                </div>
-              </div>
-              <div className="kpi-grid" style={{ marginBottom: 0 }}>
-                <div className="kpi">
-                  <div className="kpi-label">
-                    {selected.actual_salary_usd != null
-                      ? fmtTemplate(t.kpi.actualYear, { year: selected.year })
-                      : t.kpi.latestKnownSalary}
-                  </div>
-                  <div className="kpi-value">
-                    {fmtUSD(selected.actual_salary_usd ?? selected.last_salary_usd)}
-                  </div>
-                  <div className="kpi-sub">
-                    {datasetTag(selected.dataset)}
-                    {selected.actual_salary_usd != null
-                      ? ` · ${t.kpi.prevPrefix}: ${fmtUSD(selected.last_salary_usd)}`
-                      : ""}
-                  </div>
-                </div>
-                <div className="kpi highlight">
-                  <div className="kpi-label">
-                    {selected.dataset === "projected_2027"
-                      ? t.kpi.projected2027
-                      : t.kpi.ensemblePredicted}
-                  </div>
-                  <div className="kpi-value">{fmtPredM(selected.predicted_salary_usd)}</div>
-                  {(() => {
-                    const rng = fmtRange(selected.predicted_salary_usd, activeRmseUsd);
-                    const base = selected.actual_salary_usd ?? selected.last_salary_usd;
-                    const delta = base != null ? selected.predicted_salary_usd - base : null;
-                    return (
-                      <>
-                        {delta != null ? (
-                          <div className={`kpi-sub ${delta >= 0 ? "pos" : "neg"}`}>
-                            {delta >= 0 ? "+" : "−"}
-                            {fmtPredM(Math.abs(delta))}{" "}
-                            {selected.actual_salary_usd != null ? t.kpi.vsActual : t.kpi.vsPrevSalary}
-                          </div>
-                        ) : (
-                          <div className="kpi-sub">{t.kpi.noPriorSalary}</div>
-                        )}
-                        {rng && (
-                          <div className="kpi-sub">
-                            {fmtTemplate(
-                              playerMode === "pitcher" ? t.table.rmseRangeNote : t.posUI.rmseRangeNote,
-                              rng
-                            )}
-                          </div>
-                        )}
-                      </>
-                    );
-                  })()}
-                </div>
-                <div className="kpi">
-                  <div className="kpi-label">{t.kpi.modelBreakdown}</div>
-                  <div className="kpi-value" style={{ fontSize: "1.05rem" }}>
-                    RF: {fmtPredM(selected.rf_predicted_usd)}
-                  </div>
-                  <div className="kpi-sub">XGB: {fmtPredM(selected.xgb_predicted_usd)}</div>
-                </div>
-                <div className="kpi">
-                  <div className="kpi-label">
-                    {playerMode === "pitcher" ? t.kpi.prevPitchingLine : t.posUI.prevBattingLine}
-                  </div>
-                  <div className="kpi-value" style={{ fontSize: "1.05rem" }}>
-                    {playerMode === "pitcher" ? (
-                      <>
-                        {selected.era != null ? `${selected.era.toFixed(2)} ERA` : t.kpi.didNotPitch}
-                        {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} bWAR` : ""}
-                      </>
-                    ) : (
-                      <>
-                        {selected.ops != null ? `${selected.ops.toFixed(3)} OPS` : "—"}
-                        {selected.hr != null ? ` · ${selected.hr} HR` : ""}
-                        {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} est. WAR` : ""}
-                      </>
-                    )}
-                  </div>
-                  <div className="kpi-sub">
-                    {playerMode === "pitcher" ? (
-                      <>
-                        {selected.innings != null
-                          ? `${selected.innings} IP · ${selected.whip ?? "—"} WHIP · ${selected.k9 ?? "—"} K/9`
-                          : t.kpi.missingPrevSeason}
-                        {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} WAR` : ""}
-                        {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
-                      </>
-                    ) : (
-                      <>
-                        {selected.avg != null ? `${selected.avg.toFixed(3)} AVG` : "—"}
-                        {selected.rbi != null ? ` · ${selected.rbi} RBI` : ""}
-                        {selected.sb != null ? ` · ${selected.sb} SB` : ""}
-                        {selected.oaa != null ? ` · OAA ${selected.oaa > 0 ? "+" : ""}${selected.oaa}` : ""}
-                        {selected.frv != null ? ` · FRV ${selected.frv > 0 ? "+" : ""}${selected.frv}` : ""}
-                        {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} est. WAR` : ""}
-                        {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
 
           <div className="card">
             <div className="subtabs">
@@ -1645,6 +1540,238 @@ export default function App() {
               </div>
             </form>
           )}
+        </div>
+      )}
+
+      {selected && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selected.name}
+          onClick={() => setSelected(null)}
+        >
+          <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <h2 style={{ fontSize: "1.35rem", marginBottom: "0.25rem" }}>
+                  {selected.name}{" "}
+                  <span
+                    className={`pill ${isMultiTeam(selected.team) ? "hint-abbr" : ""}`}
+                    title={
+                      isMultiTeam(selected.team)
+                        ? fmtTemplate(t.table.tooltipMultiTeam, { n: teamCount(selected.team) })
+                        : undefined
+                    }
+                  >
+                    {selected.team}
+                  </span>
+                </h2>
+                <p className="subtitle">
+                  {playerMode === "pitcher" ? roleLabel(selected.role) : selected.pos_group} ·{" "}
+                  {tierLabel(selected.experience)} ·{" "}
+                  {fmtTemplate(t.kpi.ageLabel, { age: selected.age ?? "—" })} ·{" "}
+                  {fmtTemplate(t.kpi.priorSeasonsLabel, { n: selected.prior_seasons })}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="modal-close"
+                aria-label={t.drawer.close}
+                onClick={() => setSelected(null)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="kpi-grid">
+              <div className="kpi">
+                <div className="kpi-label">
+                  {selected.actual_salary_usd != null
+                    ? fmtTemplate(t.kpi.actualYear, { year: selected.year })
+                    : t.kpi.latestKnownSalary}
+                </div>
+                <div className="kpi-value">
+                  {fmtUSD(selected.actual_salary_usd ?? selected.last_salary_usd)}
+                </div>
+                <div className="kpi-sub">
+                  {datasetTag(selected.dataset)}
+                  {selected.actual_salary_usd != null
+                    ? ` · ${t.kpi.prevPrefix}: ${fmtUSD(selected.last_salary_usd)}`
+                    : ""}
+                </div>
+              </div>
+
+              <div className="kpi highlight">
+                <div className="kpi-label">
+                  {selected.dataset === "projected_2027"
+                    ? t.kpi.projected2027
+                    : t.kpi.ensemblePredicted}
+                </div>
+                <div className="kpi-value">{fmtPredM(selected.predicted_salary_usd)}</div>
+                {(() => {
+                  const rng = fmtRange(selected.predicted_salary_usd, activeRmseUsd);
+                  const base = selected.actual_salary_usd ?? selected.last_salary_usd;
+                  const delta = base != null ? selected.predicted_salary_usd - base : null;
+                  return (
+                    <>
+                      {delta != null ? (
+                        <div className={`kpi-sub ${delta >= 0 ? "pos" : "neg"}`}>
+                          {delta >= 0 ? "+" : "−"}
+                          {fmtPredM(Math.abs(delta))}{" "}
+                          {selected.actual_salary_usd != null ? t.kpi.vsActual : t.kpi.vsPrevSalary}
+                        </div>
+                      ) : (
+                        <div className="kpi-sub">{t.kpi.noPriorSalary}</div>
+                      )}
+                      {rng && (
+                        <div className="kpi-sub">
+                          {fmtTemplate(
+                            playerMode === "pitcher" ? t.table.rmseRangeNote : t.posUI.rmseRangeNote,
+                            rng
+                          )}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
+              </div>
+
+              <div className="kpi">
+                <div className="kpi-label">{t.kpi.modelBreakdown}</div>
+                <div className="kpi-value" style={{ fontSize: "1.1rem" }}>
+                  RF: {fmtPredM(selected.rf_predicted_usd)}
+                </div>
+                <div className="kpi-sub">XGB: {fmtPredM(selected.xgb_predicted_usd)}</div>
+              </div>
+
+              <div className="kpi">
+                <div className="kpi-label">
+                  {playerMode === "pitcher" ? t.kpi.prevPitchingLine : t.posUI.prevBattingLine}
+                </div>
+                <div className="kpi-value" style={{ fontSize: "1.1rem" }}>
+                  {playerMode === "pitcher" ? (
+                    <>
+                      {selected.era != null ? `${selected.era.toFixed(2)} ERA` : t.kpi.didNotPitch}
+                      {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} bWAR` : ""}
+                    </>
+                  ) : (
+                    <>
+                      {selected.ops != null ? `${selected.ops.toFixed(3)} OPS` : "—"}
+                      {selected.hr != null ? ` · ${selected.hr} HR` : ""}
+                      {selected.prev_war != null ? ` · ${selected.prev_war.toFixed(1)} est. WAR` : ""}
+                    </>
+                  )}
+                </div>
+                <div className="kpi-sub">
+                  {playerMode === "pitcher" ? (
+                    <>
+                      {selected.innings != null
+                        ? `${selected.innings} IP · ${selected.whip ?? "—"} WHIP · ${selected.k9 ?? "—"} K/9`
+                        : t.kpi.missingPrevSeason}
+                      {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} WAR` : ""}
+                      {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
+                    </>
+                  ) : (
+                    <>
+                      {selected.avg != null ? `${selected.avg.toFixed(3)} AVG` : "—"}
+                      {selected.rbi != null ? ` · ${selected.rbi} RBI` : ""}
+                      {selected.sb != null ? ` · ${selected.sb} SB` : ""}
+                      {selected.oaa != null ? ` · OAA ${selected.oaa > 0 ? "+" : ""}${selected.oaa}` : ""}
+                      {selected.frv != null ? ` · FRV ${selected.frv > 0 ? "+" : ""}${selected.frv}` : ""}
+                      {selected.career_war != null ? ` · Career ${selected.career_war.toFixed(1)} est. WAR` : ""}
+                      {selected.cost_per_war != null ? ` · ${t.table.costPerWarLabel}: ${fmtPredM(selected.cost_per_war)}` : ""}
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="btn-row">
+              <button className="btn" onClick={() => loadPlayerIntoCalculator(selected)}>
+                {t.drawer.runWhatIf}
+              </button>
+              <button className="btn-ghost" onClick={() => setShowGlossary(true)}>
+                {t.statsGuideBtn}
+              </button>
+            </div>
+
+            <div className="ext-links">
+              <span className="subtitle" style={{ fontSize: "0.78rem" }}>
+                {t.extLinksLabel}
+              </span>
+              <a
+                className="ext-link"
+                href={
+                  selected.bbref_url ||
+                  `https://www.baseball-reference.com/search/search.fcgi?search=${encodeURIComponent(selected.name)}`
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t.brefLabel}
+              </a>
+              <a
+                className="ext-link"
+                href={`https://www.fangraphs.com/search?search=${encodeURIComponent(selected.name)}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t.fangraphsLabel}
+              </a>
+              {playerMode === "position" && /^\d+$/.test(String(selected.player_id)) && (
+                <a
+                  className="ext-link"
+                  href={`https://baseballsavant.mlb.com/savant-player/${selected.player_id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.savantLabel}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showGlossary && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.glossary.title}
+          onClick={() => setShowGlossary(false)}
+        >
+          <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <h2 style={{ fontSize: "1.25rem", marginBottom: "0.2rem" }}>
+                  {t.glossary.title}
+                </h2>
+                <p className="subtitle">{t.glossary.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                className="modal-close"
+                aria-label={t.drawer.close}
+                onClick={() => setShowGlossary(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            {t.glossary.groups.map((grp) => (
+              <div className="glossary-group" key={grp.heading}>
+                <h3>{grp.heading}</h3>
+                {grp.items.map(([term, desc]) => (
+                  <div className="glossary-item" key={term}>
+                    <strong>{term}</strong>
+                    <p>{desc}</p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
