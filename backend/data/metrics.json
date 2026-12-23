@@ -1,0 +1,14 @@
+{
+  "dataset": {
+    "train_observations": 9736,
+    "test_observations": 458,
+    "predictors": 27,
+    "target": "ln(Salary_i,t)"
+  },
+  "model": {
+    "name": "50/50 Random Forest + XGBoost Ensemble",
+    "rf": { "n_estimators": 300, "max_depth": 15 },
+    "xgb": { "n_estimators": 500, "max_depth": 4, "learning_rate": 0.05 }
+  },
+  "notes": "Populate exact holdout test metrics by exporting them from Part F of Predicting Salary.ipynb."
+}

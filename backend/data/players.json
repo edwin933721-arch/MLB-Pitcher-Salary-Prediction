@@ -1,0 +1,54 @@
+[
+  {
+    "player_id": "sample_sp_ace",
+    "name": "Sample Ace Starter",
+    "year": 2025,
+    "team": "LAD",
+    "role": "Starter",
+    "experience": "Free Agent",
+    "actual_salary_usd": 28000000,
+    "predicted_salary_usd": 24800000,
+    "era": 2.91,
+    "innings": 185.2,
+    "strikeouts": 212
+  },
+  {
+    "player_id": "sample_rp_closer",
+    "name": "Sample High-Leverage Reliever",
+    "year": 2025,
+    "team": "NYY",
+    "role": "Reliever",
+    "experience": "Arbitration",
+    "actual_salary_usd": 6200000,
+    "predicted_salary_usd": 6950000,
+    "era": 2.45,
+    "innings": 66.0,
+    "strikeouts": 89
+  },
+  {
+    "player_id": "sample_sp_rookie",
+    "name": "Sample Pre-Arb Starter",
+    "year": 2025,
+    "team": "SEA",
+    "role": "Starter",
+    "experience": "Rookie",
+    "actual_salary_usd": 780000,
+    "predicted_salary_usd": 920000,
+    "era": 3.48,
+    "innings": 152.1,
+    "strikeouts": 144
+  },
+  {
+    "player_id": "sample_rp_vet",
+    "name": "Sample Veteran Setup Man",
+    "year": 2025,
+    "team": "PHI",
+    "role": "Reliever",
+    "experience": "Free Agent",
+    "actual_salary_usd": 9500000,
+    "predicted_salary_usd": 8750000,
+    "era": 3.12,
+    "innings": 61.2,
+    "strikeouts": 71
+  }
+]
