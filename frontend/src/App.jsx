@@ -17,14 +17,48 @@ const fmtM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(2)}M`);
 const fmtPredM = (val) => (val == null ? "—" : `$${(val / 1e6).toFixed(1)}M`);
 const OVERALL_RMSE_USD = 3_070_189;
 const POS_RMSE_USD = 3_385_705;
+
 const fmtRange = (val, rmse = OVERALL_RMSE_USD) => {
   if (val == null) return null;
   const low = Math.max(780_000, val - rmse);
   const high = val + rmse;
-  return { low: fmtPredM(low), high: fmtPredM(high) };
+  return { low: fmtPredM(low), high: fmtPredM(high), lowNum: low, highNum: high };
 };
+
 const isMultiTeam = (team) => /^\d+TM$/i.test(team || "");
 const teamCount = (team) => (team || "").replace(/\D+/g, "") || "2";
+
+const INITIAL_FORM = {
+  age: 28,
+  prior_seasons: 5,
+  year: 2026,
+  last_salary_usd: 4500000,
+  years_since_last_salary: 1,
+  has_previous_year: 1,
+  prev_G: 30,
+  prev_GS: 28,
+  prev_W: 11,
+  prev_L: 8,
+  prev_SV: 0,
+  prev_ip_true: 165,
+  prev_GF: 0,
+  prev_CG: 0,
+  prev_SHO: 0,
+  prev_IBB: 1,
+  prev_HBP: 5,
+  prev_BK: 0,
+  prev_WP: 4,
+  prev_ERA: 3.45,
+  prev_WHIP: 1.15,
+  prev_K9: 9.4,
+  prev_BB9: 2.5,
+  prev_HR9: 1.0,
+  prev_WAR: 2.5,
+  war_3yr_sum: 6.5,
+  war_3yr_avg: 2.2,
+  war_trend: 0.3,
+  career_WAR: 8.5,
+};
 
 const INITIAL_POS_FORM = {
   pos_group: "OF",
@@ -60,98 +94,64 @@ const INITIAL_POS_FORM = {
   career_SB: 55,
 };
 
-const POS_SECTION_KEYS = [
-  { key: "secProfile", fields: ["age", "prior_seasons", "year", "last_salary_usd", "years_since_last_salary", "has_previous_year"] },
-  { key: "secBatting", fields: ["prev_G", "prev_PA", "prev_AB", "prev_R", "prev_H", "prev_HR", "prev_RBI", "prev_SB", "prev_BB", "prev_SO", "prev_TB", "prev_AVG", "prev_OBP", "prev_SLG", "prev_OPS"] },
-  { key: "secCareer", fields: ["ops_3yr_avg", "hr_3yr_sum", "pa_3yr_sum", "career_PA", "career_H", "career_HR", "career_R", "career_RBI", "career_SB"] },
-];
-
-const POS_GROUPS = ["C", "SS", "CF", "2B", "3B", "OF", "1B", "DH"];
-
-const INITIAL_FORM = {
-  age: 28,
-  prior_seasons: 5,
-  year: 2026,
-  last_salary_usd: 4500000,
-  years_since_last_salary: 1,
-  has_previous_year: 1,
-  prev_G: 30,
-  prev_GS: 28,
-  prev_W: 11,
-  prev_L: 8,
-  prev_SV: 0,
-  prev_ip_true: 165,
-  prev_GF: 0,
-  prev_CG: 0,
-  prev_SHO: 0,
-  prev_IBB: 1,
-  prev_HBP: 5,
-  prev_BK: 0,
-  prev_WP: 4,
-  prev_ERA: 3.45,
-  prev_WHIP: 1.15,
-  prev_K9: 9.4,
-  prev_BB9: 2.5,
-  prev_HR9: 1.0,
-  prev_WAR: 2.5,
-  war_3yr_sum: 6.5,
-  war_3yr_avg: 2.2,
-  war_trend: 0.3,
-  career_WAR: 8.5,
-};
-
 const SECTION_KEYS = [
   {
     key: "profile",
-    fields: [
-      "age",
-      "prior_seasons",
-      "year",
-      "last_salary_usd",
-      "years_since_last_salary",
-      "has_previous_year",
-    ],
+    defaultOpen: true,
+    fields: ["age", "prior_seasons", "year", "last_salary_usd", "years_since_last_salary", "has_previous_year"],
   },
   {
     key: "war",
-    fields: [
-      "prev_WAR",
-      "war_3yr_sum",
-      "war_3yr_avg",
-      "war_trend",
-      "career_WAR",
-    ],
+    defaultOpen: true,
+    fields: ["prev_WAR", "war_3yr_sum", "war_3yr_avg", "war_trend", "career_WAR"],
   },
   {
     key: "workload",
-    fields: [
-      "prev_G",
-      "prev_GS",
-      "prev_ip_true",
-      "prev_W",
-      "prev_L",
-      "prev_SV",
-      "prev_GF",
-      "prev_CG",
-      "prev_SHO",
-    ],
+    defaultOpen: false,
+    fields: ["prev_G", "prev_GS", "prev_ip_true", "prev_W", "prev_L", "prev_SV", "prev_GF", "prev_CG", "prev_SHO"],
   },
   {
     key: "efficiency",
-    fields: [
-      "prev_ERA",
-      "prev_WHIP",
-      "prev_K9",
-      "prev_BB9",
-      "prev_HR9",
-      "prev_IBB",
-      "prev_HBP",
-      "prev_WP",
-      "prev_BK",
-    ],
+    defaultOpen: false,
+    fields: ["prev_ERA", "prev_WHIP", "prev_K9", "prev_BB9", "prev_HR9", "prev_IBB", "prev_HBP", "prev_WP", "prev_BK"],
   },
 ];
 
+const POS_SECTION_KEYS = [
+  {
+    key: "secProfile",
+    defaultOpen: true,
+    fields: ["age", "prior_seasons", "year", "last_salary_usd", "years_since_last_salary", "has_previous_year"],
+  },
+  {
+    key: "secBatting",
+    defaultOpen: true,
+    fields: ["prev_G", "prev_PA", "prev_AB", "prev_R", "prev_H", "prev_HR", "prev_RBI", "prev_SB", "prev_BB", "prev_SO", "prev_TB", "prev_AVG", "prev_OBP", "prev_SLG", "prev_OPS"],
+  },
+  {
+    key: "secCareer",
+    defaultOpen: false,
+    fields: ["ops_3yr_avg", "hr_3yr_sum", "pa_3yr_sum", "career_PA", "career_H", "career_HR", "career_R", "career_RBI", "career_SB"],
+  },
+];
+
+const SLIDER_META = {
+  age: { min: 20, max: 42, step: 1, tip: "Player age during target season" },
+  prior_seasons: { min: 0, max: 20, step: 1, tip: "Prior MLB seasons played (drives arbitration & FA eligibility)" },
+  last_salary_usd: { min: 0, max: 45000000, step: 250000, tip: "Previous known annual MLB salary (set 0 for rookies)" },
+  prev_WAR: { min: -2, max: 10, step: 0.1, tip: "Prior-season Baseball-Reference Wins Above Replacement" },
+  career_WAR: { min: -2, max: 80, step: 0.5, tip: "Cumulative career bWAR through t−1" },
+  prev_ip_true: { min: 0, max: 230, step: 1, tip: "Total innings pitched in prior season" },
+  prev_ERA: { min: 1.0, max: 7.5, step: 0.05, tip: "Earned Run Average (lower is better)" },
+  prev_WHIP: { min: 0.65, max: 1.9, step: 0.01, tip: "Walks + Hits per Inning Pitched" },
+  prev_K9: { min: 3.0, max: 15.0, step: 0.1, tip: "Strikeouts per 9 innings" },
+  prev_OPS: { min: 0.45, max: 1.25, step: 0.005, tip: "On-base Plus Slugging (league average ~0.720)" },
+  prev_HR: { min: 0, max: 62, step: 1, tip: "Home runs hit in prior season" },
+  prev_RBI: { min: 0, max: 145, step: 1, tip: "Runs batted in during prior season" },
+  career_HR: { min: 0, max: 600, step: 5, tip: "Cumulative career home runs through t−1" },
+};
+
+const POS_GROUPS = ["C", "SS", "CF", "2B", "3B", "OF", "1B", "DH"];
 const PAGE_SIZE = 25;
 
 export default function App() {
@@ -169,13 +169,14 @@ export default function App() {
     }
   }, [lang, t.pageTitle]);
 
-  const [playerMode, setPlayerMode] = useState("pitcher"); // "pitcher" | "position"
+  const [playerMode, setPlayerMode] = useState("pitcher");
   const [tab, setTab] = useState("explorer");
   const [health, setHealth] = useState(null);
   const [players, setPlayers] = useState([]);
   const [metrics, setMetrics] = useState(null);
   const [posMetrics, setPosMetrics] = useState(null);
   const [loadingPlayers, setLoadingPlayers] = useState(true);
+  const [apiError, setApiError] = useState("");
 
   const [search, setSearch] = useState("");
   const [dataset, setDataset] = useState("holdout_2026");
@@ -191,6 +192,7 @@ export default function App() {
   const [formLabel, setFormLabel] = useState("");
   const [prediction, setPrediction] = useState(null);
   const [loadingPred, setLoadingPred] = useState(false);
+  const [predError, setPredError] = useState("");
 
   const [robDim, setRobDim] = useState("Salary Bracket");
   const [showGuideBanner, setShowGuideBanner] = useState(true);
@@ -207,8 +209,14 @@ export default function App() {
   useEffect(() => {
     fetch(`${API_BASE}/health`)
       .then((r) => r.json())
-      .then(setHealth)
-      .catch(() => setHealth(null));
+      .then((d) => {
+        setHealth(d);
+        setApiError("");
+      })
+      .catch(() => {
+        setHealth(null);
+        setApiError("Unable to reach the prediction backend right now. If Render was sleeping, wait ~20s and refresh.");
+      });
     fetch(`${API_BASE}/metrics`)
       .then((r) => r.json())
       .then(setMetrics)
@@ -234,12 +242,19 @@ export default function App() {
 
     const endpoint = playerMode === "pitcher" ? "/players" : "/pos-players";
     fetch(`${API_BASE}${endpoint}?${params.toString()}`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("API error");
+        return r.json();
+      })
       .then((rows) => {
         setPlayers(Array.isArray(rows) ? rows : []);
         setPage(1);
+        setApiError("");
       })
-      .catch(() => setPlayers([]))
+      .catch(() => {
+        setPlayers([]);
+        setApiError("Failed to load player data from the backend. Please retry in a few seconds.");
+      })
       .finally(() => setLoadingPlayers(false));
   }, [playerMode, dataset, search, role, posFilter, experience, sort]);
 
@@ -308,6 +323,13 @@ export default function App() {
     }));
   };
 
+  const updatePosField = (key, value) => {
+    setPosForm((prev) => ({
+      ...prev,
+      [key]: value === "" ? null : Number(value),
+    }));
+  };
+
   const loadPlayerIntoCalculator = (player) => {
     const f = player.features || {};
     if (playerMode === "position") {
@@ -345,6 +367,7 @@ export default function App() {
         ? `${fmtTemplate(t.kpi.actualYear, { year: player.year })}: ${fmtUSD(player.actual_salary_usd)}`
         : `${player.year} (${t.kpi.prevPrefix}: ${fmtUSD(player.last_salary_usd)})`;
     setFormLabel(`${player.name} (${player.team}, ${refText})`);
+    setPredError("");
     setPrediction({
       ensemble_predicted_usd: player.predicted_salary_usd,
       rf_predicted_usd: player.rf_predicted_usd,
@@ -359,6 +382,7 @@ export default function App() {
   const handlePredict = async (e) => {
     e.preventDefault();
     setLoadingPred(true);
+    setPredError("");
     try {
       const isPos = playerMode === "position";
       const payload = isPos ? { ...posForm } : { ...form };
@@ -370,7 +394,10 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (!res.ok) throw new Error("Prediction failed");
       setPrediction(await res.json());
+    } catch {
+      setPredError("Could not reach the prediction API. Please wait a moment and try again.");
     } finally {
       setLoadingPred(false);
     }
@@ -381,24 +408,82 @@ export default function App() {
   const maxImp = topFeatures[0]?.avg_importance || 1;
   const robDims = Object.keys(activeMetrics?.robustness || {});
 
+  const renderFieldInput = (key, label, value, onChange) => {
+    const sm = SLIDER_META[key];
+    if (sm) {
+      const numericVal = value === "" || value == null ? sm.min : Number(value);
+      return (
+        <div className="slider-field" key={key} title={sm.tip}>
+          <div className="slider-head">
+            <span className="hint-abbr" title={sm.tip}>{label}</span>
+            <strong className="tabular" style={{ color: "var(--text)" }}>
+              {key === "last_salary_usd" ? fmtPredM(numericVal) : numericVal}
+            </strong>
+          </div>
+          <input
+            type="range"
+            min={sm.min}
+            max={sm.max}
+            step={sm.step}
+            value={Math.min(sm.max, Math.max(sm.min, numericVal))}
+            onChange={(e) => onChange(key, e.target.value)}
+          />
+          <input
+            type="number"
+            step="any"
+            value={value ?? ""}
+            placeholder={t.calc.optionalPlaceholder}
+            onChange={(e) => onChange(key, e.target.value)}
+            style={{ padding: "0.35rem 0.6rem", fontSize: "0.82rem" }}
+          />
+        </div>
+      );
+    }
+    return (
+      <label key={key}>
+        {label}
+        <input
+          type="number"
+          step="any"
+          value={value ?? ""}
+          placeholder={t.calc.optionalPlaceholder}
+          onChange={(e) => onChange(key, e.target.value)}
+        />
+      </label>
+    );
+  };
+
+  const activePrevSal =
+    playerMode === "pitcher"
+      ? Number(form.last_salary_usd) || null
+      : Number(posForm.last_salary_usd) || null;
+
   return (
     <div className="container">
       <header>
         <div className="brand">
-          <div className="brand-row">
-            <h1>How much is he worth?</h1>
-            <span className={`badge ${isRealModel ? "live" : ""}`}>
-              {isRealModel ? t.modelLive : t.modelConnecting}
-            </span>
-            <span className="badge">
-              {fmtTemplate(t.uniquePitchersBadge, {
-                n: (pitcherUnique + posUnique).toLocaleString(),
-              })}
-            </span>
+          <div className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 2L22 12L12 22L2 12Z" />
+              <path d="M8 12h8M12 8v8" />
+            </svg>
           </div>
-          <p className="subtitle">
-            {playerMode === "pitcher" ? t.subtitle : t.posUI.subtitle}
-          </p>
+          <div className="brand-text">
+            <div className="brand-row">
+              <h1>How much is he worth?</h1>
+              <span className={`badge ${isRealModel ? "live" : ""}`}>
+                {isRealModel ? t.modelLive : t.modelConnecting}
+              </span>
+              <span className="badge">
+                {fmtTemplate(t.uniquePitchersBadge, {
+                  n: (pitcherUnique + posUnique).toLocaleString(),
+                })}
+              </span>
+            </div>
+            <p className="subtitle">
+              {playerMode === "pitcher" ? t.subtitle : t.posUI.subtitle}
+            </p>
+          </div>
         </div>
 
         <div className="header-controls">
@@ -435,44 +520,48 @@ export default function App() {
         </div>
       </header>
 
+      {apiError && <div className="api-error-banner">{apiError}</div>}
+
       {(tab === "explorer" || tab === "calculator" || tab === "metrics") && (
-        <div className="mode-switch" role="group" aria-label="Player type switcher">
-          <button
-            type="button"
-            className={`mode-btn ${playerMode === "pitcher" ? "active" : ""}`}
-            onClick={() => {
-              if (playerMode === "pitcher") return;
-              setPlayers([]);
-              setLoadingPlayers(true);
-              setPlayerMode("pitcher");
-              setSelected(null);
-              setPrediction(null);
-              setFormLabel("");
-              setPosFilter("");
-              setSort("actual_desc");
-              setRobDim("Salary Bracket");
-            }}
-          >
-            {fmtTemplate(t.modePitchers, { n: pitcherUnique.toLocaleString() })}
-          </button>
-          <button
-            type="button"
-            className={`mode-btn ${playerMode === "position" ? "active" : ""}`}
-            onClick={() => {
-              if (playerMode === "position") return;
-              setPlayers([]);
-              setLoadingPlayers(true);
-              setPlayerMode("position");
-              setSelected(null);
-              setPrediction(null);
-              setFormLabel("");
-              setRole("");
-              setSort("actual_desc");
-              setRobDim("Salary Bracket");
-            }}
-          >
-            {fmtTemplate(t.modePosition, { n: posUnique.toLocaleString() })}
-          </button>
+        <div className="mode-bar">
+          <div className="mode-switch" role="group" aria-label="Player type switcher">
+            <button
+              type="button"
+              className={`mode-btn ${playerMode === "pitcher" ? "active" : ""}`}
+              onClick={() => {
+                if (playerMode === "pitcher") return;
+                setPlayers([]);
+                setLoadingPlayers(true);
+                setPlayerMode("pitcher");
+                setSelected(null);
+                setPrediction(null);
+                setFormLabel("");
+                setPosFilter("");
+                setSort("actual_desc");
+                setRobDim("Salary Bracket");
+              }}
+            >
+              {fmtTemplate(t.modePitchers, { n: pitcherUnique.toLocaleString() })}
+            </button>
+            <button
+              type="button"
+              className={`mode-btn ${playerMode === "position" ? "active" : ""}`}
+              onClick={() => {
+                if (playerMode === "position") return;
+                setPlayers([]);
+                setLoadingPlayers(true);
+                setPlayerMode("position");
+                setSelected(null);
+                setPrediction(null);
+                setFormLabel("");
+                setRole("");
+                setSort("actual_desc");
+                setRobDim("Salary Bracket");
+              }}
+            >
+              {fmtTemplate(t.modePosition, { n: posUnique.toLocaleString() })}
+            </button>
+          </div>
         </div>
       )}
 
@@ -534,10 +623,8 @@ export default function App() {
                     {selected.name} <span className="pill">{selected.team}</span>
                   </h2>
                   <p className="subtitle">
-                    {playerMode === "pitcher"
-                      ? roleLabel(selected.role)
-                      : selected.pos_group}{" "}
-                    · {tierLabel(selected.experience)} ·{" "}
+                    {playerMode === "pitcher" ? roleLabel(selected.role) : selected.pos_group} ·{" "}
+                    {tierLabel(selected.experience)} ·{" "}
                     {fmtTemplate(t.kpi.ageLabel, { age: selected.age ?? "—" })} ·{" "}
                     {fmtTemplate(t.kpi.priorSeasonsLabel, { n: selected.prior_seasons })}
                   </p>
@@ -654,7 +741,7 @@ export default function App() {
           )}
 
           <div className="card">
-            <div className="subtabs" style={{ marginBottom: "0.95rem" }}>
+            <div className="subtabs">
               <button
                 className={`subtab ${dataset === "holdout_2026" ? "active" : ""}`}
                 onClick={() => { setDataset("holdout_2026"); setSelected(null); }}
@@ -682,12 +769,12 @@ export default function App() {
             </div>
 
             {dataset === "archive" && (
-              <p className="subtitle" style={{ marginBottom: "0.85rem" }}>
+              <p className="subtitle" style={{ marginBottom: "0.8rem" }}>
                 {t.datasets.archiveNote}
               </p>
             )}
             {dataset === "projected_2027" && (
-              <p className="subtitle" style={{ marginBottom: "0.85rem" }}>
+              <p className="subtitle" style={{ marginBottom: "0.8rem" }}>
                 {t.datasets.projectedNote}
               </p>
             )}
@@ -751,7 +838,11 @@ export default function App() {
             </div>
 
             {loadingPlayers ? (
-              <div className="empty-state">{t.table.loading}</div>
+              <div className="skeleton-list" aria-label={t.table.loading}>
+                {[...Array(7)].map((_, i) => (
+                  <div className="skeleton" key={i} style={{ height: "34px", opacity: 1 - i * 0.1 }} />
+                ))}
+              </div>
             ) : pagedPlayers.length === 0 ? (
               <div className="empty-state">{t.table.empty}</div>
             ) : (
@@ -765,7 +856,14 @@ export default function App() {
                       <th>{t.table.tier}</th>
                       <th className="num">{playerMode === "pitcher" ? t.table.era : t.posUI.colOps}</th>
                       <th className="num">{playerMode === "pitcher" ? t.table.ip : t.posUI.colHr}</th>
-                      <th className="num" title={playerMode === "pitcher" ? "Prior-season bWAR" : "Estimated WAR (wOBA + BsR + Statcast FRV + Position Adj)"}>
+                      <th
+                        className="num hint-abbr"
+                        title={
+                          playerMode === "pitcher"
+                            ? "Prior-season bWAR"
+                            : "Estimated WAR (wOBA + BsR + Statcast FRV + Position Adj)"
+                        }
+                      >
                         {playerMode === "pitcher" ? t.table.war : "est. WAR"}
                       </th>
                       <th className="num hint-abbr" title={t.table.tooltipActual}>
@@ -794,7 +892,7 @@ export default function App() {
                             <strong>{p.name}</strong>{" "}
                             <span
                               className={multi ? "hint-abbr" : ""}
-                              style={{ color: "var(--muted)", fontSize: "0.82rem" }}
+                              style={{ color: "var(--muted)", fontSize: "0.8rem" }}
                               title={
                                 multi
                                   ? fmtTemplate(t.table.tooltipMultiTeam, { n: teamCount(p.team) })
@@ -805,7 +903,7 @@ export default function App() {
                             </span>
                           </td>
                           <td>
-                            <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
+                            <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
                               {p.year} {datasetShort(p.dataset)}
                             </span>
                           </td>
@@ -846,13 +944,13 @@ export default function App() {
                           <td className="num">
                             {refSal != null ? fmtPredM(refSal) : "—"}
                             {p.actual_salary_usd == null && p.last_salary_usd != null ? (
-                              <span style={{ color: "var(--muted)", fontSize: "0.72rem" }}>
+                              <span style={{ color: "var(--muted)", fontSize: "0.7rem" }}>
                                 {" "}
                                 {t.table.prevTag}
                               </span>
                             ) : null}
                           </td>
-                          <td className="num">{fmtPredM(p.predicted_salary_usd)}</td>
+                          <td className="num" style={{ fontWeight: 600 }}>{fmtPredM(p.predicted_salary_usd)}</td>
                           <td className={`num ${diff == null ? "" : diff >= 0 ? "pos" : "neg"}`}>
                             {diff == null ? "—" : `${diff >= 0 ? "+" : "−"}${fmtPredM(Math.abs(diff))}`}
                           </td>
@@ -876,7 +974,7 @@ export default function App() {
                 <button className="btn-ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
                   {t.table.prevBtn}
                 </button>
-                <span>{fmtTemplate(t.table.pageOf, { page, total: totalPages })}</span>
+                <span className="tabular">{fmtTemplate(t.table.pageOf, { page, total: totalPages })}</span>
                 <button className="btn-ghost" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>
                   {t.table.nextBtn}
                 </button>
@@ -887,22 +985,18 @@ export default function App() {
       )}
 
       {tab === "calculator" && (
-        <div className="card">
-          <div className="detail-head">
-            <div>
-              <h2>{playerMode === "pitcher" ? t.calc.title : t.posUI.calcTitle}</h2>
-              <p className="subtitle">
-                {fmtTemplate(t.calc.loadedProfile, {
-                  label: formLabel || t.calc.customPitcher,
-                })}
-              </p>
-            </div>
-            <div className="btn-row">
-              {players.slice(0, 3).map((p) => (
-                <button key={p.id || p.player_id} className="btn-ghost" onClick={() => loadPlayerIntoCalculator(p)}>
-                  {fmtTemplate(t.calc.loadBtn, { name: p.name.split(" ").pop() })}
-                </button>
-              ))}
+        <div className="predictor-layout">
+          {/* LEFT COLUMN: Collapsible Inputs & Sliders */}
+          <div className="predictor-left">
+            <div className="detail-head" style={{ marginBottom: "0.75rem" }}>
+              <div>
+                <h2>{playerMode === "pitcher" ? t.calc.title : t.posUI.calcTitle}</h2>
+                <p className="subtitle">
+                  {fmtTemplate(t.calc.loadedProfile, {
+                    label: formLabel || t.calc.customPitcher,
+                  })}
+                </p>
+              </div>
               <button
                 className="btn-ghost"
                 onClick={() => {
@@ -910,115 +1004,206 @@ export default function App() {
                   setPosForm(INITIAL_POS_FORM);
                   setFormLabel("");
                   setPrediction(null);
+                  setPredError("");
                 }}
               >
                 {t.calc.reset}
               </button>
             </div>
+
+            <div className="btn-row" style={{ marginBottom: "0.95rem" }}>
+              {players.slice(0, 3).map((p) => (
+                <button
+                  key={p.id || p.player_id}
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => loadPlayerIntoCalculator(p)}
+                >
+                  {fmtTemplate(t.calc.loadBtn, { name: p.name.split(" ").pop() })}
+                </button>
+              ))}
+            </div>
+
+            <form onSubmit={handlePredict}>
+              {playerMode === "pitcher"
+                ? SECTION_KEYS.map((section) => (
+                    <details className="accordion" key={section.key} open={section.defaultOpen}>
+                      <summary>{t.calc.sections[section.key]}</summary>
+                      <div className="accordion-body">
+                        <div className="grid">
+                          {section.fields.map((key) =>
+                            renderFieldInput(key, t.calc.fields[key] || key, form[key], updateField)
+                          )}
+                        </div>
+                      </div>
+                    </details>
+                  ))
+                : POS_SECTION_KEYS.map((section) => (
+                    <details className="accordion" key={section.key} open={section.defaultOpen}>
+                      <summary>{t.posUI[section.key]}</summary>
+                      <div className="accordion-body">
+                        <div className="grid">
+                          {section.key === "secProfile" && (
+                            <label>
+                              {t.posUI.posField}
+                              <select
+                                value={posForm.pos_group}
+                                onChange={(e) =>
+                                  setPosForm((prev) => ({ ...prev, pos_group: e.target.value }))
+                                }
+                              >
+                                {POS_GROUPS.map((pg) => (
+                                  <option key={pg} value={pg}>
+                                    {pg}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          )}
+                          {section.fields.map((key) =>
+                            renderFieldInput(key, t.posUI.fields[key] || key, posForm[key], updatePosField)
+                          )}
+                        </div>
+                      </div>
+                    </details>
+                  ))}
+
+              {predError && <div className="error-box" style={{ marginBottom: "0.75rem" }}>{predError}</div>}
+
+              <button className="btn" type="submit" disabled={loadingPred} style={{ width: "100%", marginTop: "0.35rem" }}>
+                {loadingPred && <span className="spinner" aria-hidden="true" />}
+                {loadingPred ? t.calc.predicting : t.calc.predictBtn}
+              </button>
+            </form>
           </div>
 
-          {prediction && (
-            <div className="kpi-grid">
-              <div className="kpi highlight">
-                <div className="kpi-label">{t.calc.ensemblePred}</div>
-                <div className="kpi-value">{fmtPredM(prediction.ensemble_predicted_usd)}</div>
-                <div className="kpi-sub">
-                  {fmtTemplate(
-                    playerMode === "pitcher" ? t.table.rmseRangeNote : t.posUI.rmseRangeNote,
-                    fmtRange(prediction.ensemble_predicted_usd, activeRmseUsd)
-                  )}
-                </div>
+          {/* RIGHT COLUMN: Hero Prediction Output & Breakdown */}
+          <div className="predictor-right">
+            <div className="hero-card">
+              <div className="hero-eyebrow">
+                <span>{t.calc.ensemblePred}</span>
+                <span className="badge live">
+                  {playerMode === "pitcher" ? "RF + XGBoost (+WAR)" : "RF + XGBoost (+Fielding)"}
+                </span>
               </div>
-              <div className="kpi">
-                <div className="kpi-label">{t.calc.rfLabel}</div>
-                <div className="kpi-value">{fmtPredM(prediction.rf_predicted_usd)}</div>
-                <div className="kpi-sub">{t.calc.rfSub}</div>
-              </div>
-              <div className="kpi">
-                <div className="kpi-label">{t.calc.xgbLabel}</div>
-                <div className="kpi-value">{fmtPredM(prediction.xgb_predicted_usd)}</div>
-                <div className="kpi-sub">{t.calc.xgbSub}</div>
-              </div>
-              <div className="kpi">
-                <div className="kpi-label">{t.calc.logSalary}</div>
-                <div className="kpi-value">{prediction.log_salary}</div>
-                <div className="kpi-sub">
-                  {prediction.model_mode === "trained_joblib"
-                    ? t.calc.modeTrained
-                    : t.calc.modeHeuristic}
-                </div>
-              </div>
-            </div>
-          )}
 
-          <form onSubmit={handlePredict}>
-            {playerMode === "pitcher" ? (
-              SECTION_KEYS.map((section) => (
-                <div className="form-section" key={section.key}>
-                  <h3>{t.calc.sections[section.key]}</h3>
-                  <div className="grid">
-                    {section.fields.map((key) => (
-                      <label key={key}>
-                        {t.calc.fields[key] || key}
-                        <input
-                          type="number"
-                          step="any"
-                          value={form[key] ?? ""}
-                          placeholder={t.calc.optionalPlaceholder}
-                          onChange={(e) => updateField(key, e.target.value)}
+              {loadingPred ? (
+                <div className="skeleton-list" style={{ marginTop: "0.5rem" }}>
+                  <div className="skeleton" style={{ height: "54px", width: "65%" }} />
+                  <div className="skeleton" style={{ height: "16px", width: "45%" }} />
+                </div>
+              ) : prediction ? (
+                <>
+                  <div className="hero-salary">{fmtPredM(prediction.ensemble_predicted_usd)}</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+                    <span className="subtitle tabular">{fmtUSD(prediction.ensemble_predicted_usd)}</span>
+                    {activePrevSal != null && activePrevSal > 0 && (() => {
+                      const diff = prediction.ensemble_predicted_usd - activePrevSal;
+                      return (
+                        <span className={`hero-delta ${diff >= 0 ? "pos" : "neg"}`}>
+                          {diff >= 0 ? "+" : "−"}
+                          {fmtPredM(Math.abs(diff))} vs. {t.kpi.prevPrefix}
+                        </span>
+                      );
+                    })()}
+                  </div>
+
+                  {(() => {
+                    const rng = fmtRange(prediction.ensemble_predicted_usd, activeRmseUsd);
+                    const scaleMax = Math.max(45_000_000, rng.highNum * 1.12);
+                    const leftPct = (rng.lowNum / scaleMax) * 100;
+                    const widthPct = Math.max(4, ((rng.highNum - rng.lowNum) / scaleMax) * 100);
+                    const dotPct = (prediction.ensemble_predicted_usd / scaleMax) * 100;
+                    return (
+                      <div className="range-meter">
+                        <div className="range-labels">
+                          <span>{rng.low}</span>
+                          <span>{fmtTemplate(playerMode === "pitcher" ? t.table.rmseRangeNote : t.posUI.rmseRangeNote, rng)}</span>
+                          <span>{rng.high}</span>
+                        </div>
+                        <div className="range-track">
+                          <div className="range-fill" style={{ left: `${leftPct}%`, width: `${widthPct}%` }} />
+                          <div className="range-dot" style={{ left: `${dotPct}%` }} />
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {/* RF vs XGBoost Visual Comparison */}
+                  <div style={{ marginTop: "1.15rem" }}>
+                    <div className="bar-row" style={{ gridTemplateColumns: "110px 1fr 72px" }}>
+                      <span style={{ color: "var(--muted)" }}>{t.calc.rfLabel}</span>
+                      <div className="bar-track">
+                        <div
+                          className="bar-fill"
+                          style={{
+                            width: `${Math.min(100, (prediction.rf_predicted_usd / Math.max(prediction.rf_predicted_usd, prediction.xgb_predicted_usd, 1)) * 100)}%`,
+                          }}
                         />
-                      </label>
-                    ))}
+                      </div>
+                      <span className="num tabular" style={{ fontWeight: 700 }}>{fmtPredM(prediction.rf_predicted_usd)}</span>
+                    </div>
+                    <div className="bar-row" style={{ gridTemplateColumns: "110px 1fr 72px", marginBottom: 0 }}>
+                      <span style={{ color: "var(--muted)" }}>{t.calc.xgbLabel}</span>
+                      <div className="bar-track">
+                        <div
+                          className="bar-fill xgb"
+                          style={{
+                            width: `${Math.min(100, (prediction.xgb_predicted_usd / Math.max(prediction.rf_predicted_usd, prediction.xgb_predicted_usd, 1)) * 100)}%`,
+                          }}
+                        />
+                      </div>
+                      <span className="num tabular" style={{ fontWeight: 700 }}>{fmtPredM(prediction.xgb_predicted_usd)}</span>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div style={{ padding: "1.25rem 0 0.5rem" }}>
+                  <div className="hero-salary" style={{ color: "var(--muted)" }}>—</div>
+                  <p className="subtitle">
+                    Adjust sliders on the left or pick a real player preset, then click <strong>{t.calc.predictBtn}</strong>.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {prediction && (
+              <div className="kpi-grid" style={{ marginBottom: 0 }}>
+                <div className="kpi">
+                  <div className="kpi-label">{t.calc.logSalary}</div>
+                  <div className="kpi-value">{prediction.log_salary}</div>
+                  <div className="kpi-sub">
+                    {prediction.model_mode === "trained_joblib" ? t.calc.modeTrained : t.calc.modeHeuristic}
                   </div>
                 </div>
-              ))
-            ) : (
-              POS_SECTION_KEYS.map((section) => (
-                <div className="form-section" key={section.key}>
-                  <h3>{t.posUI[section.key]}</h3>
-                  <div className="grid">
-                    {section.key === "secProfile" && (
-                      <label>
-                        {t.posUI.posField}
-                        <select
-                          value={posForm.pos_group}
-                          onChange={(e) =>
-                            setPosForm((prev) => ({ ...prev, pos_group: e.target.value }))
-                          }
-                        >
-                          {POS_GROUPS.map((pg) => (
-                            <option key={pg} value={pg}>
-                              {pg}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    )}
-                    {section.fields.map((key) => (
-                      <label key={key}>
-                        {t.posUI.fields[key] || key}
-                        <input
-                          type="number"
-                          step="any"
-                          value={posForm[key] ?? ""}
-                          placeholder={t.calc.optionalPlaceholder}
-                          onChange={(e) =>
-                            setPosForm((prev) => ({
-                              ...prev,
-                              [key]: e.target.value === "" ? null : Number(e.target.value),
-                            }))
-                          }
-                        />
-                      </label>
-                    ))}
+                <div className="kpi">
+                  <div className="kpi-label">{t.kpi.holdoutLogR2}</div>
+                  <div className="kpi-value">{ensembleMetrics ? ensembleMetrics.log_r2.toFixed(4) : "—"}</div>
+                  <div className="kpi-sub">
+                    RMSE {ensembleMetrics ? fmtPredM(ensembleMetrics.rmse_usd) : "—"}
                   </div>
                 </div>
-              ))
+              </div>
             )}
-            <button className="btn" type="submit" disabled={loadingPred}>
-              {loadingPred ? t.calc.predicting : t.calc.predictBtn}
-            </button>
-          </form>
+
+            {topFeatures.length > 0 && (
+              <div className="card" style={{ marginBottom: 0 }}>
+                <h3>{playerMode === "pitcher" ? t.metrics.featTitle : t.posUI.featTitle}</h3>
+                {topFeatures.slice(0, 6).map((item) => (
+                  <div className="bar-row" key={item.feature}>
+                    <span>{t.featureLabels[item.feature] || t.posUI.fields[item.feature] || item.feature}</span>
+                    <div className="bar-track">
+                      <div
+                        className="bar-fill"
+                        style={{ width: `${Math.max(3, (item.avg_importance / maxImp) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="num tabular">{(item.avg_importance * 100).toFixed(1)}%</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -1038,7 +1223,7 @@ export default function App() {
             <div className="kpi">
               <div className="kpi-label">{t.kpi.predictorsCard}</div>
               <div className="kpi-value">{activeMetrics?.dataset?.predictors || "—"}</div>
-              <div className="kpi-sub">{playerMode === "pitcher" ? t.kpi.predictorsSub : "Hitting + career + position"}</div>
+              <div className="kpi-sub">{playerMode === "pitcher" ? t.kpi.predictorsSub : "Hitting + Fielding + Career + Pos"}</div>
             </div>
             <div className="kpi highlight">
               <div className="kpi-label">{t.kpi.ensembleDollarR2}</div>
@@ -1136,7 +1321,7 @@ export default function App() {
                     style={{ width: `${Math.max(2, (item.avg_importance / maxImp) * 100)}%` }}
                   />
                 </div>
-                <span className="num">{(item.avg_importance * 100).toFixed(1)}%</span>
+                <span className="num tabular">{(item.avg_importance * 100).toFixed(1)}%</span>
               </div>
             ))}
           </div>
@@ -1319,8 +1504,8 @@ export default function App() {
                         },
                         body: JSON.stringify({
                           access_key: WEB3FORMS_KEY,
-                          subject: `[PitcherVal Feedback] ${fbCategory} from ${fbName.trim() || "Anonymous"}`,
-                          from_name: "PitcherVal Website",
+                          subject: `[How much is he worth?] ${fbCategory} from ${fbName.trim() || "Anonymous"}`,
+                          from_name: "How much is he worth?",
                           category: fbCategory,
                           name: fbName.trim() || "Anonymous",
                           contact: fbContact.trim() || "—",
@@ -1331,12 +1516,8 @@ export default function App() {
                   }
 
                   const results = await Promise.allSettled(requests);
-                  const anyOk = results.some(
-                    (r) => r.status === "fulfilled" && r.value.ok
-                  );
-                  if (!anyOk) {
-                    throw new Error("Could not submit feedback right now.");
-                  }
+                  const anyOk = results.some((r) => r.status === "fulfilled" && r.value.ok);
+                  if (!anyOk) throw new Error("Could not submit feedback right now.");
                   setFbDone(true);
                 } catch {
                   setFbError(t.feedback.errSend);
