@@ -154,9 +154,33 @@ const SLIDER_META = {
 const POS_GROUPS = ["C", "SS", "CF", "2B", "3B", "OF", "1B", "DH"];
 const PAGE_SIZE = 25;
 
+function detectInitialTheme() {
+  try {
+    const saved = localStorage.getItem("pitcherval_theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // ignore storage errors
+  }
+  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches) {
+    return "light";
+  }
+  return "dark";
+}
+
 export default function App() {
+  const [theme, setTheme] = useState(detectInitialTheme);
   const [lang, setLang] = useState(detectInitialLang);
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem("pitcherval_theme", theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     const opt = LANG_OPTIONS.find((o) => o.code === lang);
@@ -487,17 +511,37 @@ export default function App() {
         </div>
 
         <div className="header-controls">
-          <div className="lang-switch" role="group" aria-label="Language switcher">
-            {LANG_OPTIONS.map((opt) => (
-              <button
-                key={opt.code}
-                type="button"
-                className={`lang-btn ${lang === opt.code ? "active" : ""}`}
-                onClick={() => setLang(opt.code)}
-              >
-                {opt.label}
-              </button>
-            ))}
+          <div className="top-right-row">
+            <div className="lang-switch" role="group" aria-label="Language switcher">
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  className={`lang-btn ${lang === opt.code ? "active" : ""}`}
+                  onClick={() => setLang(opt.code)}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label="Toggle light/dark mode"
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+            >
+              {theme === "dark" ? (
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </button>
           </div>
 
           <div className="tabs">
