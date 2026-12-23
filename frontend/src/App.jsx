@@ -441,29 +441,48 @@ export default function App() {
             type="button"
             className={`mode-btn ${playerMode === "pitcher" ? "active" : ""}`}
             onClick={() => {
+              if (playerMode === "pitcher") return;
+              setPlayers([]);
+              setLoadingPlayers(true);
               setPlayerMode("pitcher");
               setSelected(null);
               setPrediction(null);
               setFormLabel("");
+              setPosFilter("");
               setSort("actual_desc");
               setRobDim("Salary Bracket");
             }}
           >
-            ⚾ {fmtTemplate(t.modePitchers, { n: pitcherUnique.toLocaleString() })}
+            <span aria-hidden="true" style={{ marginRight: "0.35rem" }}>🧤</span>
+            {fmtTemplate(t.modePitchers, { n: pitcherUnique.toLocaleString() })}
           </button>
           <button
             type="button"
             className={`mode-btn ${playerMode === "position" ? "active" : ""}`}
             onClick={() => {
+              if (playerMode === "position") return;
+              setPlayers([]);
+              setLoadingPlayers(true);
               setPlayerMode("position");
               setSelected(null);
               setPrediction(null);
               setFormLabel("");
+              setRole("");
               setSort("actual_desc");
               setRobDim("Salary Bracket");
             }}
           >
-            🏏 {fmtTemplate(t.modePosition, { n: posUnique.toLocaleString() })}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              style={{ verticalAlign: "-2px", marginRight: "0.35rem" }}
+              fill="currentColor"
+            >
+              <path d="M20.7 3.3a2.4 2.4 0 0 0-3.4 0L6.8 13.8a1 1 0 0 0-.2.3l-1.9 3.6-1.4-.4a1 1 0 0 0-1 .3l-.6.6a1 1 0 0 0 0 1.4l2.7 2.7a1 1 0 0 0 1.4 0l.6-.6a1 1 0 0 0 .3-1l-.4-1.4 3.6-1.9a1 1 0 0 0 .3-.2L20.7 6.7a2.4 2.4 0 0 0 0-3.4Z" />
+            </svg>
+            {fmtTemplate(t.modePosition, { n: posUnique.toLocaleString() })}
           </button>
         </div>
       )}
@@ -799,13 +818,13 @@ export default function App() {
                           <td>
                             {playerMode === "pitcher" ? (
                               <span
-                                className={`pill ${p.role.toLowerCase()} ${p.role === "Unknown" ? "hint-abbr" : ""}`}
+                                className={`pill ${(p.role || "unknown").toLowerCase()} ${p.role === "Unknown" ? "hint-abbr" : ""}`}
                                 title={p.role === "Unknown" ? t.table.tooltipNoPrev : undefined}
                               >
                                 {roleLabel(p.role)}
                               </span>
                             ) : (
-                              <span className="pill">{p.pos_group}</span>
+                              <span className="pill">{p.pos_group || "UT"}</span>
                             )}
                           </td>
                           <td>{tierLabel(p.experience)}</td>
