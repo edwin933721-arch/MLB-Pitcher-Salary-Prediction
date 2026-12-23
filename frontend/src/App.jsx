@@ -1636,7 +1636,7 @@ export default function App() {
                 </button>
                 <a
                   className="github-link"
-                  href="https://github.com/edwin933721-arch/MLB-Pitcher-Salary-Prediction/issues/new"
+                  href="https://github.com/edwin933721-arch/MLB-Player-Salary-Prediction/issues/new"
                   target="_blank"
                   rel="noreferrer"
                 >
