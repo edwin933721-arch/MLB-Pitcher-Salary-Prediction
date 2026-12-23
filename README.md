@@ -107,7 +107,7 @@ To prevent look-ahead bias from league-wide payroll inflation, the final modelin
 
 Interactive full-stack web app (**React + Vite** on Vercel, **FastAPI** on Render, **daily GitHub Actions** data refresh from the official MLB Stats API):
 
-- **Live Site:** [mlb-pitcher-salary-prediction.vercel.app](https://mlb-pitcher-salary-prediction.vercel.app/)
+- **Live Site:** [mlb-player-salary-prediction.vercel.app](https://mlb-player-salary-prediction.vercel.app/)
 - **Languages:** English (`EN`), Traditional Chinese (`繁中`), Japanese (`日本語`) with auto-detection
 - **Theme:** Light & Dark mode toggle (system preference + `localStorage` persistence)
 - **Two Trained Ensemble Models (2026 Holdout, strictly out-of-time):**
