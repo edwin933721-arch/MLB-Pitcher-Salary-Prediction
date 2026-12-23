@@ -10,9 +10,8 @@ __pycache__/
 # macOS system file
 .DS_Store
 
-# Web app / Node / model artifacts
+# Web app / Node
 node_modules/
 frontend/dist/
 .venv/
 .env
-backend/models/*.joblib

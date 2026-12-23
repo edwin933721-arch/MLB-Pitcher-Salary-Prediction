@@ -1,29 +1,42 @@
 """Model loading and prediction helpers for the MLB Pitcher Salary Predictor.
 
-Loads the exported 50/50 Random Forest + XGBoost pipelines from
-`backend/models/final_rf.joblib` and `backend/models/final_xgb.joblib`
-when available. If those artifacts have not been exported from the
-Colab notebook yet, falls back to a transparent heuristic estimator so
-the API and UI work out of the box.
+Loads the exact trained 50/50 Random Forest + XGBoost pipelines exported from
+`Predicting_Salary.ipynb` (`backend/models/final_rf.joblib` and
+`backend/models/final_xgb.joblib`) using the exact 27 ex-ante predictors.
 """
 from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
+
+import numpy as np
+import pandas as pd
 
 MODELS_DIR = Path(__file__).parent / "models"
 RF_PATH = MODELS_DIR / "final_rf.joblib"
 XGB_PATH = MODELS_DIR / "final_xgb.joblib"
 
+# Exact 27 predictors from Predicting_Salary.ipynb (cells 103 & 105)
 PREDICTORS = [
-    "prev_G", "prev_GS", "prev_W", "prev_L", "prev_SV", "prev_IPouts",
-    "prev_H", "prev_R", "prev_ER", "prev_HR", "prev_BB", "prev_IBB",
-    "prev_SO", "prev_HBP", "prev_BK", "prev_WP", "prev_GF", "prev_CG",
+    "prev_G", "prev_GS", "prev_W", "prev_L", "prev_SV", "prev_ip_true",
+    "prev_IBB", "prev_HBP", "prev_BK", "prev_WP", "prev_GF", "prev_CG",
     "prev_SHO",
+    "prev_ERA", "prev_WHIP", "prev_K9", "prev_BB9", "prev_HR9",
+    "prev_starting_ratio",
     "age", "prior_seasons", "last_log_salary", "years_since_last_salary",
     "has_previous_salary", "has_prior_season", "has_previous_year", "year",
 ]
+
+
+def _to_float_or_nan(val: Any) -> float:
+    if val is None or val == "":
+        return float("nan")
+    try:
+        fv = float(val)
+        return float("nan") if (math.isnan(fv) or math.isinf(fv)) else fv
+    except (TypeError, ValueError):
+        return float("nan")
 
 
 class SalaryEnsemble:
@@ -41,29 +54,25 @@ class SalaryEnsemble:
             self.xgb_model = joblib.load(XGB_PATH)
             self.is_trained_artifact = True
 
-    def predict(self, features: Dict[str, float]) -> Tuple[float, float, float]:
-        """Return (rf_usd, xgb_usd, ensemble_usd)."""
-        if self.is_trained_artifact:
-            import pandas as pd
+    def predict(self, features: Dict[str, Optional[float]]) -> Tuple[float, float, float]:
+        """Return (rf_usd, xgb_usd, ensemble_usd) using the exact 27 features."""
+        row_data = {col: _to_float_or_nan(features.get(col)) for col in PREDICTORS}
+        row = pd.DataFrame([row_data], columns=PREDICTORS)
 
-            row = pd.DataFrame([{col: features.get(col, 0.0) for col in PREDICTORS}])
-            rf_usd = float(math.exp(self.rf_model.predict(row)[0]))
-            xgb_usd = float(math.exp(self.xgb_model.predict(row)[0]))
+        if self.is_trained_artifact:
+            rf_usd = float(np.exp(self.rf_model.predict(row)[0]))
+            xgb_usd = float(np.exp(self.xgb_model.predict(row)[0]))
             return rf_usd, xgb_usd, 0.5 * (rf_usd + xgb_usd)
 
-        # Fallback heuristic (used only until joblib artifacts are dropped in)
-        last_sal = features.get("last_log_salary")
-        has_prev = features.get("has_previous_salary", 0)
-        prior_seasons = features.get("prior_seasons", 0)
-        ip = features.get("prev_IPouts", 0) / 3.0
-        so = features.get("prev_SO", 0)
-        er = features.get("prev_ER", 0)
+        # Fallback heuristic only if joblib artifacts are missing
+        last_log = row_data["last_log_salary"]
+        has_prev = row_data["has_previous_salary"]
+        prior_seasons = 0.0 if math.isnan(row_data["prior_seasons"]) else row_data["prior_seasons"]
+        era = 4.20 if math.isnan(row_data["prev_ERA"]) else row_data["prev_ERA"]
+        perf_factor = max(0.75, min(1.35, 1.0 + (4.20 - era) * 0.06))
 
-        era = (er * 9.0 / ip) if ip > 0 else 4.50
-        perf_factor = max(0.75, min(1.35, 1.0 + (4.20 - era) * 0.06 + (so - 60) * 0.001))
-
-        if has_prev and last_sal and last_sal > 0:
-            base_usd = math.exp(last_sal)
+        if has_prev == 1 and not math.isnan(last_log) and last_log > 0:
+            base_usd = math.exp(last_log)
         elif prior_seasons < 3:
             base_usd = 780_000.0
         elif prior_seasons < 6:
