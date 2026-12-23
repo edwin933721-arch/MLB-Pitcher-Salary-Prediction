@@ -1711,14 +1711,6 @@ export default function App() {
               >
                 {t.brefLabel}
               </a>
-              <a
-                className="ext-link"
-                href={`https://www.google.com/search?q=${encodeURIComponent(`site:fangraphs.com/players ${selected.name}`)}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t.fangraphsLabel}
-              </a>
               {(selected.savant_url || (playerMode === "position" && /^\d+$/.test(String(selected.player_id)))) && (
                 <a
                   className="ext-link"
