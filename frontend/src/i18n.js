@@ -28,7 +28,7 @@ export const TRANSLATIONS = {
       holdoutLogR2: "Holdout Log R²",
       targetNote: "Target ≥ 0.68 (Magel & Hoffman)",
       ensembleRmse: "Ensemble RMSE",
-      vsBaseline: "vs. $3.72M prev-salary baseline",
+      vsBaseline: "vs. {v} prev-salary baseline",
       showingPitchers: "Showing Pitchers",
       avgActual: "Avg actual: {v}",
       forward2027: "Forward-looking 2027 forecasts",
@@ -69,7 +69,7 @@ export const TRANSLATIONS = {
       archiveNote:
         "Historical pitchers (2001–2025, latest labelled season each) are in-sample (used in training) and included so you can explore legends like Strasburg, Price, Cliff Lee, and Felix Hernandez.",
       projectedNote:
-        "Forward-looking 2027 salary forecasts for all 819 active 2026 pitchers using their actual 2026 pitching stats — including 361 pitchers who weren't in the 2026 salary sheet!",
+        "Forward-looking 2027 salary forecasts for all {n} active 2026 pitchers using their actual 2026 pitching stats — including 361 pitchers who weren't in the 2026 salary sheet!",
     },
     filters: {
       searchPlaceholder: "Search any pitcher or team (e.g. Skubal, Kimbrel, Kershaw, LAD)...",
@@ -367,6 +367,10 @@ export const TRANSLATIONS = {
     modePosition: "Position Players ({n})",
     posUI: {
       subtitle: "Ex-ante MLB Position Player Salary Forecasting (t-1 → t) · 59 Predictors (+Defense) · Trained on 10,000 player-seasons (2001–2025)",
+      projectedNote:
+        "Forward-looking 2027 salary forecasts for all {n} active 2026 position players using their actual 2026 batting and fielding stats.",
+      archiveNote:
+        "Historical position players (2001–2025, latest labelled season each) are in-sample (used in training) and included so you can explore MLB stars and veterans.",
       searchPlaceholder: "Search any hitter or team (e.g. Judge, Soto, Ohtani, NYY)...",
       allPositions: "All Positions",
       sortOps: "Sort: Highest OPS",
@@ -436,7 +440,7 @@ export const TRANSLATIONS = {
       holdoutLogR2: "測試集 Log R²",
       targetNote: "目標 ≥ 0.68（Magel & Hoffman）",
       ensembleRmse: "整合模型 RMSE",
-      vsBaseline: "對比前一年薪資基準 $3.72M",
+      vsBaseline: "對比前一年薪資基準 {v}",
       showingPitchers: "目前顯示投手",
       avgActual: "平均實際薪資：{v}",
       forward2027: "基於 2026 數據的 2027 前瞻預測",
@@ -477,7 +481,7 @@ export const TRANSLATIONS = {
       archiveNote:
         "歷史投手（2001–2025，每位取最新一季有薪資紀錄）屬於樣本內資料（曾參與訓練），供大家探索 Strasburg、Price、Cliff Lee、Felix Hernandez 等球星。",
       projectedNote:
-        "以 819 位 2026 現役投手的真實 2026 投球數據，前瞻預測他們的 2027 年薪 — 包含 361 位原本不在 2026 薪資表內的投手！",
+        "以 {n} 位 2026 現役投手的真實 2026 投球數據，前瞻預測他們的 2027 年薪 — 包含 361 位原本不在 2026 薪資表內的投手！",
     },
     filters: {
       searchPlaceholder: "搜尋任意投手或球隊（例：Skubal、Kimbrel、Kershaw、LAD）...",
@@ -775,6 +779,10 @@ export const TRANSLATIONS = {
     modePosition: "野手 / 打者 ({n})",
     posUI: {
       subtitle: "事前預測 MLB 野手年薪（t-1 → t）· 59 項特徵 (+守備數據) · 訓練自 10,000 筆野手球季（2001–2025）",
+      projectedNote:
+        "以 {n} 位 2026 現役野手／打者的真實 2026 打擊與守備數據，前瞻預測他們的 2027 年薪。",
+      archiveNote:
+        "歷史野手（2001–2025，每位取最新一季有薪資紀錄）屬於樣本內資料（曾參與訓練），供大家探索歷代 MLB 球星與資深球員。",
       searchPlaceholder: "搜尋任意打者或球隊（例：Judge、Soto、Ohtani、NYY）...",
       allPositions: "所有守備位置",
       sortOps: "排序：OPS 最高",
@@ -844,7 +852,7 @@ export const TRANSLATIONS = {
       holdoutLogR2: "検証 Log R²",
       targetNote: "目標 ≥ 0.68（Magel & Hoffman）",
       ensembleRmse: "アンサンブル RMSE",
-      vsBaseline: "前年年俸ベースライン $3.72M 比",
+      vsBaseline: "前年年俸ベースライン {v} 比",
       showingPitchers: "表示中の投手数",
       avgActual: "平均実年俸：{v}",
       forward2027: "2026 成績に基づく 2027 年俸予測",
@@ -885,7 +893,7 @@ export const TRANSLATIONS = {
       archiveNote:
         "歴代投手（2001–2025、各投手の最新データ）は学習データ（in-sample）に含まれます。ストラスバーグ、プライス、リー、ヘルナンデスなどの名投手を検索できます。",
       projectedNote:
-        "2026 年に登板した全 819 投手の実際の成績を使って 2027 年俸を予測。2026 年の年俸リストになかった 361 投手も含まれます！",
+        "2026 年に登板した全 {n} 投手の実際の成績を使って 2027 年俸を予測。2026 年の年俸リストになかった 361 投手も含まれます！",
     },
     filters: {
       searchPlaceholder: "選手名またはチームで検索（例：Skubal、Ohtani、LAD）...",
@@ -1183,6 +1191,10 @@ export const TRANSLATIONS = {
     modePosition: "野手 ({n})",
     posUI: {
       subtitle: "事前予測モデルによる MLB 野手年俸予測（t-1 → t）· 59 特徴量 (+守備データ) · 10,000 シーズンで学習（2001–2025）",
+      projectedNote:
+        "2026 年に出場した全 {n} 野手の実際の打撃・守備成績を使って 2027 年俸を予測しています。",
+      archiveNote:
+        "歴代野手（2001–2025、各選手の最新データ）は学習データ（in-sample）に含まれます。歴代スター選手を検索できます。",
       searchPlaceholder: "打者名またはチームで検索（例：Judge、Soto、Ohtani、NYY）...",
       allPositions: "すべての守備位置",
       sortOps: "並び替え：OPS が高い順",

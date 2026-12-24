@@ -196,7 +196,11 @@ export default function App() {
   const [playerMode, setPlayerMode] = useState("pitcher");
   const [tab, setTab] = useState("explorer");
   const [health, setHealth] = useState(null);
-  const [players, setPlayers] = useState([]);
+  const [playersState, setPlayersState] = useState({
+    mode: "pitcher",
+    dataset: "holdout_2026",
+    rows: [],
+  });
   const [metrics, setMetrics] = useState(null);
   const [posMetrics, setPosMetrics] = useState(null);
   const [loadingPlayers, setLoadingPlayers] = useState(true);
@@ -264,11 +268,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+    const reqMode = playerMode;
+    const reqDataset = dataset;
+
     setLoadingPlayers(true);
     const params = new URLSearchParams();
-    params.set("dataset", dataset);
+    params.set("dataset", reqDataset);
     if (search) params.set("q", search);
-    if (playerMode === "pitcher") {
+    if (reqMode === "pitcher") {
       if (role) params.set("role", role);
     } else if (posFilter) {
       params.set("pos_group", posFilter);
@@ -276,26 +285,49 @@ export default function App() {
     if (experience) params.set("experience", experience);
     if (sort) params.set("sort", sort);
 
-    const endpoint = playerMode === "pitcher" ? "/players" : "/pos-players";
-    fetch(`${API_BASE}${endpoint}?${params.toString()}`)
+    const endpoint = reqMode === "pitcher" ? "/players" : "/pos-players";
+    fetch(`${API_BASE}${endpoint}?${params.toString()}`, { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error("API error");
         return r.json();
       })
       .then((rows) => {
-        setPlayers(Array.isArray(rows) ? rows : []);
+        if (!active) return;
+        setPlayersState({
+          mode: reqMode,
+          dataset: reqDataset,
+          rows: Array.isArray(rows) ? rows : [],
+        });
         setPage(1);
         setApiError("");
       })
-      .catch(() => {
-        setPlayers([]);
+      .catch((err) => {
+        if (!active || err?.name === "AbortError") return;
+        setPlayersState({ mode: reqMode, dataset: reqDataset, rows: [] });
         setApiError("Failed to load player data from the backend. Please retry in a few seconds.");
       })
-      .finally(() => setLoadingPlayers(false));
+      .finally(() => {
+        if (active) setLoadingPlayers(false);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
   }, [playerMode, dataset, search, role, posFilter, experience, sort]);
+
+  // Strict guard: never render stale rows from the opposite player mode or dataset
+  const players =
+    playersState.mode === playerMode && playersState.dataset === dataset
+      ? playersState.rows
+      : [];
 
   const activeMetrics = playerMode === "pitcher" ? metrics : posMetrics;
   const activeRmseUsd = playerMode === "pitcher" ? OVERALL_RMSE_USD : POS_RMSE_USD;
+  const baselineMetrics = useMemo(
+    () => activeMetrics?.test_results?.find((m) => m.model === "Previous Salary"),
+    [activeMetrics]
+  );
   const ensembleMetrics = useMemo(
     () =>
       playerMode === "pitcher"
@@ -587,7 +619,7 @@ export default function App() {
               className={`mode-btn ${playerMode === "pitcher" ? "active" : ""}`}
               onClick={() => {
                 if (playerMode === "pitcher") return;
-                setPlayers([]);
+                setPlayersState({ mode: "pitcher", dataset, rows: [] });
                 setLoadingPlayers(true);
                 setPlayerMode("pitcher");
                 setSelected(null);
@@ -605,7 +637,7 @@ export default function App() {
               className={`mode-btn ${playerMode === "position" ? "active" : ""}`}
               onClick={() => {
                 if (playerMode === "position") return;
-                setPlayers([]);
+                setPlayersState({ mode: "position", dataset, rows: [] });
                 setLoadingPlayers(true);
                 setPlayerMode("position");
                 setSelected(null);
@@ -659,7 +691,11 @@ export default function App() {
             <div className="kpi">
               <div className="kpi-label">{t.kpi.ensembleRmse}</div>
               <div className="kpi-value">{ensembleMetrics ? fmtM(ensembleMetrics.rmse_usd) : "—"}</div>
-              <div className="kpi-sub">{t.kpi.vsBaseline}</div>
+              <div className="kpi-sub">
+                {baselineMetrics
+                  ? fmtTemplate(t.kpi.vsBaseline, { v: fmtM(baselineMetrics.rmse_usd) })
+                  : "—"}
+              </div>
             </div>
             <div className="kpi">
               <div className="kpi-label">
@@ -709,12 +745,15 @@ export default function App() {
 
             {dataset === "archive" && (
               <p className="subtitle" style={{ marginBottom: "0.8rem" }}>
-                {t.datasets.archiveNote}
+                {playerMode === "pitcher" ? t.datasets.archiveNote : t.posUI.archiveNote}
               </p>
             )}
             {dataset === "projected_2027" && (
               <p className="subtitle" style={{ marginBottom: "0.8rem" }}>
-                {t.datasets.projectedNote}
+                {fmtTemplate(
+                  playerMode === "pitcher" ? t.datasets.projectedNote : t.posUI.projectedNote,
+                  { n: counts.projected_2027.toLocaleString() }
+                )}
               </p>
             )}
 
